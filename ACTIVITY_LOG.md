@@ -37,3 +37,10 @@
 **Entregable:** `audit/AUDIT-001_REPORT.md` (10 secciones).
 
 **Publicación:** ver abajo (estado de publicación exacto).
+
+### Estado de publicación (AUDIT-001)
+
+- **Commit de auditoría:** `de09f46` — push verificado a `origin/arena/8d4edfe5-destiny2-bowcompendium` (`35ac426..de09f46`, confirmado en la salida de git y en origin).
+- **`main` NO ha sido actualizado directamente en esta sesión.** El entorno Arena vincula esta sesión a la rama de trabajo y su normativa de plataforma prohíbe a este agente hacer push a ramas distintas de la de sesión (incluida `main`), así como cambiar de rama.
+- **Bloqueo documentado (según instrucción AUDIT-001 §9):** para publicar directamente en `main` el entorno necesita la capacidad de `git push origin main` desde la rama de sesión (o una sesión vinculada a `main`). El agente NO abrirá PRs nuevos como sustituto ni los fusionará sin autorización explícita.
+- **Puente existente:** el PR #1 (`arena/8d4edfe5-destiny2-bowcompendium` → `main`, creado en la Sesión 1) queda **actualizado automáticamente** con el commit `de09f46`; fusionarlo equivale a publicar toda la auditoría en `main` con un clic del propietario del repositorio.
