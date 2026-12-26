@@ -1,99 +1,84 @@
 # Catálogo de arcos EXÓTICOS — Destiny 2 (era 9.7.0)
 
-**Versión del sandbox de referencia:** 9.7.0.6 (20-oct-2026)
-**Fecha de elaboración:** 2026-12-26
-**Estado general:** los 9 arcos exóticos históricos siguen en el juego; todos tienen catalizador desde 9.7.0 (25 nuevos + 9 reworks) [S02][S09].
-> Los stats numéricos (draw time, impacto, etc.) se completarán contra Manifest/API en una pasada dedicada. Aquí se registra lo verificado por fuentes de texto.
+**v2 — AUDIT-001 (2026-12-26).** Reescrito con datos del Manifest oficial (`weapons/manifest/bows_extract.json`, versión `bnet.66137`) y notas oficiales 9.7.0 leídas directamente. Los cambios respecto a v1 están en `audit/AUDIT-001_REPORT.md`.
 
 ---
 
-## Trinity Ghoul
-- **Elemento/Ammo/Arquetipo:** Arc · Primary · **Lightweight Frame**
-- **Fuente de adquisición:** Exotic Kiosk (Monument to Lost Lights) o exotic engrams → `AVAILABLE` [S09]
-- **Intrínseco/Perk:** *Lightning Rod* — kills de precisión encadenan rayo Arc; con el **catalizador** (obligatorio) cualquier kill con daño Arc dispara Lightning Rod.
-- **Catalizador:** histórico, con perk real (no solo stats). Estado tras el rework de catalizadores 9.7.0: **pendiente de verificar**.
-- **Stun de Champion:** **Overload** (Lightweight; [S08] lo lista explícitamente como ejemplo de asignación).
-- **Sinergias:** cualquier subclase Arc; kills con granadas Arcbolt (Shinobu's Vow / Lucky Raspberry) encadenan Lightning Rod; con el buff 9.7.0 (+20% base/+40% élite) los kills encadenados uno-shottean menores según reportes comunitarios. [S09]
-- **Valoración:** mejor add-clear primario Arc del sandbox según múltiples fuentes post-9.7.0. [S09]
-- **Verificación:** arquétipo/stun/fuente `VERIFIED_FROM_OFFICIAL_DATA`+`CONFIRMED_EMPIRICALLY`; texto exacto del perk y catalizador pendiente de Manifest.
+## Trinity Ghoul — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` (stats/sockets) 
+- **Elemento/Ammo/Arquetipo:** Arc · Primary · intrínseco **Split Electron** ("Fires an arrow that splits when released.")
+- **Stats oficiales:** **Draw 700 ms** · Impacto 80 · Precisión 80 · Manejo 53 · Recarga 50 · Estabilidad 50 · AA 80. *(v1 heredaba suposiciones históricas de Lightweight — corregido.)*
+- **Perk:** **Lightning Rod** — texto oficial: *"Precision kills grant the next shot chain-lightning capabilities."* El texto NO menciona kills de daño Arc ni granadas.
+- **Catalizador:** existe (hash 3457865914). El texto oficial del Manifest del catalizador es genérico; la afirmación "cualquier kill con daño Arc dispara Lightning Rod" es `COMMUNITY_REPORTED` (histórica, aún no re-verificada en el juego). La nota oficial 9.7.0 solo incluye un fix: *"Fixed an issue where kills with Lightning Rod chains were not granting ammo progress"* → sin rework del catalizador en 9.7.0.
+- **Stun de Champion:** Lightweight Frame → **Overload** por la regla oficial de arquetipos 9.7.0 (ningún texto intrínseco declara stun propio).
+- **Fuente:** "Exotic engrams; extremely rare world drops." + Monument to Lost Lights (`AVAILABLE`).
+- **Nota B001:** con draw 700 ms, el DPS de disparo de Trinity es menor de lo asumido en v1; su rol es cadena, no DPS.
 
-## Le Monarque
-- **Elemento/Ammo/Arquetipo:** Void · Primary · **Precision Frame**
-- **Fuente:** Exotic Kiosk → `AVAILABLE` [S09]
-- **Intrínseco:** *Poison arrows* — flechas de perfect draw aplican veneno; al morir un envenenado el veneno se propaga a enemigos cercanos.
-- **Stun de Champion:** **Barrier** (Precision Frame) — `VERIFIED_FROM_OFFICIAL_DATA` (arquetipo). Reporte histórico (pre-9.7.0) de stun Overload solo en precision de perfect draw: `OUTDATED` — reemplazado por el sistema intrínseco 9.7.0.
-- **Sinergias:** builds Void (Weaken amplifica el DoT veneno — hipótesis de interacción veneno×Weaken a verificar); PvP: único primario exótico que aplica veneno de forma pasiva. [S09]
-- **Catalizador:** existe (histórico con bonus de stats); tras 9.7.0 puede haber recibido perk real → **pendiente**.
-- **Verificación:** `VERIFIED_FROM_OFFICIAL_DATA` (obtención, arquetipo) + `CONFIRMED_EMPIRICALLY` (comportamiento veneno).
+## Le Monarque — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)`
+- **Void · Primary · Precision Frame** — **Draw 600 ms** · Imp 68 · Acc 73 · Manejo 54 · Recarga 40 · Est 46.
+- **Intrínseco:** **Poison Arrows** — texto oficial: *"Fires poison arrows on perfect draw. **Strong against [Disruption] Overload Champions.**"*
+- **⚠️ CORRECCIÓN AUDIT-001:** Le Monarque aturde **OVERLOAD** por texto oficial de su propio intrínseco, NO Barrier por ser Precision Frame. El sistema de asignaciones individuales de exóticos prevalece. (v1 lo etiquetaba Barrier por arquetipo — corregido.)
+- **Fuente:** "Exotic Archive at the Tower" → Kiosk `AVAILABLE`.
+- **Catalizador:** existe (hash 466834938); texto de su perk pendiente de extracción.
 
-## Wish-Ender
-- **Elemento/Ammo/Arquetipo:** Kinetic · Primary · **Precision Frame**
-- **Fuente:** quest exótica dentro de Last Wish (estatua de Sjur Eido tras derrotar a Querim, Eriviks y Xavoth) → `AVAILABLE_WITH_REQUIREMENTS` (requiere acceso a Last Wish; raid sigue en el juego). [S14][S09]
-- **Intrínseco:** mientras está totalmente tensado, permite **ver enemigos a través de paredes**; penetración de objetivos; **Anti-Barrier intrínseco** (funciona sin mods de artefacto desde 9.7.0; con full draw rompe el escudo de Barrera completamente). [S09]
-- **Stun de Champion:** **Barrier**. `VERIFIED_FROM_OFFICIAL_DATA`+`CONFIRMED_EMPIRICALLY` [S09]
-- **Sinergias:** diseño para solo-endgame (dungeons, GM): daño seguro a larga distancia, wallhack para reposicionar, cobertura de Barrera sin depender del arquetipo.
-- **Catalizador:** existe (histórico: +draw damage?); estado post-9.7.0 **pendiente**.
-- **Verificación:** `CONFIRMED_EMPIRICALLY`/`VERIFIED_FROM_OFFICIAL_DATA` parcial; detalles numéricos de Broadhead pendientes.
+## Wish-Ender — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)`
+- **Kinetic · Primary · Precision Frame** — Draw 667 · Imp 76 · Acc 74 · Manejo 54.
+- **Intrínsecos:** **Queen's Wrath** — texto oficial: *"While aiming down sights with a fully drawn Bow, combatants behind walls are highlighted and arrows pierce shields. **Strong against [Shield-Piercing] Barrier Champions.**"* · **Broadhead** (flecha adicional penetrante; texto pendiente de extracción).
+- **Stun:** **Barrier** — confirmado por texto oficial del arma (v1 correcto).
+- **Fuente:** quest dentro de Last Wish → `AVAILABLE_WITH_REQUIREMENTS`.
+- **Catalizador:** existe (hash 3457865915).
 
-## Leviathan's Breath
-- **Elemento/Ammo/Arquetipo:** Void · **Heavy ammo** · Heavy Bow (arquetipo propio)
-- **Fuente:** Exotic Kiosk → `AVAILABLE` [S09]
-- **Intrínseco:** bolt masivo que **aturde Champion/combatientes sin escudo** y aplica **Weaken** en el impacto; [S09] menciona además "slows" — **pendiente de verificar** (podría ser mezcla con la era Stasis o dato impreciso de la fuente).
-- **Stun de Champion:** **Unstoppable** (reportado [S09]; no aparece en la tabla oficial de arquetipos especializados de [S01] en lo revisado) → `CONFIRMED_EMPIRICALLY`, hipótesis H-003 para confirmación oficial.
-- **Buff 9.7.0 indirecto:** al ser arco, +20%/+40%; ¿aplica también el +10% de Crossbows vs jefes? No — es Heavy Bow, no Crossbow; **pendiente de verificar** si recibió el ajuste de Crossbows.
-- **Uso:** stagger a distancia + debuff Weaken; niche para solo-endgame y para aturdir Unstoppable con munición pesada.
-- **Catalizador:** existe (histórico: magazine/reload); estado post-9.7.0 **pendiente**.
+## Leviathan's Breath — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)`
+- **Void · Heavy · intrínseco Big-Game Hunter** — **Draw 1328 ms** · Imp 60 · Acc 64 (los valores de manejo/recarga/estabilidad aparecen como 0 en investment stats; los mostrados en juego escalan vía StatGroup — no citar los ceros).
+- **Intrínseco de trait:** **Leviathan's Sigh** — texto oficial: *"When fully drawn, the bolt creates a large concussive blast that **knocks combatants back and makes them volatile**."*
+- **⚠️ CORRECCIÓN:** el efecto declarado hoy es **Volatile**, no Weaken (v1 citaba Weaken de fuentes antiguas — `OUTDATED`).
+- **Stun de Champion:** NINGÚN texto oficial vigente declara stun (el "Strong against Unstoppable" de fuentes secundarias no aparece en el Manifest). Hipótesis H-003b: ¿aturde por regla de arquetipo heavy? `HYPOTHESIS`.
+- **Fuente:** "Exotic Archive at the Tower" `AVAILABLE`. Catalizador existe (hash 2362217257).
 
-## Ticuu's Divination
-- **Elemento/Ammo/Arquetipo:** Solar · Primary · **Lightweight Frame**
-- **Fuente:** Exotic Kiosk (Season of the Chosen pass históricamente) → `AVAILABLE` [S14]
-- **Intrínseco:** *Sacred Flame / Causality Arcana* — hip-fire dispara flechas teledirigidas que marcan (scorch); el draw detona con daño aumentado según marcas; interactúa con ignitions Solar.
-- **Stun de Champion:** Overload (Lightweight) — `VERIFIED_FROM_OFFICIAL_DATA` (arquetipo).
-- **Interés post-9.7.0:** scorch → ignition; el rework de Dawn Chorus y el ecosistema Solar de 9.7.0 lo hacen candidato a build de ignitions con arco. **Interacciones exactas pendientes de investigación.**
-- **Catalizador:** existe (histórico); estado post-9.7.0 **pendiente**.
-- **Verificación:** descripción de perks `CONFIRMED_EMPIRICALLY` histórica; requiere re-verificación 9.7.0.
+## Ticuu's Divination — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)`
+- **Solar · Primary · Lightweight (Draw 567 ms)** · Imp 68 · Acc 32 · Manejo 66.
+- **Intrínsecos oficiales:** **Sacred Flame** (*"Heavy attacks mark targets; light attacks detonate them."*) · **Causality Arrows** (*"Arrows fired while aiming down sights cause Sacred Flames to instantly detonate. Precision hits with perfectly drawn arrows increase the power of this detonation."*) · **Causality Quiver** (*"Perfectly drawn arrows that detonate Sacred Flames increase arrow damage. Striking targets unaffected by Sacred Flame instead refreshes Causality Arrows' duration."*).
+- **H-008 reforzada:** el kit marca/detona explícitamente → motor de ignitions Solar viable en teoría.
+- **Fuente:** "Exotic Archive at the Tower" `AVAILABLE`. Catalizador existe (hash 3978937353).
 
-## Verglas Curve
-- **Elemento/Ammo/Arquetipo:** Stasis · Primary · **Lightweight Frame**
-- **Fuente:** Exotic Kiosk (Season of the Defiance pass históricamente) → `AVAILABLE` [S14]
-- **Intrínseco:** *Hailstorm* — kills con Arc/… acumulan cargas de flechas de hielo que **congelan**; congelados cerca → shatter encadenado.
-- **Stun de Champion:** Overload (Lightweight) + cobertura indirecta de Unstoppable vía Shatter (oficial en 9.7.0: shatter de Stasis aturde Unstoppable [S01]).
-- **Sinergias:** builds Stasis (Frost Armor, Shatter). **Único arco con acceso teórico a dos tipos de stun vía verbos.**
-- **Catalizador:** existe (histórico: amplía Hailstorm?); estado post-9.7.0 **pendiente**.
+## Verglas Curve — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)`
+- **Stasis · Primary · Lightweight (Draw 567)** · Imp 68 · Acc 38 · Manejo 67.
+- **Intrínsecos:** **Hail Barrage** (*"Fires Stasis arrows."*) · **Hail Storm** (*"Direct hits with Stasis arrows freeze combatants and slow opposing Guardians. Stasis arrows that impact the environment create Stasis crystals."*).
+- **Stun:** Overload por arquetipo + cobertura Unstoppable vía Shatter (regla oficial 9.7.0).
+- **Fuente:** Kiosk `AVAILABLE`. Catalizador existe (hash 2689511581).
 
-## Hierarchy of Needs
-- **Elemento/Ammo/Arquetipo:** Solar · Primary · **Precision Frame**
-- **Fuente:** Spire of the Watcher (dungeon) → `AVAILABLE_WITH_REQUIREMENTS` (dungeon en rotación; T5 farmable en Master/featured). [S14][S01]
-- **Intrínseco:** *Guidance Ring* — anillo de guía que potencializa flechas buscando objetivos; DPS sostenido pasivo.
-- **Stun de Champion:** Barrier (Precision) — arquetipo.
-- **Catalizador:** existe/pendiente de estado post-9.7.0.
+## Hierarchy of Needs — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` 
+- **Solar · Primary · Draw 800 ms** · Imp 92 · Acc 80 · Est 77 · Manejo 33.
+- **Intrínsecos:** **Guidance Ring** (*"Charges and deploys a guidance system."*) · **Apollonic Tangent** — texto oficial: *"Arrows fired through a Guidance Ring release seeking projectiles, which **scorch targets** and do more damage based on distance traveled. Precision hits help guide these seekers toward their targets."*
+- **9.7.0 (oficial):** seekers aplican +15 (+5) scorch; catalizador añade hip-fire accuracy y tracking de seekers guiado por daño de precisión.
+- **Fuente:** "Spire of the Watcher" Dungeon → `AVAILABLE_WITH_REQUIREMENTS`. Catalizador existe (hash 122307549).
 
-## Wish-Keeper
-- **Elemento/Ammo/Arquetipo:** Strand · Primary · **Precision Frame**
-- **Fuente:** quest exótica de Season of the Wish (Riven's Lair / The Coil) → `AVAILABLE_WITH_REQUIREMENTS` [S14]
-- **Intrínseco:** *Snareweaver* — mantiene flechas tensadas en reserva y crea **ataduras Strand** que **suspenden**; los knots explotan al tensar de nuevo.
-- **Aspectos/exóticos propios del arma:** el arco desbloqueó variantes de su intrínseco vía artefactos de la quest (nombres exactos pendientes de verificar).
-- **Stun de Champion:** Barrier (Precision) + **Unstoppable vía Suspend** (verbo oficial: Suspend aturde Unstoppable [S24]) → potencial doble cobertura.
-- **Sinergias:** builds Strand (suspend = control de campo). Investigación pendiente de su rol post-9.7.0.
-- **Catalizador:** estado post-9.7.0 **pendiente**.
+## Wish-Keeper — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)`
+- **Strand · Primary · Precision Frame (Draw 667)** · Imp 76 · Acc 74.
+- **Intrínseco:** **Snareweaver** — texto oficial: *"Precision hits and final blows build energy towards a Snareweaver arrow that can be fired from the hip. On impact, Snareweaver arrows create a pattern of traps that suspend nearby targets."*
+- **Variantes oficiales ("Refits") en socket propio:** Enduring Snare Refit · Multi-Threaded Snare Refit · Vorpal Weapon Refit · Hatchling Refit.
+- **Catalizador: NO EXISTE** (sin item de catalizador en el Manifest; el arma se personaliza con Refits).
+- **Fuente:** quest Season of the Wish → `AVAILABLE_WITH_REQUIREMENTS`.
 
-## Heirloom (NUEVO — Renegades, dic-2025)
-- **Elemento/Ammo/Arquetipo:** Solar · **Heavy ammo** · **Bolt Thrower** (arquetipo tipo **Crossbow**; el juego trata Crossbows como tipo propio [S01])
-- **Fuente:** dungeon **Equilibrium** (Renegades; requiere expansión). Drop del encuentro final, 3 chances/semana (1 por personaje). → `AVAILABLE_WITH_REQUIREMENTS` [S13][S19]
-- **Stats conocidos:** Impacto 44 · Manejo 90 · Recarga 37 · Velocidad 33 · Zoom 18 · Aim assist 27 · AE 5. [S12]
-- **Intrínsecos/perks:**
-  - *Bolt Thrower*: dispara bolts explosivos Solar de alta potencia. **Strong against Unstoppable Champions** → stun **Unstoppable**. [S12][S13]
-  - *Ultralight Rail*: gran manejo, baja recarga. [S12]
-  - *Big Game Hunter*: ADS sostenido sobrecarga el próximo bolt (+daño/+AoE por nivel de carga; 3 niveles). [S12][S13]
-  - Mecánica **Heat**: es Balanced Heat Weapon (carga 3 veces; genera calor; *Perfect Vent* a alto calor). [S13] — la regla general de la tabla oficial asigna Balanced Heat → Overload, pero los exóticos tienen asignación individual y el arma declara Unstoppable. → Hipótesis H-003. [S01][S13]
-- **Catalizador:** obtenible tras completar "The Way Between" + attunement en Temple Brazier (500 kills): *los direct hits de shots cargados aplican scorch; +daño vs objetivos scorched.* [S12][S13]
-- **Valoración empírica (Total Apex, dic-2025/abr-2026):** flojo en munición para add-clear puro; shots cargados flojos vs salud alta; en PvP el tiempo de carga no compensa. Potencial niche: anti-Behemoth/élites con catalizador y Weaken Solar externo. [S13]
-- **Ornamento:** Gilded Birthright (Lawless). [S12]
+## Heirloom — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` + notas oficiales 9.7.0
+- **Solar · Heavy · intrínseco Bolt Thrower · RPM 20 · SIN Draw Time** (usa mecánica de carga/heat — estadísticas oficiales: **Impacto 44, Manejo 35, Recarga 37, Velocidad 33, Zoom 18, AA 27, AE 5, Cargador 90, Ammo Generation 45**).
+- **⚠️ CORRECCIONES vs v1:** (a) Destinypedia decía Manejo 90 — el Manifest oficial dice **35**; (b) el perk ADS-charge se llama hoy **Bullwhacker** (*"Aim down sights for a period of time to overcharge the next bolt fired. Increases damage and area of effect for each charge level."*) — "Big Game Hunter" no existe ya como texto; (c) **en el Manifest es un "Combat Bow"** (categoría Bows, hash de trait `item.weapon.bow`) — NO hay categoría "Crossbow" en el Manifest; el bucket "+10% Crossbows vs jefes" de las notas no es aplicable por tipo de arma (H-011 → refutada como regla de tipo; los buffs de Heirloom son específicos del arma).
+- **Perks oficiales:** Bolt Thrower (*"High power explosive bolts."*) · Ultralight Rail · Light Heatsink · Bullwhacker · Short-Action Stock (*"Greatly increases handling speed"*).
+- **9.7.0 (texto oficial de notas):** +20% charge rate · +20% daño de charged shots en PvE · −7% heat extra de charged shots · **+20% daño vs miniboss y Champion · +10% vs boss** · **catalizador añade Incandescent**.
+- **Catalizador:** item oficial `Heirloom Catalyst` (1040380121) + `Heirloom Catalyst Attunement` (585035624). El scorch de direct hits con charged shots proviene de fuentes secundarias (`COMMUNITY_REPORTED`), el Incandescent de notas oficiales.
+- **Fuente:** dungeon Equilibrium (requiere Renegades) → `AVAILABLE_WITH_REQUIREMENTS`.
+- **Stun de Champion:** el texto actual de Bolt Thrower NO declara anti-Champion (el "Strong against Unstoppable" de dic-2025 ya no está en el texto oficial vigente). `HYPOTHESIS` (H-003).
 
 ---
 
-## Notas de clase del catálogo
+## Tabla resumen de stuns de Champion para arcos exóticos
 
-- **Todos los arcos exóticos son "Exotic Primary" para el bucket de daño** (40% vs base) salvo Leviathan's Breath y Heirloom (Heavy ammo — bucket pesado; el +40% vs base de exotic primary NO aplica a estos; verificar si tienen bucket propio).
-- Modelos de acumulación de los buffs 9.7.0 sobre arcos: ver `research/MECHANICS_BOW_DMG_9_7_0.md` (H-001).
-- Catalizadores: deuda de verificación transversal (ver `sandbox/CURRENT_SANDBOX.md` §7.3).
+| Arco | Stun oficial | Evidencia |
+| --- | --- | --- |
+| Trinity Ghoul | Overload | regla oficial de arquetipo Lightweight [S01] |
+| Le Monarque | **Overload** | texto oficial del intrínseco (Manifest) |
+| Wish-Ender | Barrier | texto oficial del intrínseco (Manifest) |
+| Wish-Keeper | Barrier (arquetipo) + Unstoppable vía Suspend | arquetipo + verbo oficial [S24] |
+| Ticuu's / Verglas | Overload | arquetipo Lightweight [S01] |
+| Leviathan's Breath | UNKNOWN | texto actual no declara stun (H-003b) |
+| Heirloom | UNKNOWN | texto actual no declara stun (H-003) |
+| Hierarchy of Needs | Barrier (arquetipo Precision) | arquetipo [S01] |

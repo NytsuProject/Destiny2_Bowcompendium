@@ -1,0 +1,3754 @@
+{
+ "_provenance": {
+  "source": "Destiny 2 Manifest (dump verbatim de Bungie vía github.com/sickontuesdays/destiny-manifest-data)",
+  "manifest_version": "245114.26.10.13.2000-1-bnet.66137",
+  "mirror_extracted": "2026-12-22T23:48:42Z",
+  "verified_equal_to_live_bungie_manifest": true,
+  "consulted": "2026-12-26",
+  "caveats": [
+   "stats.stats son investment stats; los valores mostrados en juego pueden escalar vía StatGroup",
+   "pools de Non-Denouement viven en datos de fabricación no extraídos",
+   "pools parciales para A Good Shout/Submersion (versiones curadas)"
+  ]
+ },
+ "_intrinsic_texts": {
+  "Lightning Rod": "Precision kills grant the next shot chain-lightning capabilities.",
+  "Split Electron": "Fires an arrow that splits when released.",
+  "Poison Arrows": "Fires poison arrows on perfect draw. Strong against [Disruption] Overload Champions.",
+  "Queen's Wrath": "While aiming down sights with a fully drawn Bow, combatants behind walls are highlighted and arrows pierce shields. Strong against [Shield-Piercing] Barrier Champions.",
+  "Broadhead": "(socket de Wish-Ender; texto pendiente de extracción)",
+  "Sacred Flame": "Heavy attacks mark targets; light attacks detonate them.",
+  "Causality Arrows": "Arrows fired while aiming down sights cause Sacred Flames to instantly detonate. Precision hits with perfectly drawn arrows increase the power of this detonation.",
+  "Causality Quiver": "Perfectly drawn arrows that detonate Sacred Flames increase arrow damage. Striking targets unaffected by Sacred Flame instead refreshes Causality Arrows' duration.",
+  "Hail Barrage": "Fires Stasis arrows.",
+  "Hail Storm": "Direct hits with Stasis arrows freeze combatants and slow opposing Guardians. Stasis arrows that impact the environment create Stasis crystals.",
+  "Guidance Ring": "Charges and deploys a guidance system.",
+  "Apollonic Tangent": "Arrows fired through a Guidance Ring release seeking projectiles, which scorch targets and do more damage based on distance traveled. Precision hits help guide these seekers toward their targets.",
+  "Leviathan's Sigh": "When fully drawn, the bolt creates a large concussive blast that knocks combatants back and makes them volatile.",
+  "Bolt Thrower": "High power explosive bolts.",
+  "Bullwhacker": "Aim down sights for a period of time to overcharge the next bolt fired. Increases damage and area of effect for each charge level.",
+  "Short-Action Stock": "This weapon is especially easy to grip. Greatly increases handling speed.",
+  "Snareweaver": "Precision hits and final blows build energy towards a Snareweaver arrow that can be fired from the hip. On impact, Snareweaver arrows create a pattern of traps that suspend nearby targets.",
+  "Snareweaver Refits": [
+   "Enduring Snare Refit",
+   "Multi-Threaded Snare Refit",
+   "Vorpal Weapon Refit",
+   "Hatchling Refit"
+  ],
+  "Probability Matrix (Lucky Raspberry)": "Arcbolt Grenades have increased chaining capabilities and jolt targets hit. Damaging combatants with jolt or applying jolt to targets grants additional Arcbolt Grenade energy.",
+  "Adamantine Brace (Oathkeeper)": "Bow perfect draw can be held indefinitely. Gain a bonus to the Bow's damage when released, based on how long perfect draw was held. Provides a moderate benefit to the airborne effectiveness stat of Bows."
+ },
+ "_catalysts": {
+  "existe_catalizador": [
+   "Trinity Ghoul (3457865914)",
+   "Le Monarque (466834938)",
+   "Wish-Ender (3457865915)",
+   "Leviathan's Breath (2362217257)",
+   "Ticuu's Divination (3978937353)",
+   "Verglas Curve (2689511581)",
+   "Hierarchy of Needs (122307549)",
+   "Heirloom (1040380121 + Attunement 585035624)"
+  ],
+  "sin_catalizador_encontrado": [
+   "Wish-Keeper (usa Refits en su lugar)"
+  ]
+ },
+ "_sets_bushido": {
+  "2p": "Iaido: Final blows with freshly drawn or reloaded weapons heal you. (sandboxPerkHash 1964062929)",
+  "4p": "Unfaltering Focus: Bow, Shotgun, or Sword final blows temporarily reduce incoming damage. Damaging targets with those weapons extends the effect. (sandboxPerkHash 1964062928)"
+ },
+ "_origin_traits": {
+  "Collective Purpose": "Gain improved bonus range and handling when near allies. Bows receive faster draw time and Swords receive faster charge rate. The effect scales with the number of nearby allies.",
+  "Gun and Run (9.7.0)": "(notas oficiales) reworked: sprint-stack reload; en Bows mejora brevemente la velocidad de tensado."
+ },
+ "bows": {
+  "Accrued Redemption": {
+   "hash": 4095896073,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 71,
+    "Sta": 43,
+    "Han": 55,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 70,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "No Distractions",
+      "Quickdraw",
+      "Rangefinder"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Explosive Head",
+      "Moving Target",
+      "Rampage",
+      "Rapid Hit"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: \"Garden of Salvation\" Raid"
+  },
+  "Raconteur": {
+   "hash": 45643573,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Stasis",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 65,
+    "Sta": 48,
+    "Han": 56,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 64,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Empty Traits Socket",
+      "Perfect Float",
+      "Shoot to Loot",
+      "Shot Swap",
+      "Stats for All",
+      "Surplus",
+      "Wellspring"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Empty Traits Socket",
+      "Explosive Head",
+      "Eye of the Storm",
+      "Gutshot Straight",
+      "Headstone",
+      "Pugilist",
+      "Rampage",
+      "Successful Warm-Up"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Empty Origins Socket",
+      "Noble Deeds"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Season of Defiance"
+  },
+  "Whistler's Whim (Adept)": {
+   "hash": 711889599,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 38,
+    "Sta": 64,
+    "Han": 71,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 74,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Cornered",
+      "Killing Wind",
+      "Moving Target",
+      "Rangefinder",
+      "Rapid Hit",
+      "Thresh",
+      "Tunnel Vision"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adrenaline Junkie",
+      "Archer's Tempo",
+      "Gutshot Straight",
+      "Kill Clip",
+      "Opening Shot",
+      "Successful Warm-Up",
+      "Swashbuckler"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Alacrity",
+      "One Quiet Moment",
+      "Veist Stinger"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": ""
+  },
+  "Pre Astyanax IV": {
+   "hash": 2932922810,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Solar",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 65,
+    "Sta": 40,
+    "Han": 50,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 69,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Attrition Orbs",
+      "Cornered",
+      "Opening Shot",
+      "Shoot to Loot",
+      "To the Pain"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Gambit",
+      "Explosive Head",
+      "Incandescent",
+      "Precision Instrument",
+      "Successful Warm-Up",
+      "Surrounded"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Stunning Recovery",
+      "Vanguard's Vindication",
+      "Wild Card"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Nightfall"
+  },
+  "Whispering Slab": {
+   "hash": 690341468,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 22,
+    "Sta": 53,
+    "Han": 65,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 75,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Demolitionist",
+      "Hip-Fire Grip",
+      "Lone Wolf",
+      "Perpetual Motion",
+      "Pugilist"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adrenaline Junkie",
+      "Gutshot Straight",
+      "High Ground",
+      "Opening Shot",
+      "Swashbuckler",
+      "Vorpal Weapon"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Paracausal Fluid"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Episode: Heresy Activities"
+  },
+  "Under Your Skin": {
+   "hash": 232928045,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Void",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 74,
+    "Sta": 47,
+    "Han": 55,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 70,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Empty Traits Socket",
+      "Firmly Planted",
+      "Hip-Fire Grip",
+      "Perpetual Motion",
+      "Tunnel Vision",
+      "Unrelenting"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adaptive Munitions",
+      "Dragonfly",
+      "Empty Traits Socket",
+      "Explosive Head",
+      "Opening Shot",
+      "Successful Warm-Up",
+      "Turnabout"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Empty Origins Socket",
+      "Land Tank"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Season of the Risen"
+  },
+  "The Spiteful Fang": {
+   "hash": 1704597062,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Stasis",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 34,
+    "Sta": 50,
+    "Han": 71,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 76,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Headstone",
+      "Impromptu Ammunition",
+      "Impulse Amplifier",
+      "Perfect Float",
+      "Rimestealer",
+      "Successful Warm-Up"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Gambit",
+      "Crystalline Corpsebloom",
+      "Explosive Head",
+      "Firefly",
+      "Frenzy",
+      "Golden Tricorn",
+      "Golden Tricorn Enhanced",
+      "Rampage"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Forge's Kin"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": ""
+  },
+  "Pre Astyanax IV (Adept)": {
+   "hash": 2063217087,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Solar",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 65,
+    "Sta": 40,
+    "Han": 50,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 69,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Attrition Orbs",
+      "Cornered",
+      "Opening Shot",
+      "Shoot to Loot",
+      "To the Pain"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Gambit",
+      "Explosive Head",
+      "Incandescent",
+      "Precision Instrument",
+      "Successful Warm-Up",
+      "Surrounded"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Stunning Recovery",
+      "Vanguard's Vindication",
+      "Wild Card"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Grandmaster Nightfall"
+  },
+  "Fortunate Star": {
+   "hash": 4040885654,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "None",
+   "stats": {
+    "Draw(ms)": 600,
+    "Imp": 68,
+    "Acc": 34,
+    "Sta": 58,
+    "Han": 69,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 77,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Dragonfly",
+      "Impromptu Ammunition",
+      "Killing Wind",
+      "Repulsor Brace",
+      "Successful Warm-Up",
+      "Transcendent Moment"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Gambit",
+      "Demoralize",
+      "Destabilizing Rounds",
+      "Explosive Head",
+      "Eye of the Storm",
+      "Precision Instrument",
+      "Sword Logic"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Dream Work",
+      "Veist Stinger"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": ""
+  },
+  "Biting Winds": {
+   "hash": 2485400469,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 68,
+    "Sta": 43,
+    "Han": 49,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 66,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Bewildering Burst",
+      "Impromptu Ammunition",
+      "Killing Wind",
+      "Pugilist",
+      "Quickdraw",
+      "Rapid Hit"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adagio",
+      "All-Star",
+      "Desperate Measures",
+      "Explosive Head",
+      "Kinetic Tremors",
+      "Successful Warm-Up",
+      "Swashbuckler"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Winterized Gear"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Europa"
+  },
+  "No Turning Back": {
+   "hash": 720351794,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 68,
+    "Sta": 48,
+    "Han": 54,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 66,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "High Tension String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Fiberglass Arrow Shaft"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Explosive Head",
+      "Snapshot Sights"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Hip-Fire Grip"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Complete wanted escapee bounties for the Spider."
+  },
+  "Arsenic Bite-4b": {
+   "hash": 720351795,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Arc",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 32,
+    "Sta": 58,
+    "Han": 60,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 81,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Dragonfly",
+      "Explosive Head",
+      "Hip-Fire Grip",
+      "Moving Target",
+      "Quickdraw",
+      "Rampage",
+      "Snapshot Sights",
+      "Sneak Bow"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Explosive Head",
+      "Rampage",
+      "Sneak Bow"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Open Legendary engrams and earn faction rank-up packages."
+  },
+  "King Orfeo": {
+   "hash": 3481382332,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Arc",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 75,
+    "Sta": 45,
+    "Han": 56,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 66,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Explosive Head",
+      "Impulse Amplifier",
+      "Pugilist",
+      "Shoot to Loot",
+      "Successful Warm-Up",
+      "Surplus"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Dragonfly",
+      "Jolting Feedback",
+      "Meganeura",
+      "Precision Instrument",
+      "Rangefinder",
+      "Rolling Storm",
+      "Swashbuckler"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Nail, Meet Hammer"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Events"
+  },
+  "Wish-Ender": {
+   "hash": 814876684,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 733,
+    "Imp": 92,
+    "Acc": 60,
+    "Sta": 90,
+    "Han": 40,
+    "Rel": 30,
+    "Zoom": 18,
+    "AA": 51,
+    "ChTime(ms)": 30
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Queen's Wrath"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "High Tension String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Anti-Taken Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Broadhead"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: An Exotic quest or challenge."
+  },
+  "Trinity Ghoul": {
+   "hash": 814876685,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Arc",
+   "stats": {
+    "Draw(ms)": 700,
+    "Imp": 80,
+    "Acc": 80,
+    "Sta": 50,
+    "Han": 53,
+    "Rel": 50,
+    "Zoom": 18,
+    "AA": 74,
+    "ChTime(ms)": 50
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Split Electron"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "High Tension String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Compact Arrow Shaft"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Lightning Rod"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Exotic engrams; extremely rare world drops."
+  },
+  "Vengeful Whisper": {
+   "hash": 1054567917,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Strand",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 71,
+    "Sta": 49,
+    "Han": 56,
+    "Rel": 40,
+    "Zoom": 19,
+    "AA": 72,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Explosive Head",
+      "Hip-Fire Grip",
+      "Outlaw",
+      "Slice",
+      "Tear"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Gambit",
+      "Collective Action",
+      "Hatchling",
+      "Meganeura",
+      "Precision Instrument",
+      "Successful Warm-Up"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Sundering"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: \"Warlord's Ruin\" Dungeon"
+  },
+  "Point of the Stag": {
+   "hash": 3465233192,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Arc",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 68,
+    "Sta": 40,
+    "Han": 56,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 72,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Air Trigger",
+      "Archer's Tempo",
+      "Elemental Capacitor",
+      "No Distractions",
+      "Pugilist",
+      "Strategist"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Dragonfly",
+      "Eye of the Storm",
+      "Golden Tricorn",
+      "Golden Tricorn Enhanced",
+      "Precision Instrument",
+      "Swashbuckler",
+      "Vorpal Weapon"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Skulking Wolf",
+      "Wild Card"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Complete Iron Banner matches and earn rank-up packages from Lord Saladin."
+  },
+  "Tyranny of Heaven": {
+   "hash": 3388655311,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Solar",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 36,
+    "Sta": 59,
+    "Han": 68,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 81,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Burning Ambition",
+      "Dragonfly",
+      "Empty Traits Socket",
+      "Explosive Head",
+      "Meganeura",
+      "Moving Target",
+      "Pugilist",
+      "Successful Warm-Up",
+      "Wellspring"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adagio",
+      "Archer's Gambit",
+      "Collective Action",
+      "Empty Traits Socket",
+      "Frenzy",
+      "Golden Tricorn",
+      "Golden Tricorn Enhanced",
+      "Incandescent",
+      "One for All",
+      "Snapshot Sights",
+      "Swashbuckler"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Empty Origins Socket",
+      "Explosive Pact"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": ""
+  },
+  "Non-Denouement (Adept)": {
+   "hash": 1786606132,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "None",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 74,
+    "Sta": 48,
+    "Han": 54,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 73,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": ""
+  },
+  "Hushed Whisper": {
+   "hash": 3574168117,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Strand",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 67,
+    "Sta": 42,
+    "Han": 50,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 62,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Impulse Amplifier",
+      "Lead From Light",
+      "Lone Wolf",
+      "Slice",
+      "Snapshot Sights",
+      "Successful Warm-Up",
+      "Tear"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Aggregate Charge",
+      "Archer's Gambit",
+      "Collective Action",
+      "Collective Pugilism",
+      "Explosive Head",
+      "Hatchling",
+      "Precision Instrument"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Search Party",
+      "Wild Card"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": ""
+  },
+  "Fel Taradiddle": {
+   "hash": 1399109800,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 24,
+    "Sta": 52,
+    "Han": 65,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 77,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Empty Traits Socket",
+      "Impulse Amplifier",
+      "Killing Wind",
+      "Perpetual Motion",
+      "Rangefinder",
+      "Shoot to Loot",
+      "Stats for All",
+      "To the Pain"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adhesive Ordnance",
+      "Adrenaline Junkie",
+      "Cornered",
+      "Empty Traits Socket",
+      "Explosive Head",
+      "One for All",
+      "Successful Warm-Up",
+      "Sword Logic",
+      "Thresh"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Empty Origins Socket",
+      "Psychohack"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Wellspring Boss Bor'gong, Warden of the Spring"
+  },
+  "Opaque Hourglass": {
+   "hash": 2907139058,
+   "tier": null,
+   "ammo": "Heavy",
+   "dmg": "None",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 74,
+    "Sta": 48,
+    "Han": 54,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 73,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": ""
+  },
+  "Anamnesis (Adept)": {
+   "hash": 3949253499,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Void",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 32,
+    "Sta": 50,
+    "Han": 64,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 78,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Dragonfly",
+      "Hip-Fire Grip",
+      "Perfect Float",
+      "Repulsor Brace",
+      "Successful Warm-Up",
+      "To the Pain"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adagio",
+      "Demoralize",
+      "Destabilizing Rounds",
+      "Explosive Head",
+      "Impulse Amplifier",
+      "Moving Target",
+      "Sword Logic"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Runneth Over",
+      "Willing Vessel"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": ""
+  },
+  "Whistler's Whim": {
+   "hash": 3165143747,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 38,
+    "Sta": 64,
+    "Han": 71,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 74,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Cornered",
+      "Killing Wind",
+      "Moving Target",
+      "Rangefinder",
+      "Rapid Hit",
+      "Thresh",
+      "Tunnel Vision"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adrenaline Junkie",
+      "Archer's Tempo",
+      "Gutshot Straight",
+      "Kill Clip",
+      "Opening Shot",
+      "Successful Warm-Up",
+      "Swashbuckler"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Alacrity",
+      "One Quiet Moment",
+      "Veist Stinger"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Trials of Osiris Challenges"
+  },
+  "Hush": {
+   "hash": 3962575203,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Solar",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 70,
+    "Sta": 40,
+    "Han": 49,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 64,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Attrition Orbs",
+      "Cornered",
+      "Hip-Fire Grip",
+      "Impulse Amplifier",
+      "Offhand Strike",
+      "Opening Shot",
+      "Pugilist",
+      "Shoot to Loot",
+      "Strategist",
+      "To the Pain",
+      "Unrelenting"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adagio",
+      "Archer's Gambit",
+      "Explosive Head",
+      "Frenzy",
+      "Golden Tricorn",
+      "Golden Tricorn Enhanced",
+      "Harmony",
+      "Incandescent",
+      "Successful Warm-Up",
+      "Surrounded",
+      "Swashbuckler",
+      "Vorpal Weapon",
+      "Wellspring"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Gun and Run"
+     ]
+    ]
+   ],
+   "source": "Source: Complete Gambit matches and earn rank-up packages from the Drifter."
+  },
+  "Non-Denouement": {
+   "hash": 4233323013,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "None",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 74,
+    "Sta": 48,
+    "Han": 54,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 73,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": ""
+  },
+  "The Vow": {
+   "hash": 2009106091,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Solar",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 34,
+    "Sta": 55,
+    "Han": 60,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 84,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Polymer String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Natural Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Rapid Hit"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Earned during the seasonal Crimson Days event."
+  },
+  "Convened Recurve": {
+   "hash": 3667861447,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Void",
+   "stats": {
+    "Draw(ms)": 800,
+    "Imp": 92,
+    "Acc": 42,
+    "Sta": 34,
+    "Han": 39,
+    "Rel": 30,
+    "Zoom": 18,
+    "AA": 43,
+    "ChTime(ms)": 20
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "High-Impact Longbow"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Built to Blast",
+      "Dimensional Shift",
+      "Moving Target",
+      "Repulsor Brace",
+      "Successful Warm-Up",
+      "Withering Gaze"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adagio",
+      "Aggregate Charge",
+      "Butterfly",
+      "Demoralize",
+      "Destabilizing Rounds",
+      "Snapshot Sights"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Vanguard Determination"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Fireteam Ops"
+  },
+  "Anamnesis": {
+   "hash": 3417731926,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Void",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 32,
+    "Sta": 50,
+    "Han": 64,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 78,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Dragonfly",
+      "Hip-Fire Grip",
+      "Perfect Float",
+      "Repulsor Brace",
+      "Successful Warm-Up",
+      "To the Pain"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adagio",
+      "Demoralize",
+      "Destabilizing Rounds",
+      "Explosive Head",
+      "Impulse Amplifier",
+      "Moving Target",
+      "Sword Logic"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Runneth Over",
+      "Willing Vessel"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": ""
+  },
+  "Lunulata-4b": {
+   "hash": 2513965917,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Stasis",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 25,
+    "Sta": 59,
+    "Han": 67,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 82,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Ensemble",
+      "No Distractions",
+      "Rangefinder",
+      "Shoot to Loot",
+      "Steady Hands",
+      "Well-Rounded"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adrenaline Junkie",
+      "Golden Tricorn",
+      "Headstone",
+      "Successful Warm-Up",
+      "Turnabout",
+      "Wellspring"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Veist Stinger"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Open Legendary engrams and earn faction rank-up packages."
+  },
+  "Strident Whistle": {
+   "hash": 2591241074,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Solar",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 74,
+    "Sta": 41,
+    "Han": 50,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 64,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Ensemble",
+      "Killing Wind",
+      "Moving Target",
+      "No Distractions",
+      "Perpetual Motion",
+      "Quickdraw",
+      "Rangefinder",
+      "Shoot to Loot",
+      "Sneak Bow",
+      "Surplus",
+      "Well-Rounded"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adrenaline Junkie",
+      "Cornered",
+      "Dragonfly",
+      "Explosive Head",
+      "Harmony",
+      "Incandescent",
+      "Opening Shot",
+      "Rampage",
+      "Successful Warm-Up",
+      "Turnabout",
+      "Vorpal Weapon",
+      "Wellspring"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Vanguard's Vindication"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Complete strikes and earn rank-up packages from Commander Zavala."
+  },
+  "Leviathan's Breath": {
+   "hash": 2591746970,
+   "tier": null,
+   "ammo": "Heavy",
+   "dmg": "Void",
+   "stats": {
+    "Draw(ms)": 1328,
+    "Imp": 60,
+    "Acc": 64,
+    "Sta": 0,
+    "Han": 0,
+    "Rel": 0,
+    "Zoom": 20,
+    "AA": 66,
+    "ChTime(ms)": 20
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Big-Game Hunter"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Chain Bowstring"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Fiberglass Arrow Shaft"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Leviathan's Sigh"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Exotic Archive at the Tower"
+  },
+  "Mercury-A": {
+   "hash": 2838279629,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 767,
+    "Imp": 92,
+    "Acc": 50,
+    "Sta": 70,
+    "Han": 20,
+    "Rel": 30,
+    "Zoom": 18,
+    "AA": 50,
+    "ChTime(ms)": 10
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "High-Impact Longbow"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Attrition Orbs",
+      "Built to Blast",
+      "Demolitionist",
+      "Rapid Hit",
+      "Successful Warm-Up",
+      "Tunnel Vision"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adagio",
+      "Adrenaline Junkie",
+      "Elemental Honing",
+      "High Ground",
+      "Kinetic Tremors",
+      "Precision Instrument"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Häkke Breach Armaments",
+      "Tenacity",
+      "Vanguard Determination"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: The Edge of Fate Activities"
+  },
+  "Neoptolemus II": {
+   "hash": 2848549302,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 65,
+    "Sta": 39,
+    "Han": 52,
+    "Rel": 35,
+    "Zoom": 20,
+    "AA": 68,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Air Trigger",
+      "Pugilist",
+      "Rangefinder",
+      "Slickdraw",
+      "Strategist",
+      "To the Pain"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Lone Wolf",
+      "Perfect Float",
+      "Sneak Bow",
+      "Tunnel Vision",
+      "Vorpal Weapon",
+      "Wellspring"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Wild Card"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Open Legendary engrams and earn faction rank-up packages."
+  },
+  "Wish-Keeper": {
+   "hash": 2910326942,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Strand",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 67,
+    "Sta": 47,
+    "Han": 54,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 70,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Empty Frames Socket",
+      "Snareweaver",
+      "Snareweaver II",
+      "Snareweaver III",
+      "Snareweaver IV"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Empty Bowstrings Socket",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Empty Arrows Socket",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Empty Traits Socket",
+      "Silkbound Slayer"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Empty Grips Socket",
+      "Heavy Grip",
+      "Polymer Grip",
+      "Smooth Grip",
+      "Textured Grip"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Empty Catalyst Socket",
+      "Enduring Snare Refit",
+      "Hatchling Refit",
+      "Multi-Threaded Snare Refit",
+      "Vorpal Weapon Refit"
+     ]
+    ]
+   ],
+   "source": "Source: \"Starcrossed\" Mission"
+  },
+  "Ticuu's Divination": {
+   "hash": 3260753130,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Solar",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 32,
+    "Sta": 52,
+    "Han": 66,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 79,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Sacred Flame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Causality Arrows"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Exotic Archive at the Tower"
+  },
+  "Subtle Calamity": {
+   "hash": 3410721600,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Void",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 70,
+    "Sta": 40,
+    "Han": 47,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 70,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Dragonfly",
+      "Explosive Head",
+      "Hip-Fire Grip",
+      "Moving Target",
+      "Quickdraw",
+      "Rampage",
+      "Snapshot Sights",
+      "Sneak Bow"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Explosive Head",
+      "Rampage",
+      "Sneak Bow"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Open Legendary engrams and earn faction rank-up packages."
+  },
+  "Imperial Needle": {
+   "hash": 3460122497,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Void",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 27,
+    "Sta": 42,
+    "Han": 68,
+    "Rel": 60,
+    "Zoom": 19,
+    "AA": 80,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Hip-Fire Grip",
+      "Impulse Amplifier",
+      "Killing Wind",
+      "Quickdraw",
+      "Sneak Bow"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Frenzy",
+      "Opening Shot",
+      "Swashbuckler",
+      "Sympathetic Arsenal",
+      "Thresh",
+      "Wellspring"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Battlegrounds"
+  },
+  "Wolftone Draw": {
+   "hash": 3472875143,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Arc",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 68,
+    "Sta": 32,
+    "Han": 55,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 68,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Ensemble",
+      "Impulse Amplifier",
+      "Shoot to Loot",
+      "Sneak Bow",
+      "Threat Detector"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Adagio",
+      "Cornered",
+      "Demolitionist",
+      "Dragonfly",
+      "Frenzy",
+      "Harmony"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Season of the Lost Ritual Playlists"
+  },
+  "Le Monarque": {
+   "hash": 3588934839,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Void",
+   "stats": {
+    "Draw(ms)": 600,
+    "Imp": 68,
+    "Acc": 73,
+    "Sta": 46,
+    "Han": 54,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 70,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Poison Arrows"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Natural String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Compact Arrow Shaft"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Snapshot Sights"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Exotic Archive at the Tower"
+  },
+  "Holless-IV": {
+   "hash": 3651075426,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Kinetic",
+   "stats": {
+    "Draw(ms)": 667,
+    "Imp": 76,
+    "Acc": 65,
+    "Sta": 35,
+    "Han": 45,
+    "Rel": 40,
+    "Zoom": 18,
+    "AA": 58,
+    "ChTime(ms)": 60
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Precision Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo"
+     ]
+    ]
+   ],
+   "source": "Source: Earned while leveling."
+  },
+  "Verglas Curve": {
+   "hash": 3659414143,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Stasis",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 38,
+    "Sta": 58,
+    "Han": 67,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 83,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Hail Barrage"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Natural String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Hail Storm"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Season Pass Reward"
+  },
+  "Lethophobia": {
+   "hash": 3710082365,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Void",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 23,
+    "Sta": 56,
+    "Han": 62,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 77,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Empty Traits Socket",
+      "Enlightened Action",
+      "Impulse Amplifier",
+      "Permeability",
+      "Repulsor Brace",
+      "Slickdraw",
+      "Steady Hands",
+      "Successful Warm-Up"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Attrition Orbs",
+      "Deconstruct",
+      "Disruption Break",
+      "Empty Traits Socket",
+      "Explosive Head",
+      "Golden Tricorn",
+      "Golden Tricorn Enhanced",
+      "High Ground",
+      "Surrounded"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Dragon's Vengeance",
+      "Empty Origins Socket"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Season of the Wish Activities"
+  },
+  "Tripwire Canary": {
+   "hash": 3849444474,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Arc",
+   "stats": {
+    "Draw(ms)": 567,
+    "Imp": 68,
+    "Acc": 28,
+    "Sta": 54,
+    "Han": 68,
+    "Rel": 60,
+    "Zoom": 18,
+    "AA": 72,
+    "ChTime(ms)": 80
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Lightweight Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Agile Bowstring",
+      "Elastic String",
+      "Flexible String",
+      "High Tension String",
+      "Natural String",
+      "Polymer String",
+      "Tactile String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Carbon Arrow Shaft",
+      "Compact Arrow Shaft",
+      "Fiberglass Arrow Shaft",
+      "Helical Fletching",
+      "Natural Fletching",
+      "Straight Fletching"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Archer's Tempo",
+      "Dragonfly",
+      "Empty Traits Socket",
+      "Perfect Float",
+      "Rapid Hit",
+      "Shot Swap",
+      "Slickdraw",
+      "Sneak Bow"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Empty Traits Socket",
+      "Explosive Head",
+      "Frenzy",
+      "Harmony",
+      "Opening Shot",
+      "Successful Warm-Up",
+      "Swashbuckler",
+      "Under-Over"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Ambush",
+      "Empty Origins Socket",
+      "Veist Stinger"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Champion Memento Tracker",
+      "Crucible Tracker",
+      "Dawning Memento Tracker",
+      "Gambit Memento Tracker",
+      "Games Memento Tracker",
+      "Garden of Salvation Memento Tracker",
+      "Iron Banner Memento Tracker",
+      "Kill Tracker",
+      "Lost Memento Tracker",
+      "Monolithic Memento Tracker",
+      "Nightfall Memento Tracker",
+      "Solstice Memento Tracker",
+      "Trials Memento Tracker",
+      "Vault of Glass Memento Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: Season of the Seraph Activities"
+  },
+  "Hierarchy of Needs": {
+   "hash": 4174431791,
+   "tier": null,
+   "ammo": "Primary",
+   "dmg": "Solar",
+   "stats": {
+    "Draw(ms)": 800,
+    "Imp": 92,
+    "Acc": 80,
+    "Sta": 77,
+    "Han": 33,
+    "Rel": 30,
+    "Zoom": 20,
+    "AA": 86,
+    "ChTime(ms)": 20
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Guidance Ring"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Elastic String"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Fiberglass Arrow Shaft"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Apollonic Tangent"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Crucible Tracker",
+      "Kill Tracker"
+     ]
+    ]
+   ],
+   "source": "Source: \"Spire of the Watcher\" Dungeon"
+  },
+  "Heirloom": {
+   "hash": 1685137410,
+   "tier": "Exotic",
+   "ammo": "Heavy",
+   "dmg": "Solar",
+   "stats": {
+    "Imp": 44,
+    "Han": 35,
+    "Rel": 37,
+    "Vel": 33,
+    "Zoom": 18,
+    "AA": 27,
+    "RPM": 20,
+    "Mag": 90,
+    "AmmoGen": 45,
+    "AE": 5
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "Bolt Thrower"
+     ]
+    ],
+    [
+     "WEAPON PERKS",
+     [
+      "Ultralight Rail",
+      "Light Heatsink",
+      "Bullwhacker",
+      "Short-Action Stock"
+     ]
+    ],
+    [
+     "CATALYST",
+     [
+      "Heirloom Catalyst (socket)"
+     ]
+    ]
+   ],
+   "source": "Equilibrium dungeon (Renegades); catalyst via attunement + encounters"
+  },
+  "A Good Shout": {
+   "hash": 649691506,
+   "tier": "Legendary",
+   "ammo": "Heavy",
+   "dmg": "Void",
+   "stats": {
+    "Imp": 47,
+    "Han": 37,
+    "Rel": 59,
+    "Vel": 55,
+    "Zoom": 19,
+    "AA": 82,
+    "RPM": 80,
+    "AmmoGen": 60,
+    "AE": 16,
+    "Persistence": 16
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "High-Impact Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS (parcial, v. curada)",
+     [
+      "Accelerated Assault",
+      "Problem Solver",
+      "Vanguard Determination"
+     ]
+    ]
+   ],
+   "source": "World drop (ciclo Renegades)"
+  },
+  "Submersion": {
+   "hash": 1724104236,
+   "tier": "Legendary",
+   "ammo": "Heavy",
+   "dmg": "Stasis",
+   "stats": {
+    "Imp": 47,
+    "Han": 29,
+    "Rel": 42,
+    "Vel": 42,
+    "Zoom": 19,
+    "AA": 53,
+    "RPM": 80,
+    "AmmoGen": 26,
+    "AE": 14,
+    "Persistence": 25
+   },
+   "sockets": [
+    [
+     "INTRINSIC TRAITS",
+     [
+      "High-Impact Frame"
+     ]
+    ],
+    [
+     "WEAPON PERKS (v. curada)",
+     [
+      "Contending Cascade"
+     ]
+    ]
+   ],
+   "source": "Events (retirados) - ver disponibilidad"
+  },
+  "Service of Luzaku": {
+   "hash": 4284533075,
+   "tier": "Legendary",
+   "ammo": "UNKNOWN",
+   "dmg": "Solar",
+   "stats": {},
+   "sockets": [],
+   "source": "Season Pass (Lawless) - stats pendientes de extracción"
+  }
+ }
+}

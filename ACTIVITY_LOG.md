@@ -21,3 +21,19 @@
 - Builds en cola (ver `builds/BUILD_INDEX.md`): solo-endgame con Wish-Ender, GM con cobertura total de Champions, poison Void con Le Monarque/A Good Shout, Solar ignitions con Ticuu's, Strand suspend con Wish-Keeper, Stasis con Verglas, heavy bows vs jefes, PvP.
 
 **Publicación:** commit en la rama de sesión + PR hacia `main` (limitación de plataforma de la sesión actual: el push directo a main no está permitido por el entorno; el PR queda como puente de un clic).
+
+## Sesión 2 — 2026-12-26 · AUDIT-001 (auditoría técnica independiente)
+
+**Alcance:** auditoría completa de la información existente (sin builds nuevas).
+
+**Trabajo realizado:**
+1. Verificación DIRECTA de notas oficiales 9.7.0 (chunks 0/6/7/8 de bungie.net): perks (Adagio 30% arcos, Focused Fury 25%, Full Court/LI 35%, Reservoir Burst, Collective Action, Cascade Point 2-crits para arcos, Gun and Run draw speed), exóticos (Heirloom buffs + catalizador Incandescent, Trinity fix, HoN scorch seekers).
+2. **Acceso real al Destiny 2 Manifest** (endpoint oficial, versión 245114.26.10.13.2000-1-bnet.66137) + dump verbatim del mismo hash vía mirror GitHub verificado → extracción de 49 arcos con stats/pools/textos oficiales (`weapons/manifest/bows_extract.json`).
+3. Hallazgos mayores: Le Monarque = **Overload** (texto oficial); Wish-Ender = **Barrier** (texto oficial); Leviathan's Sigh = volatile (no Weaken); Trinity draw 700 ms; Heirloom Manejo 35 (no 90) y "Bullwhacker" (no Big Game Hunter); Heirloom = Combat Bow (no Crossbow) → H-011 refutada; Lucky Raspberry rework (**jolt-driven**); Oathkeeper rework (daño por hold + AE); Bushido Iaido/Unfaltering Focus textos oficiales; Wish-Keeper sin catalizador (Refits); breakerType null (Anti-Champion 2.0).
+4. Re-etiquetado de evidencia: CONFIRMED_EMPIRICALLY por fuentes comerciales → COMMUNITY_REPORTED; taxonomía de fiabilidad en SOURCES v2.
+5. B001 re-auditada (v2) — veredicto: mantener como candidata; cálculo del stat Weapons corregido por categorías.
+6. AGENTS.md creado como punto de entrada (remite a PROTOCOL.md; nota honesta sobre carga automática).
+
+**Entregable:** `audit/AUDIT-001_REPORT.md` (10 secciones).
+
+**Publicación:** ver abajo (estado de publicación exacto).

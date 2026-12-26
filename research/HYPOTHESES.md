@@ -1,29 +1,35 @@
 # Registro de hipótesis — Destiny 2 Bow Lab
 
-> Toda hipótesis aquí es trabajo en curso. Nada de esto debe citarse como hecho confirmado.
-> Estados: HYPOTHESIS → (THEORETICALLY_VALIDATED | REFUTED | CONFIRMED_EMPIRICALLY | CONFIRMED_IN_GAME) → (OUTDATED).
+**v2 — AUDIT-001 (2026-12-26).** Regla de la auditoría: una página comercial que repite una afirmación NO la confirma; lo máximo que otorga es `COMMUNITY_REPORTED`.
 
-| ID | Hipótesis | Estado | Plan de verificación | Actualizada |
+| ID | Hipótesis | Estado tras auditoría | Evidencia / plan | Act. |
 | --- | --- | --- | --- | --- |
-| H-001 | Los buffs 9.7.0 de arcos (primario 30/40% + arco 20/40%) se acumulan como multiplicadores independientes y no como bucket aditivo único. | HYPOTHESIS | Test de daño en juego vs Manifest (con/sin buffs, blanco de nivel conocido); o encontrar estudio comunitario de 9.7.0 con capturas. | 2026-12-26 |
-| H-002 | El 2p **Iaido** (set Bushido) se activa con **cada draw completo** del arco (no solo tras reload), creando un loop de healing por disparo en arcos. | HYPOTHESIS | Texto exacto del perk en light.gg/D2Foundry; test en juego con arco y sin arco. | 2026-12-26 |
-| H-003 | Heirloom (Balanced Heat) aturde **Unstoppable** (declara su intrínseco) a pesar de la regla general Balanced Heat → Overload de la tabla 9.7.0; igualmente Leviathan's Breath aturde Unstoppable. | HYPOTHESIS (parcialmente CONFIRMED_EMPIRICALLY por fuentes secundarias) | Verificar en juego con un Champion Unstoppable; revisar tooltip de arma. | 2026-12-26 |
-| H-004 | Con el buff 9.7.0, Trinity Ghoul con catalizador one-shottea menores estándar y dispara Lightning Rod en cadena casi permanente en contenido ≤ Master. | CONFIRMED_EMPIRICALLY (fuentes [S09]) | Reproducir lógicamente con el modelo de daño; validar threshold vs salud de menores en GM. | 2026-12-26 |
-| H-005 | Oathkeeper (Titan) sigue funcional para Wish-Keeper/retención de tensado y NO fue tocado por el tuning pass 9.7.0; su sinergia con Wish-Keeper (suspend) permite "storing" de ataduras. | HYPOTHESIS | Buscar cambios de Oathkeeper en notas 2025-2026; verificar interacción Oathkeeper×Wish-Keeper vigente. | 2026-12-26 |
-| H-006 | El stat **Weapons a 200** aplica su +15% a arcos primarios/exóticos y se acumula de forma multiplicativa con Radiant. | HYPOTHESIS (dato de stats de [S20] VERIFIED_FROM_OFFICIAL_DATA-parcial) | Confirmar el efecto del stat en tooltip en juego; test multiplicativo. | 2026-12-26 |
-| H-007 | El veneno de Le Monarque escala con Weaken (Weaken amplifica el DoT del veneno). | HYPOTHESIS | Test en juego (veneno con/sin Weaken). | 2026-12-26 |
-| H-008 | Ticuu's Divination es viable como motor de ignitions Solar post-9.7.0 (scorch de hip-fire → ignitions; sinergia con Dawn Chorus rework). | HYPOTHESIS | Documentar mecánica exacta de Sacred Flame/Causality en 9.7.0; test de generación de ignitions. | 2026-12-26 |
-| H-009 | Wish-Keeper + Oathkeeper + builds Strand de suspend ofrecen la mejor cobertura de control de campo entre los arcos (suspend aturde Unstoppable y congela el campo). | HYPOTHESIS | Investigar aspectos actuales de Strand y tuning post-EoF/Renegades. | 2026-12-26 |
-| H-010 | Los arcos High-Impact (heavy) legendaria (A Good Shout, Opaque Hourglass, Submersion, Mercury-A?) reciben el bucket "Heavy" (+10% daño Heavy del stat Weapons) y son la vía para un "bow DPS" legítimo contra jefes medianos. | HYPOTHESIS | Verificar ammo/elemento/draw de cada uno; test DPS vs targets estándar de la comunidad. | 2026-12-26 |
-| H-011 | El +10% vs jefes/Champions de Crossbows aplica a Heirloom (tipo Crossbow) además de su bucket de arco. | HYPOTHESIS | Tooltip + test vs boss dummy. | 2026-12-26 |
-| H-012 | Los set bonuses siguen activos fuera de Crucible sin restricciones en GM/dungeons/raids (9.7.0.4 solo los sacó de Crucible). | THEORETICALLY_VALIDATED sobre fuentes [S07] | Confirmar en una run de dungeon con Bushido 4p. | 2026-12-26 |
+| H-001 | Los buffs 9.7.0 de arcos (primario 30/40% + arco 20/40%) se acumulan multiplicativamente (no como bucket aditivo único). | **HYPOTHESIS** (sin cambios) | Solo la palabra "additional" en notas oficiales. Plan: test de daño en juego contra Manifest, o estudio comunitario con capturas de la era 9.7.0. | 2026-12-26 |
+| H-002 | El 2p Iaido (Bushido) se activa con cada draw completo del arco (healing por kill tras full draw). | **THEORETICALLY_VALIDATED (texto)** | Texto oficial del Manifest: "Final blows with freshly drawn or reloaded weapons heal you." — "freshly drawn" aplica por el texto; magnitud del heal pendiente de juego. | 2026-12-26 |
+| H-003 | Heirloom y Leviathan's Breath aturden Unstoppable. | **HYPOTHESIS (debilitada)** | Los textos VIGENTES del Manifest (Bolt Thrower: "High power explosive bolts"; Leviathan's Sigh: knockback + volatile) NO declaran stun. Las afirmaciones de dic-2025 (Destinypedia/Total Apex) son `COMMUNITY_REPORTED`/posiblemente `OUTDATED`. La regla oficial High-Impact→Unstoppable SÍ aplica a A Good Shout/Submersion/Opaque Hourglass (High-Impact Frame confirmado en Manifest). Plan: tooltip en juego + test vs Champion. | 2026-12-26 |
+| H-003b | Leviathan's Breath aturde por su mecánica concusiva (knockback) aunque el texto no lo declare. | **HYPOTHESIS** | Test en juego vs Champion Unstoppable. | 2026-12-26 |
+| H-004 | Trinity Ghoul con catalizador one-shottea menores y encadena Lightning Rod casi permanente en contenido ≤ Master. | **COMMUNITY_REPORTED** (degradado desde CONFIRMED_EMPIRICALLY) | Fuentes comerciales post-9.7.0 [S09]; base perk oficial: precision kills → cadena. El rol del catalizador ("cualquier kill Arc") sin re-verificación. Plan: reproducir con modelo de daño vs salud de menores por dificultad. | 2026-12-26 |
+| H-005 | Oathkeeper permite "storing" de ataduras de Wish-Keeper (sinergia máxima de control). | **HYPOTHESIS (actualizada)** | Texto oficial actual de Adamantine Brace: hold indefinido + **bonus de daño escalado por duración de hold + AE de arcos** (rework confirmado por Manifest). La interacción con Snareweaver sigue sin evidencia. Plan: test con Wish-Keeper + Oathkeeper. | 2026-12-26 |
+| H-006 | Stat Weapons: 0–100 = daño vs minor/major; 101–200 = daño vs boss/Guardian + bricks; acumulación multiplicativa con Radiant. | **HYPOTHESIS (estructura)** / el reparto por tramos es `COMMUNITY_REPORTED` (fuente que reproduce preview oficial EoF) | Falta confirmación oficial directa de umbrales/% y del modelo de acumulación. Plan: tooltips en juego + test por categorías. **v1 de B001 aplicó +15% universal — error corregido.** | 2026-12-26 |
+| H-007 | Weaken amplifica el DoT del veneno de Le Monarque. | **HYPOTHESIS** | Sin evidencia. Plan: test con/sin Weaken. | 2026-12-26 |
+| H-008 | Ticuu's Divination como motor de ignitions Solar (mark/detonate + Dawn Chorus). | **HYPOTHESIS (reforzada)** | Textos oficiales del Manifest confirman el kit mark/detonate (Sacred Flame/Causality Arrows/Quiver). Falta: interacción con mecánicas de ignition de 9.7.0 y el rework de Dawn Chorus. Plan: documentar ciclo y testear. | 2026-12-26 |
+| H-009 | Wish-Keeper + Oathkeeper = mejor control de campo entre arcos (suspend masivo + hold de ataduras). | **HYPOTHESIS** | Snareweaver (texto oficial) + Oathkeeper rework. Falta evidencia de la interacción y del pool actual de Strand. | 2026-12-26 |
+| H-010 | Heavy bows (A Good Shout/Submersion/Opaque Hourglass) son la vía para "bow DPS" contra jefes; reciben el bucket Heavy del stat Weapons. | **HYPOTHESIS (reforzada)** | Manifest confirma: High-Impact Frame + Heavy ammo + RPM 80 + stat Ammo Generation. Regla oficial: High Impact → **Unstoppable** (cobertura de Champion extra). Falta: DPS real, reservas, bricks. | 2026-12-26 |
+| H-011 | El +10% vs jefes de "Crossbows" aplica a Heirloom. | **REFUTED** (como regla de tipo) | El Manifest clasifica Heirloom como Combat Bow (categoría "Bows", sin categoría Crossbow). En su lugar, Heirloom recibió **buffs específicos del arma en 9.7.0** (+10% boss, +20% miniboss/Champion) — texto oficial. | 2026-12-26 |
+| H-012 | Los set bonuses siguen activos fuera de Crucible (9.7.0.4 solo los retiró de PvP). | **THEORETICALLY_VALIDATED** sobre fuentes [S07] | Confirmar en juego con Bushido 4p en dungeon. | 2026-12-26 |
+| H-013 (nueva) | Le Monarque aturde Overload con cualquier perfect draw (no solo precision), y su veneno escala con el buff de arcos 9.7.0. | **HYPOTHESIS** (la cobertura Overload está en el texto oficial; la semántica exacta del stun y el escalado del veneno, no) | Texto oficial: "Fires poison arrows on perfect draw. Strong against [Disruption] Overload Champions." Plan: test vs Overload Champion. | 2026-12-26 |
+| H-014 (nueva) | El catalizador de Trinity Ghoul ("cualquier kill con daño Arc dispara Lightning Rod") sigue vigente tal como se conoce históricamente. | **HYPOTHESIS** | El Manifest solo trae el texto genérico del item catalizador; la nota 9.7.0 solo fix de ammo. Plan: extraer perk del catalizador del Manifest (socket del arma masterworked) o test en juego. | 2026-12-26 |
 
 ## Hipótesis archivadas / refutadas
 
-(ninguna todavía)
+- **H-011 → REFUTED** (2026-12-26): Heirloom no es tipo Crossbow en el Manifest; sus buffs de jefe son específicos del arma. Se conserva la entrada para trazabilidad.
+- **(v1) "Le Monarque = Barrier por arquetipo" → OUTDATED** (2026-12-26): el texto oficial del intrínseco declara Overload. Documentado en `weapons/EXOTIC_BOWS.md`.
+- **(v1) "Leviathan's Breath aplica Weaken" → OUTDATED**: el texto vigente declara volatile.
 
-## Deuda de investigación vinculante
+## Deuda de investigación vinculante (actualizada)
 
-- Extraer stats de todos los arcos del **Manifest de Bungie API** (draw time, impacto, pools de perks legales, origin traits) para poblar las tablas del catálogo con `VERIFIED_FROM_OFFICIAL_DATA`.
-- Verificar catalizadores de los 9 arcos exóticos.
-- Revisar los chunks restantes de las notas 9.7.0 para perks y exóticos de armadura.
+- Extraer pools de fabricación de Non-Denouement y textos de origin traits (SandboxPatternDefinition/plugsets profundos).
+- Extraer textos de perks de catalizadores de arcos (plugs del socket de catalizador con arma masterworked en datos).
+- Stats y sockets de Service of Luzaku (hash 4284533075).
+- Pasada de subclases 2026 (aspectos/fragmentos Arc/Strand/Solar/Stasis vigentes).
+- Tests de H-001/H-006 (acumulación) — requieren evidencia de juego.

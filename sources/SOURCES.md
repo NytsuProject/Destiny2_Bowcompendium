@@ -1,43 +1,69 @@
 # Registro de fuentes — Destiny 2 Bow Lab
 
-> Formato: ID · Fuente · URL · Fecha de publicación · Fecha de consulta · Afirmaciones que respalda · Fiabilidad.
-> "cita indirecta" = la afirmación se obtuvo vía reprodución de la fuente original por un tercero (buscador/agregador); marcar para re-verificación directa cuando sea crítica.
+**v2 — AUDIT-001 (2026-12-26).** Taxonomía de fiabilidad redefinida. Las fuentes se añaden, no se borran; correcciones marcadas inline.
 
-| ID | Fuente | URL | Publicada | Consultada | Respalda | Fiabilidad |
+## Taxonomía de fiabilidad
+
+| Clase | Descripción |
+| --- | --- |
+| `OFICIAL` | bungie.net (notas, artículos, help) leído directamente por el lab en esta sesión. |
+| `OFICIAL_INDIRECTA` | bungie.net citado vía reproducción de terceros (marcar para re-verificación). |
+| `MANIFEST` | Datos del Destiny 2 Manifest verificado (endpoint oficial + mirror verbatim del mismo hash de versión). |
+| `BD_COMUNITARIA` | light.gg, D2Foundry, godroll.tv, DIM: bases de datos de la comunidad — útiles, NO documentación oficial. |
+| `WIKI_COMUNITARIA` | Destinypedia y similares: historial editorial comunitario, puede desfasarse. |
+| `GUIA_COMERCIAL` | Guías de servicios/comercio: útil para pistas, **nunca prueba empírica**. |
+| `FORO_COMUNITARIO` | Reddit/foros: reportes de jugadores sin metodología verificada. |
+
+## Fuentes verificadas directamente por el lab (OFICIAL)
+
+| ID | Fuente | URL | Publicada | Consultada | Respalda |
+| --- | --- | --- | --- | --- | --- |
+| S01a | Bungie.net — Destiny 2 Update 9.7.0, chunks 0,6 (introducción, actividades, Anti-Champion 2.0, tipos de arma, buffs de arcos, buckets, Crossbows, ammo) | https://www.bungie.net/7/en/News/Article/destiny_update_9_7_0 | 2026-06-09 | 2026-12-26 | Buffs de arcos +20/40%, tabla Anti-Champion por arquetipo, Crossbows +10% vs jefes/Champs, buckets primarios/especiales, crafted→T5 |
+| S01b | Bungie.net — misma URL, chunks 7–8 (exóticos + perks) | (idem) | 2026-06-09 | 2026-12-26 | Heirloom buffs (+20% miniboss/Champ, +10% boss, catalizador Incandescent), Trinity fix, HoN scorch seekers, **Adagio arcos 20→30%**, Focused Fury 25%, Full Court/LI 35%, Reservoir Burst 30%, Collective Action 30% PvE, Cascade Point (2 crits para arcos), Gun and Run (draw speed en arcos), Advanced Reflexes +5% |
+| S01-URL-check | La URL de S01 responde y su contenido coincide con lo citado | (idem) | — | 2026-12-26 | Validez de la URL |
+| MANIFEST-1 | Destiny 2 Manifest — endpoint oficial | https://www.bungie.net/Platform/Destiny2/Manifest/ | versión 245114.26.10.13.2000-1-bnet.66137 | 2026-12-26 | Versión vigente del Manifest |
+| MANIFEST-2 | Dump verbatim del mismo manifest version (mirror GitHub `sickontuesdays/destiny-manifest-data`, extraído 2026-12-22T23:48:42Z, verificado idéntico en versión) | https://github.com/sickontuesdays/destiny-manifest-data | 2026-12-22 | 2026-12-26 | **Stats de 49 arcos, pools de perks, intrínsecos y textos oficiales** (Lightning Rod, Poison Arrows con Overload, Queen's Wrath con Barrier, Leviathan's Sigh volatile, Snareweaver, Sacred Flame/Causality, Hail Storm, Guidance Ring/Apollonic Tangent, Bolt Thrower/Bullwhacker, Probability Matrix de Lucky Raspberry, Adamantine Brace de Oathkeeper, Iaido/Unfaltering Focus, Collective Purpose), catalizadores de arcos exóticos (incl. Wish-Keeper sin catalizador), Bushido set (hash 1083114430), 55 sets con setPerks — ver `weapons/manifest/bows_extract.json` |
+
+## Fuentes con verificación parcial (OFICIAL_INDIRECTA / pendientes de lectura directa)
+
+| ID | Fuente | URL | Consultada | Clase | Respalda | Nota auditoría |
 | --- | --- | --- | --- | --- | --- | --- |
-| S01 | Bungie.net — Destiny 2 Update 9.7.0 (notas oficiales) | https://www.bungie.net/7/en/News/Article/destiny_update_9_7_0 | 2026-06-09 | 2026-12-26 (chunks 0 y 6 leídos directamente) | Buffs de arcos (+20% base/+40% élite), tabla Anti-Champion 2.0, cambios de perks (Adagio arcos 20→30% — vía S06 textual), buckets de daño primarios/especiales, Crossbows +10% vs jefes/Champions, gear tier upgrades de crafted/adepts, ammo system, raids/dungeons rewards, Feats | OFICIAL (leído directamente; secciones restantes pendientes) |
-| S02 | Bungie.net — "Monument of Triumph is Live" | https://www.bungie.net/7/en/News/Article/monument_of_triumph_is_live | 2026-06-09 | 2026-12-26 (cita indirecta) | Catalizadores 25+9, gear tiering de crafted, exotic armor T5, set bonuses, armor archetypes, ornament transmog, rotación SRL/Heavy Metal | OFICIAL (cita indirecta) |
-| S03 | Bungie Help — MoT Support Guide | https://help.bungie.net/hc/en-us/articles/49848696022548 | ~2026-06 | 2026-12-26 (cita indirecta) | Fin de actualizaciones de contenido, Triumphant Rewards Pass, retiro de eventos, Bright Engram focusing | OFICIAL (cita indirecta) |
-| S04 | Bungie.net — "Every End is a New Beginning" | https://static01.bungie.net/7/en/News/Article/d2_may_21_2026 | 2026-05-21 | 2026-12-26 (cita indirecta) | Anuncio de final de live-service, exotics tuning pass, raid/dungeon loot updates | OFICIAL (cita indirecta) |
-| S05 | Wikipedia — Destiny 2 post-release content | https://en.wikipedia.org/wiki/Destiny_2_post-release_content | actualizada 2026-11-13 | 2026-12-26 (cita indirecta) | Cronología de expansiones (EoF jul-2025, Renegades dic-2025), cancelación Year 9, MoT como final update, The Collection | ENCILOPÉDICA |
-| S06 | SenseOS — Destiny 2 patch notes guide | https://senseos.gg/wiki/destiny-2/ | actualizada ~2026-11 | 2026-12-26 (cita indirecta) | **Reproducción textual de la sección Bows/Adagio de 9.7.0**, parche 19-nov-2026, tabla de tier list por modo, cambios PvP | SECUNDARIA ALTA (reproduce notas oficiales textualmente) |
-| S07 | Guardian Sherpa — Destiny 2 Patch Notes 2026 | https://guardiansherpa.com/blogs/news/destiny-2-patch-notes-2026 | actualizada 2026-11-24 | 2026-12-26 (cita indirecta) | Lista de parches 9.7.0→9.7.0.6 con fechas y contenido (9.7.0.4 set bonuses fuera de Crucible) | SECUNDARIA ALTA |
-| S08 | Epiccarry — MoT Full Breakdown | https://epiccarry.com/blogs/destiny-2-monument-of-triumph-guide/ | ~2026-06 | 2026-12-26 (cita indirecta) | Tuning pass de exóticos de armadura por clase (lista), champion assignments de exóticos (Trinity=Overload, Wish-Ender=Barrier...), armor archetypes nuevos, vault/loadouts | SECUNDARIA ALTA |
-| S09 | Gaming ProMax — Best Exotic Weapons 2026 | https://gamingpromax.com/destiny-2-best-exotic-weapons/ | ~2026-06-25 | 2026-12-26 (cita indirecta) | Estado de arcos exóticos post-9.7.0 (Trinity/Le Monarque/Wish-Ender/Leviathan's), buff de arcos, catalizadores, nerfs (Telesto/Rocket Pulse) | SECUNDARIA MEDIA (tono comercial; contrastar) |
-| S10 | GamingCY — Best Legendary Weapons (MoT) | https://gamingcy.com/blog/best-legendary-weapons-in-destiny-2 | ~2026-11 | 2026-12-26 (cita indirecta) | Focused Fury 25%, Full Court/LI 35%, resumen de buckets PvE 9.7.0, Adagio | SECUNDARIA MEDIA |
-| S11 | GeekyInc — Best Builds Dec 2026 | https://www.geekyinc.com/destiny-2-best-builds/ | 2026-12-25 | 2026-12-26 (cita indirecta) | Meta de builds post-9.7.0 (Stasis Titan, Dawn Chorus rework, Galanor/Blade Barrage buff, Arc Souls nerf), 9.7.0.1 fix Galanor | SECUNDARIA ALTA (metodología indexada) |
-| S12 | Destinypedia — Heirloom | https://www.destinypedia.com/Heirloom | actualizada 2026-12-23 | 2026-12-26 (cita indirecta) | Datos completos de Heirloom: stats, perks (Bolt Thrower/Big Game Hunter/Ultralight Rail), catalizador (scorch), origen Bowcaster, Anti-Unstoppable | WIKI ALTA |
-| S13 | Total Apex — Heirloom Review | https://totalapexentertainment.com/gaming/heirloom-exotic-review/ | 2025-12-29 / act. 2026-04-10 | 2026-12-26 (cita indirecta) | Mecánica Heat (Balanced Heat, 3 cargas, Perfect Vent), obtención (Equilibrium 3/semana), valoración empírica de rendimiento y PvP | SECUNDARIA (empírica) |
-| S14 | Destinypedia — Combat Bow | https://www.destinypedia.com/Combat_Bow | act. 2026-04-08 | 2026-12-26 (cita indirecta) | Lista histórica de arcos y fuentes, mecánica de draw time, frames | WIKI ALTA |
-| S15 | Godroll.tv — All Combat Bows | https://godroll.tv/weapons/combat-bow | ~2026 | 2026-12-26 (cita indirecta) | Catálogo actualizado de arcos con frame/elemento/fuente (A Good Shout, Non-Denouement, Mercury-A, Opaque Hourglass, Submersion, King Orfeo, Anamnesis, etc.; Heirloom "Bolt Thrower RPM 20") | BASE DE DATOS |
-| S16 | Dexerto — All Renegades weapons | https://www.dexerto.com/wikis/destiny-2/all-renegades-weapons/ | act. 2025-12-17 | 2026-12-26 (cita indirecta) | Perks de A Good Shout, lista de armas Renegades, heat weapons | SECUNDARIA ALTA |
-| S17 | RetroNoob — Renegades weapons & perks | https://retronoob.com/destiny-2-renegades-weapons-and-perks/ | 2025-12-03 | 2026-12-26 (cita indirecta) | Lista de armas Renegades, perks nuevos (Cooling Baubles, Delicate Tuning, Thermal Atomization) | SECUNDARIA MEDIA |
-| S18 | PCGamesN — Renegades details | https://www.pcgamesn.com/destiny-2/new-expansion-release-date | act. 2026-06-09 | 2026-12-26 (cita indirecta) | Gear Renegades (Heirloom/"Heirbloom" Bowcaster, Praxic Blade, Fortune's Favor...) | SECUNDARIA MEDIA |
-| S19 | TheGamePost — Equilibrium loot table | https://thegamepost.com/destiny-2-equilibrium-loot-table-dungeon/ | 2025-12-14 | 2026-12-26 (cita indirecta) | Heirloom: Solar, Heavy, dungeon Equilibrium, no craftable, origin trait Imperial Allegiance | SECUNDARIA ALTA |
-| S20 | TheGamer — Armor 3.0 (Edge of Fate) | https://www.thegamer.com/destiny-2-edge-of-fate-armor-rework-guide/ | 2025-08-01 | 2026-12-26 (cita indirecta) | Stat Weapons 0–200 y efectos (+15% daño Primary/Special), set bonuses (Bushido/TechSec/Last Discipline/...), tiers de armadura | SECUNDARIA ALTA |
-| S21 | TheGamer — Gear Tiers | https://www.thegamer.com/destiny-2-gear-tiers-explained/ | 2025-07-15 | 2026-12-26 (cita indirecta) | Sistema de tiers T1–T5, exotic no tiered, crafted no tiered (pre-MoT) | SECUNDARIA ALTA |
-| S22 | Lightbearer Saga — Gear Tiers post-MoT | https://lightbearersaga.com/destiny-2-gear-tiers-explained/ | act. 2026-10-21 | 2026-12-26 (cita indirecta) | Actualización post-9.7.0: tier upgrading de armas, crafted a T5, enhanced mods a T3 | SECUNDARIA ALTA |
-| S23 | light.gg — MoT Armor Set Bonuses | https://www.light.gg/armor/set-bonuses/ | ~2026-06-11 | 2026-12-26 (cita indirecta) | Lista de set bonuses (Bushido 4p bow defense, Shrewd/Thriving Survivor) | BASE DE DATOS |
-| S24 | Antewise — Champion Stun Chart | https://game.antewise.com/guides/d2-champion-stun-chart/ | act. 2026-11-02 | 2026-12-26 (cita indirecta) | Asignaciones de champion por frame, Radiant/Volatile ya no aturden Barrera, verbos con interacción | SECUNDARIA ALTA |
-| S25 | OnlyFarms — Champions glossary | https://onlyfarms.gg/wiki/destiny/destiny-2-glossary | act. 2026-11-02 | 2026-12-26 (cita indirecta) | Anti-Champion 2.0 resumen, stasis shatter → Unstoppable | SECUNDARIA MEDIA |
-| S26 | Boostroyal — Season state | https://boostroyal.com/destiny-2-season | act. 2026-12-21 | 2026-12-26 (cita indirecta) | Sin temporada nueva; Triumphant Pass permanente; roadmap post-MoT | SECUNDARIA MEDIA |
-| S27 | CarrySquad — Calendario diciembre 2026 | https://carrysquad.com/blog/destiny-2-december-2026-calendar/ | act. 2026-12-17 | 2026-12-26 (cita indirecta) | Retiro de Dawning/eventos, fechas Iron Banner/Trials dic-2026 | SECUNDARIA MEDIA |
-| S28 | LF Carry — Unvault Pass 1 | https://lfcarry.com/guides/destiny-2-unvault | act. 2026-11-21 | 2026-12-26 (cita indirecta) | Alcance del unvaulting (Red War→Forsaken, 5 raids, Menagerie), cronograma 2027-2028 | SECUNDARIA MEDIA |
-| S29 | Reddit r/DestinyTheGame — Anti-champion writeup | https://www.reddit.com/r/DestinyTheGame/comments/14nhf5g/ | 2024-06-03 | 2026-12-26 | Mecánicas históricas de anti-champion por exótico (Wish-Ender/Monarque/Leviathan's) | HISTÓRICA (pre-9.7.0; usar solo como contexto) |
-| S30 | dotesports / blueberries — Non-Denouement | https://dotesports.com/destiny/news/non-denouement-god-roll-and-best-perks-in-destiny-2 ; https://www.blueberries.gg/weapons/non-denouement-god-rolls/ | 2024-06/2024-07 | 2026-12-26 (cita indirecta) | Perks pool y godrolls de Non-Denouement, fuente Salvation's Edge | SECUNDARIA ALTA |
+| S02 | Bungie.net — Monument of Triumph is Live | https://www.bungie.net/7/en/News/Article/monument_of_triumph_is_live | 2026-12-26 | OFICIAL_INDIRECTA | Catalizadores 25+9, exotic armor T5, rotaciones | Cita indirecta; re-verificar en próxima sesión |
+| S03 | Bungie Help — MoT Support Guide | https://help.bungie.net/hc/en-us/articles/49848696022548 | 2026-12-26 | OFICIAL_INDIRECTA | Fin de live-service, retiro de eventos | idem |
+| S04 | Bungie.net — Every End is a New Beginning | https://static01.bungie.net/7/en/News/Article/d2_may_21_2026 | 2026-12-26 | OFICIAL_INDIRECTA | Anuncio de final de live-service | idem |
 
-## Reglas de uso
+## Fuentes comunitarias (re-etiquetadas en AUDIT-001)
 
-1. Toda cita en documentos del lab usa los IDs de esta tabla.
-2. Cuando un dato crítico para una build esté solo en "cita indirecta", programar re-verificación directa (fetch de la página oficial o Manifest).
-3. Las fuentes se añaden, no se borran; si una fuente queda obsoleta se marca en la columna Fiabilidad con `OUTDATED` y se conserva.
+| ID | Fuente | Clase correcta | Respalda | Nota auditoría |
+| --- | --- | --- | --- | --- |
+| S05 | Wikipedia — post-release content | WIKI_COMUNITARIA (terciaria, bien citada) | Cronología de expansiones | OK como cronología |
+| S06 | SenseOS — patch notes guide | BD/GUIA comunitaria | Reproducción textual de sección Bows/Adagio 9.7.0 | **REEMPLAZADA por S01b (lectura directa)** — se conserva para trazabilidad |
+| S07 | Guardian Sherpa — patch notes 2026 | GUIA_COMERCIAL | Lista de parches 9.7.0.1–9.7.0.6, 9.7.0.4 set bonuses fuera de Crucible | Útil; sin verificación directa aún |
+| S08 | Epiccarry — MoT breakdown | GUIA_COMERCIAL | Lista de exóticos de armadura tocados; champion assignments | **Las asignaciones de champion de exóticos aquí = COMMUNITY_REPORTED** (las oficiales viven en los textos del Manifest) |
+| S09 | Gaming ProMax — Best Exotic Weapons | GUIA_COMERCIAL | Estado post-9.7.0 de arcos exóticos | **TODO lo citado de aquí = COMMUNITY_REPORTED** (v1 lo trataba como empírico — error corregido) |
+| S10 | GamingCY — Best Legendary Weapons | GUIA_COMERCIAL | Focused Fury/Full Court/LI | **REEMPLAZADO por S01b** |
+| S11 | GeekyInc — Best Builds Dec 2026 | GUIA_COMERCIAL | Meta builds, Dawn Chorus/Galanor/Arc Souls | COMMUNITY_REPORTED |
+| S12 | Destinypedia — Heirloom | WIKI_COMUNITARIA | Stats Heirloom | **Manejo 90 contradice Manifest (35)** — prevalece el Manifest; resto coincide (Imp 44, Rel 37, Vel 33, AA 27) |
+| S13 | Total Apex — Heirloom Review | FORO/GUIA | Mecánica heat, valoración empírica | COMMUNITY_REPORTED |
+| S14 | Destinypedia — Combat Bow | WIKI_COMUNITARIA | Lista histórica | HISTÓRICA |
+| S15 | Godroll.tv — all combat bows | BD_COMUNITARIA | Catálogo de arcos | **SUPERADA por MANIFEST-2 para stats/pools** |
+| S16 | Dexerto — Renegades weapons | GUIA (prensa gaming) | Perks de A Good Shout (pools) | Pools de A Good Shout pendientes de verificación Manifest |
+| S17 | RetroNoob — Renegades perks | GUIA | Perks nuevos Renegades | COMMUNITY_REPORTED |
+| S18 | PCGamesN — Renegades | GUIA | Gear Renegades | COMMUNITY_REPORTED |
+| S19 | TheGamepost — Equilibrium loot | GUIA | Heirloom heavy/Solar | Coincide con Manifest |
+| S20 | TheGamer — Armor 3.0 | GUIA (reproduce preview oficial) | Stat Weapons 0–100/101–200, set bonuses, Bushido | **Bushido ya verificado vía MANIFEST-2**; los tramos del stat Weapons siguen COMMUNITY_REPORTED hasta confirmación |
+| S21/S22 | TheGamer/Lightbearer — Gear Tiers | GUIA | Tiers T1–T5 | Útil; puntos críticos ya en S01 (leído directo) |
+| S23 | light.gg — set bonuses | BD_COMUNITARIA | Bushido etc. | SUPERADO por MANIFEST-2 |
+| S24 | Antewise — champion chart | GUIA | Radiant/Volatile ya no aturden Barrera | CONFIRMADO también en S01 (leído directo: "weapon damage while radiant no longer stuns…") |
+| S25 | OnlyFarms — champions glossary | GUIA | Stasis shatter → Unstoppable | También en S01 |
+| S26–S28 | Boostroyal/CarrySquad/LFCarry | GUIA_COMERCIAL | Calendario, unvaulting | COMMUNITY_REPORTED |
+| S29 | Reddit — anti-champion writeup | FORO_COMUNITARIO | Histórico pre-9.7.0 | HISTÓRICA (contexto) |
+| S30 | dotesports/blueberries — Non-Denouement | GUIA | Pools ND | **Pools ND pendientes de Manifest** (crafting data) — lo citado = COMMUNITY_REPORTED |
+
+## Reglas de uso (v2)
+
+1. Toda cita usa IDs; los datos del Manifest citan `MANIFEST-2` + hash/version.
+2. `GUIA_COMERCIAL`/`WIKI_COMUNITARIA` nunca elevan una afirmación por encima de `COMMUNITY_REPORTED`.
+3. Solo `OFICIAL` (lectura directa) o `MANIFEST` permiten `VERIFIED_FROM_OFFICIAL_DATA`.
+4. `CONFIRMED_EMPIRICALLY` requiere pruebas reproducibles identificables (metodología + condiciones), no artículos.
+5. Re-verificación directa programada para S02–S04 en la próxima sesión.

@@ -1,91 +1,70 @@
 # Catálogo de arcos LEGENDARIOS — Destiny 2 (era 9.7.0)
 
-**Versión de referencia:** 9.7.0.6 · **Fecha:** 2026-12-26
-**Criterio de inclusión:** arcos con relevancia de build documentada o con obtención confirmada en el sandbox actual. La lista de light.gg/godroll muestra más arcos; se irán incorporando con verificación.
-> Elemento/arquetipo registrados solo cuando la fuente lo indica con fiabilidad; si no, `UNKNOWN` (no se inventa).
+**v2 — AUDIT-001 (2026-12-26).** Reescrito sobre el extracto oficial del Manifest (`weapons/manifest/bows_extract.json`). 45 arcos legendarios/raros equipables + heavy bows. Draw times y pools = `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` salvo indicación.
 
----
+## Arquetipos y draw times OFICIALES (Manifest)
 
-## Arquitectura de arquetipos de arco vigente
-
-| Arquetipo | Ammo | Draw base | Notas |
+| Arquetipo | Ammo | Draw base oficial | Stun oficial (notas 9.7.0) |
 | --- | --- | --- | --- |
-| Lightweight Frame | Primary | ~576 ms (histórico) | +movilidad, mejor manejo/estabilidad; stun **Overload** |
-| Precision Frame | Primary | ~684 ms (histórico) | +daño/precisión; stun **Barrier** |
-| High-Impact (heavy bows) | Heavy | UNKNOWN | RPM 80 según godroll (A Good Shout, Opaque Hourglass, Submersion); stun probable **Unstoppable** |
-| Bolt Thrower (Crossbow) | Heavy | — | Exótico Heirloom (RPM 20); Crossbows: +10% vs jefes/Champions [S01] |
+| Lightweight Frame | Primary | **567 ms** (Trinity Ghoul exótico: 700) | **Overload** |
+| Precision Frame | Primary | **600–667 ms** (Le Monarque 600; resto 667) | **Barrier** |
+| High-Impact Longbow | Heavy (A Good Shout/Submersion/Opaque Hourglass) o Primary (Mercury-A 767, Convened Recurve 800) | **767–800 ms** | **Unstoppable** (High Impact → Unstoppable según tabla oficial) |
+| Bolt Thrower (Heirloom exótico) | Heavy | sin draw (carga heat; RPM 20) | UNKNOWN (H-003) |
 
-Draw times exactos por arco: pendiente de extracción del Manifest. El buff de Adagio a arcos ahora es **+30%** de daño. [S06]
+*(v1 citaba 576/684 ms históricos — corregido con datos del Manifest.)*
 
----
+## Catálogo rápido (draw · elemento · ammo · fuente — oficial)
 
-## Destacados por rol
+### Primarios Lightweight (567 ms)
+- **Arsenic Bite-4b** — Arc · world engrams → `AVAILABLE` (fuente oficial: "Open Legendary engrams and earn faction rank-up packages")
+- **Lunulata-4b** — Stasis · world engrams → `AVAILABLE`
+- **Imperial Needle** — Void · Battlegrounds → `AVAILABLE_WITH_REQUIREMENTS`
+- **Fel Taradiddle** — Kinetic · Wellspring (Bor'gong) → `AVAILABLE_WITH_REQUIREMENTS`
+- **The Spiteful Fang** — Stasis · Black Armory/forge legacy → `UNKNOWN` (pool actual no confirmado)
+- **The Vow** — Solar · Crimson Days (evento retirado) → `LIMITED_AVAILABILITY`/`UNKNOWN`
+- **Tyranny of Heaven** — Solar · Last Wish · pools actualizados: Archer's Tempo/Burning Ambition/Dragonfly/Meganeura + **Adagio/Archer's Gambit/Collective Action/Frenzy/Golden Tricorn/Incandescent/One for All/Swashbuckler**; origin Explosive Pact → `AVAILABLE_WITH_REQUIREMENTS`
+- **Anamnesis (+Adept)** — Void · Episode: Heresy · pools: AT/Dragonfly/Perfect Float/Repulsor Brace/To the Pain + **Adagio/Demoralize/Destabilizing/Impulse Amplifier/Sword Logic**; origin Runneth Over/Willing Vessel → `AVAILABLE_WITH_REQUIREMENTS`
+- **Tripwire Canary** — Arc · Season of the Seraph ops · origin Ambush → `AVAILABLE_WITH_REQUIREMENTS`
+- **Lethophobia** — Void · Season of the Wish activities · origin Dragon's Vengeance → `AVAILABLE_WITH_REQUIREMENTS`
+- **Whispering Slab** — Void · world (v1 "reprise" nota oficial de fix de draw time 9.7.0) → `UNKNOWN` pool
 
-### Add-clear / primario de daño (PvE)
+### Primarios Precision (600–667 ms)
+- **Subtle Calamity** — Void · world engrams → `AVAILABLE`
+- **No Turning Back** — Kinetic · Spider bounties → `UNKNOWN` (fuente oficial aún en Manifest: "wanted escapee bounties for the Spider")
+- **Accrued Redemption** — Kinetic · Garden of Salvation · pools: AT/No Distractions/Quickdraw/Rangefinder + Explosive Head/Moving Target/Rampage/Rapid Hit → `AVAILABLE_WITH_REQUIREMENTS`
+- **Non-Denouement (+Adept)** — Arc · Salvation's Edge · **pools pendientes** (viven en datos de fabricación; v1 citaba pools de comunidad pre-9.7.0 → `COMMUNITY_REPORTED`) → `AVAILABLE_WITH_REQUIREMENTS`
+- **Point of the Stag** — Arc · Iron Banner ("Complete Iron Banner matches...") · pools: AT/Air Trigger/Elemental Capacitor/No Distractions/Pugilist/Strategist + Dragonfly/Eye of the Storm/Golden Tricorn/Precision Instrument/Swashbuckler/**Vorpal**; origin Skulking Wolf/Wild Card → `AVAILABLE_WITH_REQUIREMENTS`
+- **Pre Astyanax IV (+Adept)** — Solar · Nightfall/GM · pools con **Incandescent** en col 4; origin Stunning Recovery/Vanguard's Vindication/Wild Card → `AVAILABLE_WITH_REQUIREMENTS`
+- **Raconteur** — Stasis · Season of Defiance → `AVAILABLE_WITH_REQUIREMENTS`
+- **Strident Whistle** — Solar · **Vanguard strikes** ("Complete strikes and earn rank-up packages from Commander Zavala") · pools con **Incandescent/Harmony/Vorpal**; origin Vanguard's Vindication → `AVAILABLE`
+- **Under Your Skin** — Void · Season of the Risen → `AVAILABLE_WITH_REQUIREMENTS`
+- **Vengeful Whisper** — Strand · Warlord's Ruin · pools: AT/Slice/Tear + Archer's Gambit/Collective Action/Hatchling/Meganeura/Precision Instrument; origin Sundering → `AVAILABLE_WITH_REQUIREMENTS`
+- **Hushed Whisper** — Strand · fuente no legible en extracto → `UNKNOWN`
+- **King Orfeo** — Arc · "Events" (retirados) · pools con **Jolting Feedback/Rolling Storm** → `LIMITED_AVAILABILITY`
+- **Biting Winds** — Kinetic · Europa · pools modernos (Adagio/Swashbuckler/Kinetic Tremors) → `AVAILABLE_WITH_REQUIREMENTS`
+- **Fortunate Star** — (elemento None en extracto — UNKNOWN) · Solstice (retirado) · origin Dream Work → `LIMITED_AVAILABILITY`
+- **Neoptolemus II** — Kinetic · world engrams → `AVAILABLE`
+- **Hush** — Solar · Gambit · pools modernos amplios con **Incandescent/Adagio/Vorpal/Harmony/Golden Tricorn**; origin **Gun and Run** (rework 9.7.0: mejora velocidad de tensado en arcos) → `AVAILABLE_WITH_REQUIREMENTS`
+- **Wolftone Draw** — (elemento/pools no resueltos en extracto) → `UNKNOWN`
+- **Holless-IV** — Kinetic · Rare ("Earned while leveling") — irrelevante para builds
 
-**Non-Denouement** — Arc · Primary · Precision Frame
-- Fuente: raid **Salvation's Edge** (encuentros 1, 2, 4 + chests + vendor). **Craftable** (5 deepsight); perk pools actualizados y actualizable a Tier 5 desde 9.7.0. [S30][S01]
-- Perks (col 3): Archer's Tempo, Dragonfly, Strategist, Shoot to Loot, Hip-Fire Grip, Opening Shot, Impulse Amplifier. (col 4): Voltshot, Chaos Reshaped, Moving Target, Archer's Gambit, Desperate Measures, One for All, Explosive Head. Origin: Collective Purpose. [S30]
-- Godroll PvE: **Archer's Tempo + Voltshot** (jolt = cobertura Overload activa) o **Chaos Reshaped** (+35% daño y healing en combate). [S30]
-- Estado: `AVAILABLE_WITH_REQUIREMENTS` (TFS; raid featured con rotación). Jolt adicional = anti-Overload redundante con el stun intrínseco pero útil para control.
-- Nota: el godroll AT+Voltshot compite directamente con Trinity Ghoul en rol; ventaja de Trinity: exótico (libera slot kinetic/energy para otro arma; bucket exótico 40%).
+### High-Impact Longbow (767–800 ms)
+- **Mercury-A** — Kinetic · **Primary ammo** · Edge of Fate activities · pools: Rapid Hit/Built to Blast/Demolitionist/Attrition Orbs + **Adagio/High Ground/Kinetic Tremors/Precision Instrument/Elemental Honing**; origin Vanguard Determination → `AVAILABLE_WITH_REQUIREMENTS`
+- **Convened Recurve** — Void · **Primary** · Fireteam Ops · pools: Built to Blast/Dimensional Shift/Moving Target/Repulsor Brace/Withering Gaze + **Adagio/Butterfly/Demoralize/Destabilizing/Snapshot**; origin Vanguard Determination → `AVAILABLE`
+- **A Good Shout** — Void · **Heavy** · RPM 80 · Imp 47 · AA 82 · Ammo Gen 60 · world drop Renegades → `AVAILABLE_WITH_REQUIREMENTS` (pools completos pendientes; v. curada muestra Accelerated Assault/Problem Solver/Vanguard Determination)
+- **Submersion** — Stasis · **Heavy** · RPM 80 · Events (retirados) → `LIMITED_AVAILABILITY` (posible via vendor Monument; verificar)
+- **Opaque Hourglass** — (elemento no resuelto en extracto) · **Heavy** · The Desert Perpetual · pools pendientes → `AVAILABLE_WITH_REQUIREMENTS`
 
-**A Good Shout** — Void · **Heavy ammo** · High-Impact Frame (RPM 80) — "primer Heavy Combat Bow Void"
-- Fuente: world drop (ciclo Renegades/Pinnacle Ops). [S15][S16]
-- Perks: (col 3) No Distractions, Bolt Scavenger, Built to Blast, Withering Gaze, Repulsor Brace, Envious Arsenal; (col 4) Butterfly, Box Breathing, High Ground, Destabilizing Rounds, Rampage, Demoralize. [S16]
-- Sinergias Void claras: **Repulsor Brace + Destabilizing Rounds** (overshield al matar volatilizados), Built to Blast con Void Overshield.
-- Estado: `AVAILABLE` (world drop activo según [S15]); verificación de pool actual pendiente.
+## Origin traits oficiales relevantes para arcos (Manifest + notas 9.7.0)
 
-**Anamnesis** — Void · Primary · Lightweight — Fuente: Episode: Heresy (+ Adept). Estado `AVAILABLE` (episodios no se retiran); perks pendientes. [S15]
+- **Collective Purpose** (raid TFS): *"…Bows receive faster draw time… scales with the number of nearby allies."*
+- **Gun and Run** (Gambit; rework 9.7.0): *"…on Bows, this briefly improves draw speed."*
+- **Vanguard Determination / Wild Card / Skulking Wolf / Ambush / Sundering / Runneth Over / Dream Work / Search Party / Explosive Pact / Dragon's Vengeance / Noble Deeds / Land Tank / Psychohack / Winterized Gear / Imperial Allegiance**: textos pendientes de extracción individual.
 
-**Lunulata-4b** — Stasis · Primary · Lightweight — world drop. [S15]
+## Perks notables confirmados en pools de arcos (Manifest)
 
-**Neoptolemus II** — Kinetic · Primary · Precision — world drop. [S15]
+Adagio (30% desde 9.7.0), Archer's Tempo, Archer's Gambit, Incandescent (Hush/Pre Astyanax/Strident Whistle/Tyranny), Jolting Feedback (King Orfeo), Rolling Storm, Kinetic Tremors, Voltshot (Non-Denouement según comunidad — pool pendiente), Headstone (Raconteur/Spiteful Fang), Rimesteader (Spiteful Fang), Crystalline Corpsebloom (Spiteful Fang), Hatchling (Vengeful/Hushed), Slice/Tear (Strand), Destabilizing Rounds, Repulsor Brace, Demoralize, Butterfly, Withering Gaze, Built to Blast, Collective Action, Golden Tricorn, Vorpal Weapon, Precision Instrument, Elemental Honing.
 
-**Subtle Calamity** — Void · Primary · Precision — world drop. [S15]
+## Nota sobre "Heavy Combat Bow" y el stat Ammo Generation
 
-### Daño pesado / jefes
-
-**Mercury-A** — Kinetic · arquetipo **High-Impact Longbow** · Fuente: The Edge of Fate. [S15] — Perks/draw time pendientes. Candidato teórico a "bow sniper" de primera línea.
-
-**Opaque Hourglass** — Arc · Heavy · High-Impact (RPM 80) — Fuente: raid **The Desert Perpetual**. [S15] — Perks pendientes; raid activa con tiers → farmable.
-
-**Submersion** — Stasis · Heavy · High-Impact (RPM 80) — Fuente: **Events** (retirados; posible obtención por engrams del vendor del Monument). [S15][S27] → `LIMITED_AVAILABILITY`/`UNKNOWN`.
-
-**King Orfeo** — Arc · Primary · Precision — Fuente: **Events** → misma situación que Submersion. [S15]
-
-### Soporte / utilidad
-
-**Service of Luzaku** — Solar · Heavy · Combat Bow — Fuente: **Season Pass (Lawless)**. Reportado como "support bow" con healing y generación de Threadlings [S16] — **dato dudoso (Solar+Threadling es incoherente); marcar UNKNOWN hasta verificar en Manifest/ingame.**
-
-### Herrero / históricos (estado de obtención a confirmar)
-
-| Arco | Elemento | Arquetipo | Fuente histórica | Estado probable |
-| --- | --- | --- | --- | --- |
-| Arsenic Bite-4b | Arc | Lightweight | world drops | `UNKNOWN` (¿aún en pool?) |
-| Point of the Stag | Arc | Precision | Iron Banner (pursuit) → ahora focusing IB/Cipher | `AVAILABLE_WITH_REQUIREMENTS` |
-| Tyranny of Heaven | Solar | Precision | Last Wish (curated en Vault) | `AVAILABLE_WITH_REQUIREMENTS` (raid tiered) |
-| Accrued Redemption | Kinetic | Precision | Garden of Salvation | `AVAILABLE_WITH_REQUIREMENTS` |
-| Wolftone Draw | UNKNOWN | UNKNOWN | Astral Alignment/Shattered Realms (S15) | `UNKNOWN` |
-| Whispering Slab | Void | Lightweight | world drops (reprise existe) | `UNKNOWN` |
-| Imperial Needle | UNKNOWN | UNKNOWN | Battlegrounds | `UNKNOWN` |
-| Biting Winds | UNKNOWN | UNKNOWN | Europa | `UNKNOWN` |
-| Lethophobia | UNKNOWN | UNKNOWN | Riven's Lair/Coil | `UNKNOWN` |
-| Raconteur | UNKNOWN | UNKNOWN | Defiant Battlegrounds | `UNKNOWN` |
-| Pre Astyanax IV | UNKNOWN | UNKNOWN | Nightfalls (+Adept GM) | `AVAILABLE_WITH_REQUIREMENTS` |
-| Vengeful Whisper | UNKNOWN | UNKNOWN | Warlord's Ruin | `AVAILABLE_WITH_REQUIREMENTS` |
-| Hush | — | Lightweight | Gambit (quest) → Monument to Lost Lights | `UNKNOWN` (kiosk vigente) |
-| Spiteful Fang / The Vow / No Turning Back | — | — | forges/Crimson Days/campaña | `UNKNOWN`/posible `UNAVAILABLE` |
-
-> Regla: no se etiqueta `AVAILABLE` sin confirmar el pool actual. La próxima pasada contra light.gg/D2Foundry/API completará la tabla.
-
----
-
-## Ventajas legendarias relevantes para arcos (mapa rápido)
-
-- **Ofensivas de daño:** Adagio (+30% desde 9.7.0, penaliza draw/handling) [S06], Focused Fury (+25%) [S10], Chaos Reshaped (+35% + healing) [S30], Rampage, Kill Clip (según pool), Box Breathing, High Ground.
-- **Tempo:** Archer's Tempo (draw tras precision kill), Archer's Gambit (draw con draw sostenido — PvP), Impulse Amplifier.
-- **Add-clear elemental:** Voltshot (Arc jolt), Destabilizing Rounds (Void volátil), Dragonfly (+Dragonfly Spec si existe), Incandescent (Solar, en arcos con pool Solar), Chill Clip (Stasis), Hatchling (Strand).
-- **Supervivencia:** Repulsor Brace, Demoralize (Weaken), bolt Scavenger, Envious Arsenal, Shoot to Loot, Butterfly.
-- **Defensa/sets:** Built to Blast (con Woven Mail/Frost Armor/Overshield).
-- Deuda: mapear qué perks existen realmente en pools de arcos 2026 (varios de esta lista pueden no existir en arcos).
+A Good Shout y Submersion exponen **"Ammo Generation"** (60 y 26) — stat nuevo del sistema de medidor de munición. El análisis de sostenibilidad de heavy bows (H-010) debe usar Ammo Generation + stat Weapons 101–200 (bricks dobles) como variables clave.
