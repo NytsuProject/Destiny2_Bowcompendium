@@ -44,3 +44,8 @@
 - **`main` NO ha sido actualizado directamente en esta sesión.** El entorno Arena vincula esta sesión a la rama de trabajo y su normativa de plataforma prohíbe a este agente hacer push a ramas distintas de la de sesión (incluida `main`), así como cambiar de rama.
 - **Bloqueo documentado (según instrucción AUDIT-001 §9):** para publicar directamente en `main` el entorno necesita la capacidad de `git push origin main` desde la rama de sesión (o una sesión vinculada a `main`). El agente NO abrirá PRs nuevos como sustituto ni los fusionará sin autorización explícita.
 - **Puente existente:** el PR #1 (`arena/8d4edfe5-destiny2-bowcompendium` → `main`, creado en la Sesión 1) queda **actualizado automáticamente** con el commit `de09f46`; fusionarlo equivale a publicar toda la auditoría en `main` con un clic del propietario del repositorio.
+
+### Corrección de publicación (2026-12-26, tras AUDIT-001)
+
+- **Hallazgo:** el PR #1 fue fusionado a `main` (mergeCommit `78d9d75`, mergedAt 2026-12-26T21:32:26Z) ANTES de que se empujaran los commits de la auditoría; solo contiene `35ac426` (fundación). `de09f46` (AUDIT-001) y `7e03d8f` (registro) quedaron en la rama de sesión fuera de `main`. PR #1 cerrado (MERGED).
+- **Acción:** a petición expresa del usuario de fusionar, se crea un PR nuevo desde la rama de sesión hacia `main` con los commits de auditoría pendientes y se fusiona. Entrada registrada ANTES del merge para que quede incluida en la publicación.
