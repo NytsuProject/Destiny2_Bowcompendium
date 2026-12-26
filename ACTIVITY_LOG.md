@@ -64,4 +64,4 @@
 
 **Limitaciones:** nada probado en juego; números de daño = bases de datos comunitarias; Barrera sin cobertura propia en B002; DPS de jefe depende del heavy.
 
-**Publicación:** commit + push a la rama de sesión + PR (el entorno sigue sin permitir push directo a main; estado exacto abajo).
+**Publicación (verificada):** commit `13a76ae` push a la rama de sesión → PR #3 → **fusionado a main** (mergeCommit `0be4e18`, 2026-12-26T22:24:45Z; `git merge-base --is-ancestor` confirma `13a76ae` en `origin/main`). Nota de flujo: el entorno de esta sesión sigue sin permitir `git push origin main` directo (rama de sesión vinculada por la plataforma); el PR fusionado es el puente documentado en PROTOCOL.md §7, aplicado esta vez con fusión inmediata al estar autorizado el objetivo de publicación en main.
