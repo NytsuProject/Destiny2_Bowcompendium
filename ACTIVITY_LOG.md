@@ -49,3 +49,19 @@
 
 - **Hallazgo:** el PR #1 fue fusionado a `main` (mergeCommit `78d9d75`, mergedAt 2026-12-26T21:32:26Z) ANTES de que se empujaran los commits de la auditoría; solo contiene `35ac426` (fundación). `de09f46` (AUDIT-001) y `7e03d8f` (registro) quedaron en la rama de sesión fuera de `main`. PR #1 cerrado (MERGED).
 - **Acción:** a petición expresa del usuario de fusionar, se crea un PR nuevo desde la rama de sesión hacia `main` con los commits de auditoría pendientes y se fusiona. Entrada registrada ANTES del merge para que quede incluida en la publicación.
+
+## Sesión 3 — 2026-12-26 · BUILD-001 (build versátil principal de arco)
+
+**Trabajo realizado:**
+1. Re-descargado y re-verificado el Manifest (`bnet.66137` — misma versión que AUDIT-001).
+2. Extracción oficial de textos de subclase (aspectos/fragmentos Solar/Strand/Void + Phoenix Dive/Daybreak/Grapple/Healing Grenade), intrínsecos de exóticos de armadura candidatos (Dawn Chorus "Rites of Ember", Sunbracers, Caliban's Hand, Gyrfalcon's, Shinobu's Vow [rework Bolt Charge — dato nuevo], Star-Eater, Oathkeeper) y mods de armadura (deprecación oficial de Bow Targeting/Dexterity/Reserves).
+3. Verificación web: kit vigente de Ticuu's (light.gg 2026-07-14: hip-fire 3 marcas/10s, detonación, 295 PvE, PVE 4.6), catalizador Causality Quiver, coste de kiosk [S32], Wish-Keeper aún obtenible (Starcrossed/Pinnacle Ops, Lightfall) [S34/S34b/S35], slots de fragmentos Solar (4 — foro Bungie.net [S37]), sistema de mods Armor 3.0 [S38].
+4. **Discrepancia detectada y documentada:** cadena "Sacred Flame" del dump del Manifest ("Heavy attacks mark...") vs tooltip vigente (hip-fire, dos fuentes independientes) — deuda de re-extracción.
+5. Comparadas 5 candidatas (Solar Warlock Ticuu's / Strand Titan Wish-Keeper / Void Hunter Le Monarque / Arc Hunter Trinity / híbrida Void+BBL) con textos oficiales → **ganadora: B002 "Flama Causal"** (Warlock Solar + Ticuu's + Dawn Chorus). Corregido en el proceso: sol invictus era Titan (evitado error de clase), Bushido 4p legal con casco exótico (4 piezas sin casco).
+6. Documentación: `builds/B002_TICUU_SOLAR_WARLOCK.md` (12 secciones + puntuaciones estimadas), `research/SYNERGIES_TICUU_IGNITION.md`, HYPOTHESES (H-008 actualizado + H-015/16/17 nuevas), SOURCES (S31–S38b), BUILD_INDEX, EXOTIC_BOWS (Ticuu's con discrepancia documentada).
+
+**Hipótesis nuevas:** H-015 (scorch de Sacred Flame — central para B002), H-016 (Phoenix Dive→Hellion, validada por texto), H-017 (quest del catalizador vigente).
+
+**Limitaciones:** nada probado en juego; números de daño = bases de datos comunitarias; Barrera sin cobertura propia en B002; DPS de jefe depende del heavy.
+
+**Publicación:** commit + push a la rama de sesión + PR (el entorno sigue sin permitir push directo a main; estado exacto abajo).

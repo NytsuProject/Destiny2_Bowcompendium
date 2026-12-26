@@ -34,11 +34,15 @@
 - **Stun de Champion:** NINGÚN texto oficial vigente declara stun (el "Strong against Unstoppable" de fuentes secundarias no aparece en el Manifest). Hipótesis H-003b: ¿aturde por regla de arquetipo heavy? `HYPOTHESIS`.
 - **Fuente:** "Exotic Archive at the Tower" `AVAILABLE`. Catalizador existe (hash 2362217257).
 
-## Ticuu's Divination — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)`
-- **Solar · Primary · Lightweight (Draw 567 ms)** · Imp 68 · Acc 32 · Manejo 66.
-- **Intrínsecos oficiales:** **Sacred Flame** (*"Heavy attacks mark targets; light attacks detonate them."*) · **Causality Arrows** (*"Arrows fired while aiming down sights cause Sacred Flames to instantly detonate. Precision hits with perfectly drawn arrows increase the power of this detonation."*) · **Causality Quiver** (*"Perfectly drawn arrows that detonate Sacred Flames increase arrow damage. Striking targets unaffected by Sacred Flame instead refreshes Causality Arrows' duration."*).
-- **H-008 reforzada:** el kit marca/detona explícitamente → motor de ignitions Solar viable en teoría.
-- **Fuente:** "Exotic Archive at the Tower" `AVAILABLE`. Catalizador existe (hash 3978937353).
+## Ticuu's Divination — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` + tooltip vigente [S31]
+- **Solar · Primary · Lightweight (Draw 567 ms)** · Imp 68 · Acc 32 · Manejo 66 · Ammo Generation 65 [S31].
+- **Intrínsecos — tooltip vigente (light.gg act. 2026-07-14 + Destinypedia [S31/MANIFEST-2b], texto coincidente en dos fuentes):** **Sacred Flame** (*"Hipfiring this weapon fires multiple tracking projectiles. Targets marked by these projectiles explode upon death, or when struck by another Sacred Flame's explosion."*) · **Causality Arrows** (*"Arrows fired while aiming down sights cause Sacred Flames to instantly detonate. Precision hits with perfectly drawn arrows increase the power of this detonation."*).
+- **⚠️ Discrepancia documentada:** el SandboxPerk "Sacred Flame" del dump del Manifest contiene la cadena *"Heavy attacks mark targets; light attacks detonate them"* — no coincide con el tooltip vigente reportado por light.gg/Destinypedia. Interpretación provisional: existe más de un plug con ese nombre (variante interna/deprecada) y la extracción tomó el primero. La cadena vigente (hip-fire) está corroborada por dos fuentes independientes; resolver contra el Manifest en la próxima pasada (buscar TODOS los plugs "Sacred Flame"). Tracked como deuda.
+- **Catalizador:** *Causality Quiver* (texto del Manifest — coincide con tooltip): "Perfectly drawn arrows that detonate Sacred Flames increase arrow damage. Striking targets unaffected by Sacred Flame instead refreshes Causality Arrows' duration." Quest histórica "Points Piercing Forever" (Banshee-44 [S33]) — disponibilidad actual H-017.
+- **Stun de Champion:** Overload (Lightweight) — regla oficial de arquetipos [S01]; light.gg lo lista como Stagger/Unstoppable.
+- **Números vigentes [S31]:** hasta 3 marcas; 10 s PvE / 5 s PvP; explosión al morir de marcado: 295 PvE (137 PvP) en 5,5 m (−50% en borde); PVE 4.6 / PVP 3.5.
+- **Aplicación de scorch por las detonaciones:** `HYPOTHESIS` (H-015).
+- **Es la base de B002** ("Flama Causal", `builds/B002_TICUU_SOLAR_WARLOCK.md`).
 
 ## Verglas Curve — `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)`
 - **Stasis · Primary · Lightweight (Draw 567)** · Imp 68 · Acc 38 · Manejo 67.
