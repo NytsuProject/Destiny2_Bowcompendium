@@ -1,9 +1,16 @@
 # CURRENT_SANDBOX — Estado del sandbox de Destiny 2
 
-**Fecha de investigación:** 2026-12-26
-**Versión del juego comprobada:** Update 9.7.0.6 (20-oct-2026) + hotfix de mantenimiento 19-nov-2026 (sin número de versión publicado)
-**Último parche de balance:** Update 9.7.0 "Monument of Triumph" (9-jun-2026) — **última actualización mayor de Destiny 2 (anunciada por Bungie como final).**
+**Fecha de investigación:** 2026-12-26 (re-auditado: AUDIT-001)
+**Versión del juego comprobada:** Update 9.7.0.6 (20-oct-2026) + actualización de mantenimiento 19-nov-2026 (sin número publicado)
+**Versión del Manifest verificada:** `245114.26.10.13.2000-1-bnet.66137` (2026-12-26, vía endpoint oficial + mirror verbatim)
+**Última actualización de CONTENIDO:** 9.7.0 "Monument of Triumph" (9-jun-2026) — anunciada por Bungie como la última de contenido en vivo.
+**Último parche de BALANCE:** 9.7.0 (9-jun-2026); 9.7.0.2 (23-jun) contiene fixes de exóticos/actividades y al menos un cambio de arma pendiente de identificación exacta.
+**Último HOTFIX:** 9.7.0.6 (20-oct-2026, Eververse).
+**Última actualización TÉCNICA/mantenimiento:** 19-nov-2026 (contenido de cambios desconocido — deuda abierta).
+**Última información oficial disponible:** calendario dic-2026 (Iron Banner 15–22 dic; Trials resto de fines de semana), roadmap Unvaulting/Celebration (feb-2027 próximo hito anunciado).
 **Responsable:** Destiny 2 Bow Lab
+
+> **Regla tras AUDIT-001:** NO declarar el sandbox "permanentemente inmutable". Bungie comunicó explícitamente que puede publicar hotfixes por salud y estabilidad del juego, y el programa "Destiny 2 Celebration" puede traer cambios. El sandbox es estable, no congelado por contrato. Toda afirmación de estabilidad debe re-verificarse en cada sesión contra las fuentes oficiales (§8).
 
 ---
 
@@ -11,7 +18,7 @@
 
 - Bungie anunció el 21-may-2026 que *Monument of Triumph* (9.7.0, 9-jun-2026) sería la **última actualización de contenido en vivo**; el juego permanece online y jugable, con parches de mantenimiento/hotfixes solo por salud y estabilidad. [S02][S03][S05]
 - Las expansiones *Shattered Cycle* y *The Alchemist* (Year 9 planificadas) fueron **canceladas**; *Renegades* (2-dic-2025) es la última expansión completa. [S05]
-- **Consecuencia para el laboratorio:** el sandbox de balance está congelado. Las builds que documentemos **no caducan por parches de balance** salvo hotfixes imprevistos o futuras actualizaciones del programa "Destiny 2 Celebration" (progreso anunciado para feb-2027). [S03][S27]
+- **Consecuencia para el laboratorio:** el ritmo de cambios es mínimo (hotfixes ocasionales posibles). Las builds documentadas son estables en la práctica, pero **cada sesión debe re-verificar las fuentes oficiales antes de ampliar conclusiones** (ver §8). [S03][S27]
 
 ### Historial de parches posteriores a 9.7.0 [S07][S06]
 
@@ -109,11 +116,22 @@ Arquetipos especializados (selección oficial): Support AR→Overload, Adaptive 
 - Fusions: buffs de scalar (Precision +20%, High Impact +15%, Adaptive +10%, Rapid-Fire +7%).
 - LFR: +10% vs jefes/Champions (legendaries); reserves de Precision LFR ~+30%.
 
-### Ventajas (perks) [S06][S10] — *verificar contra notas textuales completas*
-- **Adagio: bonus de daño en arcos sube de 20% a 30%** (Hand Cannons baja a 27%). — Para arcos legendarios es un buff directo importante. [S06] (citado textualmente en reproducción de notas oficiales)
-- Focused Fury: ahora **25%**. [S10] (secundario)
-- Full Court y Lasting Impression: ahora **35%** de daño explosivo. [S10] (secundario)
-- Deuda de verificación: lista completa de cambios de perks 9.7.0 (búsqueda por perk en notas oficiales, chunks pendientes).
+### Ventajas (perks) [S01] — **verificado DIRECTAMENTE contra notas oficiales (chunks 7–8 leídos el 2026-12-26)**
+- **Adagio: bonus de daño en arcos sube de 20% a 30%** ("Increased the damage bonus on Shotguns and Bows from 20% to 30%"; Hand Cannons baja a 27%). `VERIFIED_FROM_OFFICIAL_DATA`
+- **Focused Fury: 20% → 25%** y umbral de activación 50% → 35% del cargador. `VERIFIED_FROM_OFFICIAL_DATA`
+- **Full Court y Lasting Impression: 25% → 35%.** `VERIFIED_FROM_OFFICIAL_DATA`
+- **Reservoir Burst: 25% → 30% (33% enhanced).** `VERIFIED_FROM_OFFICIAL_DATA`
+- **Collective Action: +20% → +30% vs PvE** (11% vs jugadores; duración por pickup variable). `VERIFIED_FROM_OFFICIAL_DATA`
+- **Cascade Point:** en arcos se activa con **2 críticos** con otras armas. `VERIFIED_FROM_OFFICIAL_DATA`
+- **Gun and Run** (origin Gambit, rework): *"on Bows, this briefly improves draw speed"*. `VERIFIED_FROM_OFFICIAL_DATA`
+- **Advanced Reflexes** (origin Dreaming City): +5% daño mientras activo. `VERIFIED_FROM_OFFICIAL_DATA`
+- Deuda: lista completa de cambios de perks 9.7.0 (chunks restantes).
+
+### Notas oficiales 9.7.0 para arcos EXÓTICOS (chunks 7–8, lectura directa)
+- **Heirloom:** +20% charge rate · +20% daño de charged shots PvE · −7% heat de charged shots · **+20% vs miniboss/Champion · +10% vs boss** · **catalizador añade Incandescent**.
+- **Trinity Ghoul:** solo fix ("kills with Lightning Rod chains were not granting ammo progress"). Sin rework de catalizador en 9.7.0.
+- **Hierarchy of Needs:** seekers aplican +15 (+5) scorch; catalizador +hip-fire accuracy; tracking oculto de seekers guiado por daño de precisión.
+- **Wish-Keeper:** sin cambios listados en los chunks revisados.
 
 ### PvE vs PvP
 - PvP 9.7.0: kills/asistencias con Special/Heavy y Supers añaden un tercio menos al medidor de munición; glaive melee −20%; mods de artefacto desactivados en competitivo; habilidades con 2+ cargas empiezan con 1. [S01][S06]
@@ -158,15 +176,15 @@ Cambios reportados por la comunidad (nivel `CONFIRMED_EMPIRICALLY`, verificar en
 ## 7. Deuda de verificación (pendientes de comprobar)
 
 1. Contenido exacto del parche/hotfix del 19-nov-2026 y de 9.7.0.2 (posible reducción de arma). [S06][S07]
-2. Lista completa de cambios de perks de 9.7.0 (revisar chunks restantes de las notas oficiales; confirmar Focused Fury/Full Court/LI con fuente textual oficial). [S01]
-3. Catalizadores concretos de cada arco exótico (cuáles de los 25 nuevos / 9 reworked afectan a Trinity Ghoul, Le Monarque, Wish-Ender, Leviathan's Breath, Ticuu's, Verglas, Hierarchy of Needs, Wish-Keeper, Heirloom).
-4. Confirmación oficial del stun de Champion de Leviathan's Breath y Heirloom (intrínsecos vs tabla de arquetipos).
-5. Estado de **Oathkeeper** (Titan) tras el tuning pass — no aparece en la lista de exóticos tocados; verificar si cambió en 2025-2026.
+2. ~~Lista completa de cambios de perks de 9.7.0~~ — Parcialmente resuelto en AUDIT-001 (Adagio, Focused Fury, Full Court, LI, Reservoir Burst, Collective Action, Cascade Point, Gun and Run verificados con lectura directa; quedan chunks por catalogar).
+3. ~~Catalizadores concretos de cada arco exótico~~ — RESUELTO en AUDIT-001 vía Manifest: existen catalizadores para Trinity Ghoul (3457865914), Le Monarque (466834938), Wish-Ender (3457865915), Leviathan's Breath (2362217257), Ticuu's (3978937353), Verglas (2689511581), Hierarchy of Needs (122307549), Heirloom (1040380121 + Attunement). **Wish-Keeper NO tiene catalizador** (usa Refits). Textos de los perks de catalizador de arcos clásicos pendientes (solo Heirloom-Incandescent verificado en notas).
+4. ~~Confirmación oficial del stun de Leviathan's Breath y Heirloom~~ — En AUDIT-001 se determinó que los textos vigentes del Manifest NO declaran stuns para estos dos arcos (las afirmaciones de dic-2025 eran de fuentes secundarias). Estado: H-003/H-003b (HYPOTHESIS). Los textos de exóticos que SÍ declaran stun: Le Monarque (Overload/Disruption) y Wish-Ender (Barrier/Shield-Piercing).
+5. Estado de **Oathkeeper** (Titan) — RESUELTO PARCIALMENTE en AUDIT-001 vía Manifest: texto oficial vigente "Adamantine Brace: Bow perfect draw can be held indefinitely. Gain a bonus to the Bow's damage when released, based on how long perfect draw was held. Provides a moderate benefit to the airborne effectiveness stat of Bows." — el exótico hoy otorga daño escalado por hold + AE. Verificar si el tuning 9.7.0 lo tocó (no apareció en chunks revisados).
 6. Estado actual de los reworks de subclases 2025-2026 (Stasis/Solar/Arc/Strand tras EoF y Renegades) y de Prismatic.
 7. Catálogo completo de sets de armadura con set bonuses y sus requisitos de obtención (falta la lista completa de light.gg).
-8. Detalles de *Service of Luzaku* (arco Solar pesado, Season Pass Lawless) y de los arcos nuevos no documentados en detalle (Mercury-A, Opaque Hourglass, Submersion, King Orfeo, Anamnesis, Fortunate Star, Neoptolemus II, Lunulata-4b).
+8. Detalles de *Service of Luzaku* — parcialmente resuelto: hash oficial 4284533075 existe en el Manifest como Combat Bow; stats/sockets pendientes de extracción (AUDIT-001). Los arcos Mercury-A, Opaque Hourglass, Submersion, King Orfeo, Anamnesis, Fortunate Star, Neoptolemus II, Lunulata-4b ya tienen stats/pools en `weapons/manifest/bows_extract.json`.
 9. Dónde compra/focaliza el jugador los arcos de eventos retirados (vendor del Monument — armas de Dawning/FotL/GG/Solstice por engrams).
-10. Verificar contra Manifest/API los stats base actuales de cada arco (draw time, impact, etc.) cuando se construya el catálogo detallado.
+10. ~~Verificar contra Manifest/API los stats base~~ — RESUELTO en AUDIT-001: `weapons/manifest/bows_extract.json` contiene los 49 arcos con stats oficiales del Manifest `bnet.66137`. Deuda menor: pools de fabricación (Non-Denouement), textos de origin traits individuales y stats de Service of Luzaku.
 
 ## 8. Referencias oficiales
 
@@ -175,5 +193,6 @@ Cambios reportados por la comunidad (nivel `CONFIRMED_EMPIRICALLY`, verificar en
 - Every End is a New Beginning (21-may-2026) — https://static01.bungie.net/7/en/News/Article/d2_may_21_2026
 - MoT Support Guide (Bungie Help) — https://help.bungie.net/hc/en-us/articles/49848696022548
 - Registro completo con fechas de consulta: `sources/SOURCES.md`.
+- AUDIT-001 (2026-12-26): chunks 7–8 de notas 9.7.0 leídos directamente (exóticos + perks); Manifest leído vía endpoint oficial + mirror verbatim (`weapons/manifest/bows_extract.json`).
 
 > Regla del laboratorio: este documento se actualiza, nunca se reescribe de cero; los cambios históricos van a `sandbox/history/`.

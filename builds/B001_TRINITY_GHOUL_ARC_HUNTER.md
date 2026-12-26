@@ -1,90 +1,82 @@
 # B001 — Trinity Ghoul · Arc Hunter · Add-clear PvE
 
-- **Fecha de investigación:** 2026-12-26
-- **Versión del sandbox:** 9.7.0.6 (balance congelado desde 9.7.0)
-- **Modalidad:** PvE general — limpieza de grupos (strikes, ops, dungeons de dificultad media, ondas de adds en raids)
+- **v2 — AUDIT-001 (2026-12-26).** Re-auditada desde cero. Cambios de v1 marcados inline. **Veredicto: SE MANTIENE como candidata** con las revisiones aplicadas; el motor de granada cambia de diseño (jolt-driven).
+- **Versión del sandbox:** 9.7.0.6 · Manifest `bnet.66137`
+- **Modalidad:** PvE — limpieza de grupos (strikes, ops, dungeons de dificultad media)
 - **Clase/Subclase:** Hunter / Arc
-- **Identidad:** el arco ES el arma de limpieza. Trinity Ghoul con catalizador convierte cada kill con daño Arc en un disparo de Lightning Rod que encadena a todo el grupo; la build alimenta el loop con granadas Arcbolt y energía de granada.
+- **Identidad:** el arco es el arma de limpieza: Lightning Rod encadena kills; la build alimenta el loop de granada vía **jolt** (texto oficial actual de Lucky Raspberry).
 
-> **Advertencia de validación:** build teórica (nivel parcial `THEORETICALLY_VALIDATED`). Varios componentes dependen de hipótesis marcadas (H-001, H-002, H-006) y de verificaciones pendientes señaladas inline. Las puntuaciones son **estimaciones**.
+## Re-auditoría de componentes (AUDIT-001)
 
-## Equipamiento completo
-
-| Slot | Ítem | Rol | Fuente/estado | Verificación |
-| --- | --- | --- | --- | --- |
-| Energy (principal) | **Trinity Ghoul** + catalizador | Motor de add-clear (Lightning Rod) | Exotic Kiosk `AVAILABLE`; catalizador pendiente de re-verificación post-9.7.0 | `VERIFIED_FROM_OFFICIAL_DATA` (obtención) |
-| Kinetic | Sniper **Disruption Frame** con perks de utilidad (p. ej. roll con Shoot to Loot/Kill Clip según pool) | Cobertura **Barrier** (oficial: Disruption Sniper → Barrier) + daño puntual | Nightfalls/world `AVAILABLE_WITH_REQUIREMENTS` | `VERIFIED_FROM_OFFICIAL_DATA` (asignación de stun) |
-| Heavy | LFR Precision legendaria (reserves +30% en 9.7.0) | DPS de jefe/champions grandes | Raids/focusing `AVAILABLE` | `VERIFIED_FROM_OFFICIAL_DATA` (buff 9.7.0) |
-| Exótico armadura | **Lucky Raspberry** (manos, Hunter) | Loop de granada Arcbolt | Exótico clásico `AVAILABLE` — **tocado por tuning 9.7.0; dirección del cambio UNKNOWN** [S08] | `HYPOTHESIS` en su función actual |
-| Armadura legendaria | Set **Bushido** (Pinnacle Ops) — 2p o 4p según defensa necesaria | 2p Iaido: healing por kills con "freshly drawn" (H-002); 4p: reducción de daño por kills con arco | Pinnacle Ops farming `AVAILABLE` | `VERIFIED_FROM_OFFICIAL_DATA` (texto del set) |
+| Componente | Veredicto | Corrección aplicada |
+| --- | --- | --- |
+| Trinity Ghoul (Energy) | ✔ mantenido | Stats oficiales: **Draw 700 ms, Imp 80, Acc 80** (v1 asumía draw tipo Lightweight). Base perk oficial: *"Precision kills grant the next shot chain-lightning capabilities."* Catalizador existe (hash 3457865914) pero su comportamiento actual ("cualquier kill Arc") = `COMMUNITY_REPORTED` (H-014) |
+| Lucky Raspberry (manos) | ✔ mantenido — **función reescrita** | Texto oficial vigente: *"Arcbolt Grenades have increased chaining capabilities and **jolt targets hit. Damaging combatants with jolt or applying jolt to targets grants additional Arcbolt Grenade energy**"* → el motor ya NO es "final blows recargan la granada" (v1 usaba el texto antiguo = `OUTDATED`); el loop es **jolt-aplicado/dañado → energía** |
+| Sniper kinetic (cobertura Barrier) | ✔ mantenido | Regla oficial: Disruption Sniper → Barrier. Perk pool concreto del roll: pendiente (sin roll específico validado) |
+| Heavy LFR Precision | ✔ mantenido | Buff 9.7.0 oficial (+10% vs jefes/Champions; reserves +30%) |
+| Set Bushido | ✔ mantenido — textos oficiales | 2p **Iaido**: *"Final blows with freshly drawn or reloaded weapons heal you"* · 4p **Unfaltering Focus**: *"Bow, Shotgun, or Sword final blows temporarily reduce incoming damage. Damaging targets with those weapons extends the effect."* (Manifest, sandboxPerkHash 1964062929/1964062928). Piezas confirmadas en Manifest (Bushido Helm/Cowl/Gloves/etc. por clase) |
+| Subclase Arc Hunter | ⚠️ parcial | Aspectos/fragmentos de v1 sin re-verificación 2026 (deuda). La granada **Arcbolt** es correcta y crítica para el loop (texto de Lucky Raspberry) |
+| Distribución de stats | ⚠️ corregida | **Weapons 0–100 = daño vs minor/major; 101–200 = vs boss/Guardian** (H-006, COMMUNITY_REPORTED). Para esta build (add-clear) el tramo relevante es 0–100; **NO asumir +15% universal** (error de v1) |
 
 ### Legalidad
-- Exótico único (Lucky Raspberry) ✔ · Set Bushido 4 piezas + 1 exótico ✔ (5 slots) · Mods: sin conflicto documentado. Verificación de energía total de mods **pendiente** (modelo Armor 3.0, 11 energía por pieza en T4+).
+- Exótico único (Lucky Raspberry) ✔ · Bushido 4 piezas + 1 exótico ✔ · sin conflictos conocidos. Energía de mods por pieza (T4+ = 11): asignación exacta pendiente de pasada de mods.
 
-### Distribución de armadura (Armor 3.0)
-- Arquetipos con **Weapons** como stat principal; objetivo **Weapons 200** (H-006: +15% daño de arma) usando tuning socket de T5.
-- Stat secundario según supervivencia deseada (Health). D2ArmorPicker-style optimización: deuda de pasada dedicada.
+## Rotación de combate (v2 — motor jolt)
 
-## Subclase (Arc Hunter)
+1. **Apertura:** Arcbolt Grenade al grupo → encadena y aplica **jolt** → el jolt dañado/aplicado devuelve **energía de granada** (texto oficial de Lucky Raspberry).
+2. **Cadena del arco:** kills de precisión con Trinity activan **Lightning Rod** (base perk oficial) → la siguiente flecha encadena rayos → más kills de precisión.
+3. **Bucle:** granada (jolt → energía) ⇄ flechas encadenadas (control + kills). Sin catalizador verificado, la granada es el motor de energía; con catalizador (H-014), cualquier kill Arc mantiene la cadena.
+4. **Overload Champion:** Trinity (Lightweight) aturde al golpear (regla oficial) + el jolt del Arcbolt añade anti-Overload por verbo.
+5. **Barrier Champion:** swap al sniper Disruption (oficial). Ventanas expuestas compensadas con Unfaltering Focus (reducción de daño por kills con arco) e Iaido (heal por kills con draw fresco).
+6. **Unstoppable:** **NO cubierto** (limitación declarada en v1, confirmada en v2).
+7. **Jefe:** LFR Precision; entre fases, volver al loop.
 
-- **Super:** Arc Staff (mobility de limpiar olas) — alternativas pendientes de comparación.
-- **Aspectos:** Lethal Current / Flow State — **nombres vigentes y valores exactos pendientes de re-verificación del sandbox 2026** (posibles cambios post-EoF/Renegades no levantados aún).
-- **Fragmentos (candidatos, verificación pendiente):** Spark of Ions (energía de granada por kills jolted), Spark of Amplitude (orbs amplified), Spark of Resistance, Spark of Feedback. 
-- **Habilidades:** Arcbolt Grenade (necesaria para el loop), Dodge marksmen/gambler según preferencia.
+## Cálculos (estimaciones, rango por H-001)
 
-## Rotación de combate (ciclo de activación)
+- Multiplicadores de arco vs menor/mayor: **1.50×–1.68× (menor)** y **1.55×–1.96× (exótico, mayor)** — ver `research/MECHANICS_BOW_DMG_9_7_0.md` §3.
+- **Corrección v1→v2:** el "+15% Weapons 200" ya NO se aplica globalmente. En esta build (menores/mayores) el factor del stat Weapons depende del tramo 0–100 (H-006) y se excluye de los números hasta verificarlo.
+- DPS de disparo de Trinity: con **draw 700 ms**, ciclos ≈ 0.7 s + release; **no** es un arma de DPS rápido — su valor está en la cadena de Lightning Rod y el área.
+- One-shot de menores: `COMMUNITY_REPORTED` [S09] — pendiente de cuantificar por dificultad (salud de GM no contrastada).
 
-1. **Apertura:** granada Arcbolt al grupo → kills de granada activan **Lightning Rod** (catalizador: cualquier kill con daño Arc lo dispara).
-2. **Cadena:** Lightning Rod mata con daño Arc → más Lightning Rod → limpieza en cascada. El arco solo necesita kills de precisión directos cuando la cadena no alcanza.
-3. **Recarga del loop:** Spark of Ions devuelve granada por kills jolted; Lucky Raspberry mantiene la granada (verificar post-9.7.0).
-4. **Champion Overload:** el propio Trinity (Lightweight) lo aturde al golpear.
-5. **Champion Barrier:** swap a sniper Disruption (o队友); si el swap molesta, el sistema Bushido compensa la ventana expuesta.
-6. **Jefe:** LFR; el arco vuelve a ser primario entre fases.
-7. **Mantenimiento:** sin buffs permanentes que cuidar (no depende de Radiant/Weaken externos para su rol de limpieza) — build de consistencia por diseño.
+## Cobertura de Champions / debuffs
 
-## Cálculos (estimaciones con H-001 sin resolver)
+| Champion | Respuesta | Evidencia |
+| --- | --- | --- |
+| Overload | Trinity intrínseco por arquetipo + jolt (Arcbolt) | regla oficial + verbo oficial |
+| Barrier | Sniper Disruption (complemento) | regla oficial |
+| Unstoppable | ❌ — limitación declarada | — |
+| Debuffs | jolt (control), nada de daño estructural | — |
 
-- Daño relativo de Trinity vs menor (vs pre-9.7.0): **1.60×–1.68×** (modelo B/A) → 1.84×–1.93× con Weapons 200.
-- vs élite: **1.80×–1.96×** → 2.07×–2.25× con Weapons 200.
-- Conclusión operativa: en el rango de salud de menores de strikes/ops, la cadena one-shottea (H-004, confirmado empíricamente por [S09]); en GM la cadena de Lightning Rod mantiene uptime de control pero los élites requieren 2–3 hits — **pendiente de cuantificar contra salud real de GM**.
-- DPS de arco vs jefe: NO es el rol de esta build (ver B00x futura de heavy bows, H-010).
+## Limitaciones y debilidades (v2)
 
-## Cobertura de Champions / debuffs aportados
-
-| Champion | Respuesta |
-| --- | --- |
-| Overload | Trinity Ghoul intrínseco ✔ |
-| Barrier | Sniper Disruption Frame ✔ (complemento) |
-| Unstoppable | ❌ no cubierto — limitación declarada |
-| Debuffs al equipo | ninguno estructural (los jolts de Lightning Rod ayudan al control) |
-
-## Limitaciones y debilidades
-
-1. No cubre Unstoppable; no aporta debuff de daño al equipo.
-2. Depende de kills con daño Arc (inherente al diseño — en salas con pocos adds el loop se apaga).
-3. Lucky Raspberry: estado post-tuning-9.7.0 desconocido → riesgo de que el motor de granada haya cambiado.
-4. Sin datos de DPS absolutos (Manifest pendiente); las comparaciones con otras builds de limpieza son relativas.
-5. Bajo rendimiento vs jefes por diseño (compensado con LFR).
+1. Sin cobertura Unstoppable; sin debuff de daño de equipo.
+2. El motor de energía ahora depende de **jolt** (no de bajas): en salas de elites individuales el loop pierde eficiencia; el jolt tiene condiciones de cooldown por fuente que no están verificadas para Arcbolt+Raspberry.
+3. Catalizador de Trinity sin re-verificación (H-014) — la build funciona sin él pero pierde su techo.
+4. Subclase (aspectos/fragmentos) sin re-verificación 2026 — deuda #1 de la build.
+5. Sin DPS absolutos (Manifest: daño por flecha pendiente).
+6. Iaido/Unfaltering Focus validados a nivel de texto; magnitudes en juego pendientes.
 
 ## Alternativas
 
-- **Sin Lucky Raspberry (o si el tuning lo rompió):** Shinobu's Vow (Arcbolt mejorado + 2ª granada) — no tocado por el tuning list de 9.7.0; pierde el auto-recarga del exótico pero el loop sobrevive con Spark of Ions.
-- **F2P / sin expansiones:** Trinity Ghoul es de Kiosk ( requiere engramas legacy/kiosk — verificar coste actual); subclase Arc base disponible para todos.
-- **Más supervivencia:** Bushido 4p en vez de 2p; sacrificio de velocidad de loop mínima.
+- **Sin Lucky Raspberry:** Shinobu's Vow (Arcbolt mejorado + 2ª granada; texto pendiente de re-verificación en Manifest) — el loop jolt-driven pierde el reciclaje de energía.
+- **Más supervivencia:** Bushido 4p como base fija + exótico a elección.
+- **F2P:** Trinity (Kiosk/engrams) + Arc base; sustituir Bushido por sets disponibles (Thriving Survivor etc.).
 
-## Nivel de validación (estimaciones 0–10)
+## Nivel de validación (estimaciones 0–10, no probado en juego)
 
-| Dimensión | Estimación | Nota |
-| --- | --- | --- |
-| Daño (add-clear) | 9 | con catalizador y buff 9.7.0 |
-| Limpieza de grupos | 9.5 | Lightning Rod en cascada |
-| Control | 6 | Overload sí; resto no |
-| Supervivencia | 6.5 | Bushido + movilidad Hunter |
-| Consistencia | 8 | loop simple, sin condicionales frágiles |
-| Jefes | 3 | por diseño; no es su rol |
-| Alta dificultad (GM) | 6 | pendiente de cuantificar élites |
-| Facilidad de ejecución | 7 | timing de granada + draw |
-| Dependencia externa | 4 | no requiere debuffs de equipo |
+| Dimensión | v2 | Δ vs v1 | Nota |
+| --- | --- | --- | --- |
+| Daño (add-clear) | 8.5 | −0.5 | draw 700 ms mayor de lo asumido |
+| Limpieza de grupos | 9 | = | cadena Lightning Rod |
+| Control | 6.5 | +0.5 | jolt ahora es parte del loop |
+| Supervivencia | 6.5 | = | Bushido textos oficiales |
+| Consistencia | 7.5 | −0.5 | motor jolt sin verificar cooldowns |
+| Jefes | 3 | = | por diseño |
+| Alta dificultad | 5.5 | −0.5 | sin cuantificar élites de GM |
+| Facilidad | 7 | = | — |
+| Dependencia externa | 4 | = | — |
+
+**Veredicto AUDIT-001: MANTENER COMO CANDIDATA (v2).** No se descarta: el núcleo (Trinity + Arcbolt + Raspberry) está soportado por textos oficiales vigentes; el cambio de motor (jolt) lo hace incluso más coherente en 9.7.0. Requiere: verificación de subclase, catalizador (H-014), y test de loop en juego antes de subir su validación.
 
 ## Fuentes
-[S01][S08][S09][S20][S23] — detalle y fechas en `sources/SOURCES.md`. Hipótesis citadas: H-001, H-002, H-004, H-006 (`research/HYPOTHESES.md`).
+[S01 chunks 6–8 leídos directamente] · [MANIFEST bnet.66137 — Lucky Raspberry plug 593361147, Adamantine Brace 1449897496, Bushido set 1083114430, SandboxPerk 1964062929/1964062928, bows_extract.json] · [S09 — COMMUNITY_REPORTED] · Hipótesis: H-001, H-004, H-006, H-014.
