@@ -60,6 +60,20 @@
 | S29 | Reddit — anti-champion writeup | FORO_COMUNITARIO | Histórico pre-9.7.0 | HISTÓRICA (contexto) |
 | S30 | dotesports/blueberries — Non-Denouement | GUIA | Pools ND | **Pools ND pendientes de Manifest** (crafting data) — lo citado = COMMUNITY_REPORTED |
 
+| S31 | light.gg — Ticuu's Divination (act. 2026-07-14) | https://www.light.gg/db/items/3260753130/ticuus-divination/ | 2026-07-14 | 2026-12-26 | Números actuales de Sacred Flame (295 PvE, 5,5 m, 3 marcas, 10s/5s), stats (draw 567), PVE 4.6/PVP 3.5, stagger/Unstoppable | BD_COMUNITARIA |
+| S32 | ProGameTalk — How To Get Ticuu's (2026-05-14) | https://progametalk.com/destiny-2/how-to-get-ticuus-divination/ | 2026-05-14 | 2026-12-26 | Coste de kiosk (1 cipher + 100k glimmer + 200 datalattice + 1 asc shard), catalizador Causality Quiver | GUIA_COMERCIAL |
+| S33 | GameSpot — Ticuu's Catalyst Guide (2021-02-11) | https://www.gamespot.com/articles/destiny-2-ticuus-divination-exotic-catalyst-guide-how-to-complete-points-piercing-forever-fast/1100-6487399/ | 2021-02-11 | 2026-12-26 | Quest "Points Piercing Forever" (Banshee-44), perks del catalizador | GUIA (HISTÓRICA — estado actual H-017) |
+| S34 | Blueberries.gg — Wish-Keeper (act. 2026-07-31) | https://www.blueberries.gg/weapons/wish-keeper-exotic-catalyst/ | 2026-07-31 | 2026-12-26 | Wish-Keeper: Starcrossed, craftable, 4 Refits (Expert), Silkbound Slayer | GUIA_COMERCIAL |
+| S34b | CFNBoost — Wish-Keeper facts (2026-11-01) | https://cfnboost.com/blog/destiny-2/guides/destiny-2-how-to-get-wish-keeper-destiny-2-cfnboost | 2026-11-01 | 2026-12-26 | Starcrossed en Pinnacle Ops (9.7.0), requiere Lightfall, Refits por runs | GUIA_COMERCIAL |
+| S35 | Onlyfarms — Exotic Farming Guide (act. 2026-11-15) | https://onlyfarms.gg/guides/how-to-get-exotics-in-destiny-2/ | 2026-11-15 | 2026-12-26 | Rahool focusing, Wish-Keeper/Refits (Legend), exóticos al día | GUIA_COMERCIAL |
+| S36 | Reddit r/CrucibleGuidebook — Ticuu's PvP build (2024-01) | https://www.reddit.com/r/CrucibleGuidebook/comments/zpfj5d/ | 2024-01-13 | 2026-12-26 | Mecánicas de marcaje en PvP, Wings of Sacred Dawn pairing | FORO_COMUNITARIO |
+| S37 | Foros Bungie.net — fragment slots (respuesta EckyThump, 2022-05-30) | https://www.bungie.net/en/Forums/Post/261179942 | 2022-05-30 | 2026-12-26 | Aspectos Solar Warlock = 2 slots c/u → 4 fragmentos totales | OFICIAL_INDIRECTA (foro bungie.net, respuesta de mentor) |
+| S38 | GamingProMax — Best Armor Mods 2026 (2026-06-18) | https://gamingpromax.com/destiny-2-best-armor-mods-every-slot/ | 2026-06-18 | 2026-12-26 | Sistema Armor 3.0 de mods: slots por pieza, Harmonic Siphon/Firepower/Impact Induction/Weapon Surge | GUIA_COMERCIAL |
+| S38b | GamingProMax — Armor Set Bonuses MoT (2026-09-08) | https://gamingpromax.com/destiny-2-armor-set-bonuses-monument-of-triumph/ | 2026-09-08 | 2026-12-26 | 56 sets con bonus, dual 2-piece path, exótico no rompe set, Ghost mods 1-in-2 | GUIA_COMERCIAL |
+| MANIFEST-2b | Destinypedia — Ticuu's Divination (act. 2026-10-28) | https://www.destinypedia.com/Ticuu%27s_Divination | 2026-10-28 | 2026-12-26 | Mecánica histórica mark/detonate, comparativa de darts vs arrow | WIKI_COMUNITARIA |
+
+> Regla de uso v2 (continúa arriba). Añadidos en sesión BUILD-001 (2026-12-26): S31–S38b, MANIFEST-2b.
+
 ## Reglas de uso (v2)
 
 1. Toda cita usa IDs; los datos del Manifest citan `MANIFEST-2` + hash/version.

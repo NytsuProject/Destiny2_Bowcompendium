@@ -2,18 +2,19 @@
 
 | ID | Build | Modalidad | Clase/Subclase | Arco principal | Validación | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| B001 | Trinity Ghoul — Arc Hunter add-clear | PvE (strikes/ops/dungeons suaves) | Hunter Arc | Trinity Ghoul | THEORETICALLY_VALIDATED (parcial; ver documento) | 🟡 v1 |
+| B001 | Trinity Ghoul — Arc Hunter add-clear | PvE (strikes/ops/dungeons suaves) | Hunter Arc | Trinity Ghoul | THEORETICALLY_VALIDATED (parcial) | 🟢 v2 (AUDIT-001) |
+| B002 | "Flama Causal" — versátil principal | PvE versátil (+PvP aplicable) | Warlock Solar | Ticuu's Divination | THEORETICALLY_VALIDATED (estructura; sin pruebas en juego) | 🟢 v1 (BUILD-001) |
 
 ## Roadmap de especializaciones (cola de investigación)
 
-1. **PvE solo-endgame:** Wish-Ender (Kinetic, Barrier, wallhack) como núcleo de supervivencia a distancia — candidato Warlock/Titan Void o Stasis.
+1. ~~PvE solo-endgame: Wish-Ender~~ (pendiente)
 2. **PvE avanzado (GM/Contest):** arco Precision + cobertura total de Champions + Bushido 4p; especial para DPS de jefe.
-3. **Void poison/overshield:** Le Monarque o A Good Shout + Repulsor Brace/Destabilizing; synergy con Weaken (H-007).
-4. **Solar ignitions:** Ticuu's Divination como siembra de scorch → ignitions (H-008); evaluar Dawn Chorus rework.
-5. **Strand suspend control:** Wish-Keeper (+Oathkeeper si H-005 se confirma) para control de campo máximo.
+3. ~~Void poison/overshield~~ → **C. candidata descartada en BUILD-001**: Le Monarque + Void Hunter (documentada como runner-up en B002 §2).
+4. ~~Solar ignitions: Ticuu's~~ → **COMPLETADA como B002** (ganadora de BUILD-001).
+5. **Strand suspend control:** Wish-Keeper (+Oathkeeper si H-005 se confirma) — runner-up B002; requiere Lightfall/Equilibrium-adjacente verificación.
 6. **Stasis freeze/shatter:** Verglas Curve; cobertura Overload + Unstoppable vía shatter.
 7. **Heavy bow boss-hybrid:** A Good Shout / Opaque Hourglass / Mercury-A (H-010) — ¿existe un "bow DPS" real contra jefes?
-8. **PvP:** Le Monarque (veneno), bow-switching clásico (Oathkeeper/quizá Lucky Pants fuera de rol), draw time mínimo con Lightweight; carga por meses de investigación PvP propia.
-9. **Prismatic:** evaluación de fragmentos/aspectos combinados para builds de arco.
+8. **PvP:** variante PvP de B002 (Ticuu's) como punto de partida; Le Monarque como alternativa exótica.
+9. **Prismatic:** evaluación de fragmentos/aspectos combinados para builds de arco (class item RNG documentado).
 
-> Regla del índice: una build entra aquí solo cuando su documento cumple la plantilla (`builds/TEMPLATE.md`).
+> Regla del índice: una build entra aquí solo cuando su documento cumple la plantilla (`builds/TEMPLATE.md`). Las puntuaciones de toda build son estimaciones salvo prueba en juego.
