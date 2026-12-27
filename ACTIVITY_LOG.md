@@ -171,3 +171,5 @@
 **QC ejecutado:** parseo HTML balanceado ✓ · IDs duplicados ninguno ✓ · data-goto/objetivos ✓ · 38 enlaces https de fuentes documentadas ✓ · node --check ✓ · **batería jsdom 25/25 OK** (ciclo 9 nodos, pestañas, checklist→localStorage→anillo 8%, chips de ruta, filtros, búsqueda, goto, reset, barras, compare). **2 bugs reales encontrados y corregidos:** (1) arranque no robusto del init (patrón boot único con readyState/DOMContentLoaded/timer); (2) chips de ruta recreados sin prefijo de estado. Sin screenshots reales (sin navegador en el entorno) — declarado.
 
 **Publicación:** commit + push + PR con fusión inmediata + verificación en origin/main (abajo). Preview en vivo servido por el entorno de la sesión.
+
+**Corrección de preview (misma sesión):** el servidor de preview servía el listado del repo en `/` (el usuario reportó "no se ve nada"); corregido con redirección a la guía + `index.html` raíz de redirección (duradero para cualquier servidor estático). Verificación: GET / → 302 ruta relativa → guía 200 text/html.
