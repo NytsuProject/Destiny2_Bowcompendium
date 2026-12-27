@@ -84,3 +84,85 @@ Primera ejecución del script **FALLÓ por error del auditor** (usó hashes de c
 6. **Ranuras de fragmento:** comprobar en el menú de subclase cuántas ranuras quedan activas con Stylish+Vanishing (¿4?).
 7. **Iaido:** matar tras full draw → ¿cura? (H-002 semántica).
 8. **Ciclo completo:** strike heroico — registrar uptime de VR (~%), Devour (~%), bajas por fuente (arco vs granada vs humo) para validar el protagonismo del arco (objetivo de diseño: arco ≥60% de las bajas).
+
+---
+
+# ANEXO VALIDATION-003 (2026-12-26) — Revisión H-030, protocolo H-023, refinado H-032
+
+## V-1. Alcance y método
+
+Revisión dirigida por el usuario: (1) actualizar H-030 contra notas oficiales vigentes; (2) preparar/pruebas de H-023 (Gyrfalcon × expiración de invisibilidad); (3) priorizar H-032 (Argent Quiver). Método: fuente primaria oficial localizada vía búsqueda con texto completo; sin acceso al cliente de Destiny 2 en este entorno (contenedor Linux sin el juego) — **no se simuló ninguna ejecución en juego**.
+
+## V-2. H-030 — Revisión oficial → `OUTDATED`
+
+**Fuente primaria [S55]:** Bungie, *Dev Insights — Abilities & Armor Preview* (2026-06-04, tercer Dev Insights pre-MoT), sección Void → Volatile Rounds:
+> "Now increases weapon damage versus Champions by 10%."
+> "Weapon damage with volatile rounds no longer stuns Barrier Champions."
+> "Note: Weapon archetypes now govern weapon-based Champion stuns. See last week's Dev Insights article for more information."
+
+**Contraste con el texto antiguo:** la cita comunitaria usada en B003 v1 ("Volatile Rounds from your Void weapons pierce the shields of Barrier Champions and stun them") corresponde a la era **Update 7.0.0.1** (Lightfall, 2023), cuando Gyrfalcon/Buff de VR sí aturdían y atravesaban Barrier. El cambio **sustituye ese comportamiento** y se implementó en **9.7.0 "Monument of Triumph" (9-jun-2026)** — es decir, ANTES de nuestro baseline 9.7.0.6. [S01] (patch notes leídos directamente el 2026-12-26 y registrados en sandbox §3: "Radiant y Volatile Rounds ya no aturden Barrera; ahora aumentan el daño vs Champions") ya lo documentaba.
+
+**Vigencia / reversiones:** búsqueda de cambios posteriores — **sin reversión** hasta 9.7.0.6: (a) foro oficial de Bungie (24-jun-2026 [S56]) confirma que la retirada del pierce por keywords (Radiant/Destabilizing/Volatile) es "intended behaviour" tras 9.7.0; (b) Known Issues de Bungie Help (últ. act. 7-jul-2026 [S57]) no lista ninguna reversión; (c) guías de dic-2026 [S59] siguen describiendo VR solo como buff de daño. El cambio incluye el caso Solar (Radiant) y Strand (Unraveling), coherentemente.
+
+**Veredicto:** H-030 → **OUTDATED** (el comportamiento existió históricamente y fue retirado oficialmente; no es "REFUTED" porque nunca fue falso — fue verdad y dejó de serlo). **B003 v1 §8 era inconsistente con el sandbox §3 propio** (usó el dump comunitario sin contrastar con el documento de sandbox) — error detectado y corregido en B003 v2; se registra por trazabilidad.
+
+**No se diseñó batería de pruebas** para una mecánica retirada oficialmente (instrucción del usuario). Prueba de control opcional si hay cliente: un Barrier Champion con VR activo no debe recibir stun ni pierce — solo confirmación visual del +10%.
+
+## V-3. H-023 — Protocolo A/B/C listo para ejecutar (SIN ejecutar: sin acceso al cliente)
+
+**Estado de la evidencia:** COMMUNITY_REPORTED; sin fix ni desmentido oficial; guías post-9.7.0.6 (8-dic-2026 [S59]) describen "salir de invis → VR" SIN distinguir expiración natural vs ruptura manual. El protocolo original (§6.2) se sustituye por este, más preciso.
+
+**Configuración exacta (idéntica a B003):** Hunter Void Nightstalker · Gyrfalcon's Hauberk · Le Monarque · Vanishing Step · Stylish Executioner · Echo of Undermining · Echo of Starvation · Echo of Harvest · Echo of Obscurity. **NO equipar Echo of Persistence** (B003 no lo lleva). Gambler's Dodge como habilidad de clase. Artefacto sin perks que otorguen Volatile. Escenario: sector perdido/star legendario con enemigos débiles resistentes (o la Torre/EDZ para icono) — mismo lugar para las 3 condiciones.
+
+**CONDICIÓN A — Expiración natural (10 repeticiones):**
+1. Activar invisibilidad con Gambler's Dodge (sin Stylish reciente que la cause: esperar >2 s desde la última baja).
+2. NO disparar ni accionar nada que rompa la invisibilidad (sin finisher, sin interacción).
+3. Esperar la expiración natural completa del icono de invisibilidad (anotar duración observada).
+4. Tras expirar, mirar el HUD: ¿aparece el icono de Volatile Rounds?
+5. Disparar UNA flecha de Le Monarque (draw no perfecto primero) a un enemigo sin debuff.
+6. Comprobar si el enemigo muestra el efecto Volatile (texto flotante/estado debuff).
+7. Registrar: icono SÍ/NO · duración del icono si aparece · efecto real sobre el enemigo SÍ/NO.
+
+**CONDICIÓN B — Ruptura manual con arma cinética (10 repeticiones):**
+1. Activar invisibilidad con el dodge.
+2. Disparar Refurbished A499 (cinética) para romper la invisibilidad.
+3. Mirar el HUD: ¿aparece Volatile Rounds?
+4. Disparar INMEDIATAMENTE con Le Monarque.
+5. Comprobar el efecto Volatile sobre el enemigo.
+6. Registrar: icono · efecto real · nota sobre qué disparo (A499 o el siguiente de Monarque) recibió el buff.
+
+**CONDICIÓN C — Ruptura manual con el propio arco (10 repeticiones):**
+1. Activar invisibilidad con el dodge.
+2. Disparar Le Monarque para romper la invisibilidad.
+3. Registrar POR SEPARADO el primer disparo y los siguientes (2.º y 3.º).
+4. Comprobar cuáles de esos disparos muestran Volatile sobre el enemigo (¿queda el primero fuera del beneficio?).
+5. Registrar: icono · efecto por disparo (1.º / 2.º / 3.º).
+
+**CONTROLES (las 3 condiciones):** misma configuración y mismo lugar; sin otras fuentes de VR (sin granada Suppressor, sin Super, sin Collective Obligation en el inventario); esperar >5 s entre repeticiones para que expire cualquier efecto previo (VR 9 s); registrar SIEMPRE (a) presencia/duración del icono Y (b) el efecto real sobre el enemigo — el icono no es evidencia suficiente por sí solo; registrar errores, inconsistencias y repeticiones fallidas (p. ej., Stylish ejecutándose por accidente); capturar vídeo/capturas y anotar la versión exacta del juego (pantalla de inicio).
+
+**Criterios de interpretación (pre-registrados):**
+- Si A NO activa VR y B/C sí → bug confirmado vigente; la rotación B003 (salir disparando) es necesaria → H-023 CONFIRMADO (por el usuario, etiqueta CONFIRMED_EMPIRICALLY con su material).
+- Si A SÍ activa VR → el bug fue corregido en algún punto ≤9.7.0.6; la rotación se simplifica (expiración natural también vale) → H-023 REFUTADO (fue reportado, ya no reproduce).
+- Si solo C activa VR y B no → el buff llegaría tras el primer disparo de cualquier arma pero Monarque lo "consume"… registrar y no generalizar: configuración no probada ≠ resultado.
+- Si el efecto difiere entre B (cinética) y C (arco) → documentar la diferencia; NO extrapolar a otras armas.
+- **Regla de alcance (usuario):** no generalizar a configuraciones no probadas. Si el comportamiento erróneo solo se reproduce con Echo of Persistence equipado, documentar explícitamente que NO afecta a B003 (que no lo lleva).
+- Sin resultados no se modifica el estado de H-023 (sigue COMMUNITY_REPORTED).
+
+## V-4. H-032 — Argent Quiver (hallazgos VALIDATION-003)
+
+- **Texto verbatim [S58 light.gg, item 2659604386, MODIFIED 6/22/2026]:** "Reloading a Bow consumes one stack of Armor Charge, granting increased damage and reload speed for your next 3 shots or until you stow your Bow." → Consumo: **1 Armor Charge por recarga**; ventana: **3 disparos o hasta guardar el arco**; "DOES stack with similar mods".
+- **Bug oficial [S57 Bungie Help, Known Issues MoT, sección act. 7-jul-2026]:** "The Argent Quiver artifact perk is not giving bows bonus reload speed." → la parte de RECARGA no funciona; la parte de DAÑO no está listada como rota.
+- **Nota operativa [S57]:** tras 9.7.0.2 "all artifacts had their selected perks reset" — al montar B003, re-seleccionar los perks del artefacto.
+- **El número ~35% de daño (d2eg [S53]) NO está confirmado y no se contabiliza** en B003. Permanece UNKNOWN con causa (sin medición de cliente).
+- **Protocolo de medición (para el usuario, §6.5 se sustituye por este):** (1) sector legendario, sin otros buffs de daño (sin Surge activo, sin finisher buff, sin Devour-buff); (2) medir el daño de N=10 tiros de Monarque a un mismo major SIN Armor Charge; (3) recargar con ≥1 Armor Charge y medir N=10 tiros dentro de la ventana de 3; (4) registrar si el bonus es stackable (¿varias recargas consecutivas suben el daño?) y si el 3.er tiro conserva el buff; (5) comprobar si la recarga mejora (bug corregido tras 7-jul-2026); (6) anotar versión del juego y capturas.
+
+## V-5. H-031 — Promoción a VERIFIED_FROM_OFFICIAL_DATA
+
+El mapa de verbos del patch 9.7.0 ya leído directamente por el lab (S01, reflejado en sandbox §3: "Overload ← Slow/Jolt/Suppress") cubre la afirmación "suppress aturde Overload" con evidencia OFICIAL, elevándola del dump comunitario [S44] original. La nota de S55 (arquetipos gobiernan los stuns de ARMA) es compatible: los verbos de subclase (Slow/Jolt/Suppress) siguen aturdiendo por su mapa propio. Confirmación visual en juego opcional (§6.4 sigue válido como control).
+
+## V-6. Verificaciones de integridad (VALIDATION-003)
+
+- **B002 intacta:** `git diff origin/main -- builds/B002_TICUU_SOLAR_WARLOCK.md` = vacío (re-ejecutado tras las ediciones) ✓. B001/TEMPLATE sin cambios ✓.
+- **Sandbox vigente:** 9.7.0.6 (20-oct-2026) re-confirmado documentalmente: Known Issues de Bungie Help seccionada MoT con última act. 7-jul-2026; guías de nov/dic-2026 citan 9.7.0.6 como sandbox vigente; no hay parche posterior en ninguna fuente consultada.
+- **Manifest:** re-verificación del endpoint https://www.bungie.net/Platform/Destiny2/Manifest/ **BLOQUEADA en esta sesión** (egress allowlist del entorno no alcanzó bungie.net) → la última versión verificada sigue siendo `bnet.66137` (2026-12-26); deuda registrada con causa. No se necesitaron datos nuevos del Manifest para esta validación (el cambio de H-030 es de notas oficiales, no del Manifest).
+- Las 9 ediciones de B003 v2 aplicadas con diff revisado; tablas markdown validadas.

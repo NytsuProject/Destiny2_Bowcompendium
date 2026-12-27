@@ -139,3 +139,19 @@
 **Limitaciones:** nada probado en juego; cifras de Gyrfalcon/artefacto COMMUNITY_REPORTED; catalizador UNKNOWN exacto; energía del casco exótico post-9.7.0.1 UNKNOWN exacto.
 
 **Publicación:** commit + push + PR con fusión inmediata (procedimiento autorizado); verificación en origin/main abajo.
+
+## Sesión 8 — 2026-12-26 · VALIDATION-003 (revisión H-030 + protocolo H-023 + refinado H-032)
+
+**Mandato del usuario:** revisar H-030 contra un cambio oficial (Dev Insights 4-jun-2026), preparar pruebas de H-023 (Gyrfalcon × expiración de invisibilidad, condiciones A/B/C con 10 repeticiones), priorizar después H-032; publicar en main; no inventar resultados ni simular ejecución.
+
+**FASE 1 — Inspección:** git limpio (local = 4fbad4b, en origin/main vía PR #8); AGENTS/PROTOCOL releídos; B003 v1, audit §6, HYPOTHESES (H-022..H-032) y sandbox releídos. Estado sandbox re-confirmado: 9.7.0.6 vigente (Known Issues MoT última act. 7-jul-2026; guías nov/dic-2026 citan 9.7.0.6; sin parche posterior en fuentes).
+
+**FASE 2 — H-030 → OUTDATED (oficial):** fuente primaria localizada y verificada [S55]: Bungie Dev Insights "Abilities & Armor Preview" (4-jun-2026) — verbatim: "Weapon damage with volatile rounds no longer stuns Barrier Champions" + "Now increases weapon damage versus Champions by 10%" + "Weapon archetypes now govern weapon-based Champion stuns". El comportamiento del texto comunitario era de la era 7.0.0.1 y fue implementado-su-retirada en 9.7.0 (9-jun-2026) — ANTES del baseline 9.7.0.6. Sin reversiones (foro oficial 24-jun-2026 "intended behaviour" [S56]; Known Issues sin reversión [S57]). **Hallazgo honesto:** B003 v1 §8 usó el dump comunitario sin contrastar con sandbox §3 (que ya documentaba la retirada) — inconsistencia corregida en B003 v2 y registrada. No se diseñaron pruebas para una mecánica retirada.
+
+**FASE 3 — H-023:** SIN acceso al cliente (contenedor Linux sin Destiny 2) — **no se simuló ejecución**. Protocolo A/B/C completo documentado en audit §V-3 (config exacta de B003, sin Echo of Persistence, 10 reps por condición, controles, criterios de interpretación pre-registrados incl. regla "si solo falla con Persistence no afecta a B003"). Estado H-023: sigue COMMUNITY_REPORTED; S59 confirma que guías dic-2026 no distinguen expiración vs ruptura.
+
+**FASE 4-5 — H-032:** texto verbatim del perk [S58 light.gg 2659604386 MODIFIED 6/22/2026]: "Reloading a Bow consumes one stack of Armor Charge... next 3 shots or until you stow your Bow" + "DOES stack with similar mods". Bug OFICIAL de recarga [S57 Known Issues]: "not giving bows bonus reload speed". Reset de perks de artefacto en 9.7.0.2 [S57]. El ~35% sigue SIN confirmar (no contabilizado). Protocolo de medición en audit §V-4. **H-031 promovida** a VERIFIED_FROM_OFFICIAL_DATA (mapa de verbos S01 leído directo).
+
+**FASE 6 — Documentación:** B003 v2 (9 ediciones: cabecera, tabla campeones Overload/Barrier, Argent Quiver, limitación #3, tabla validación, hipótesis §14, historial v2, fuentes); HYPOTHESES (H-023/H-030/H-031/H-032 actualizadas con historia preservada); SOURCES (+S55..S59); audit (anexo VALIDATION-003 V-1..V-6); sandbox (§3 corroborado; Manifest deuda con causa).
+
+**FASE 7 — Validaciones y publicación:** B002/B001/TEMPLATE verificadas intactas (diff vs origin/main = 0); tablas markdown validadas; Manifest endpoint bloqueado (limitación del entorno, deuda registrada). Publicación vía PR con fusión inmediata + verificación en origin/main (detalle abajo).
