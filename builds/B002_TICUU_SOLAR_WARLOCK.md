@@ -20,7 +20,7 @@
 
 ## 2. Por qué fue elegida (comparación de candidatas — sin cambios)
 
-Se compararon 5 configuraciones con enfoques mecánicos distintos (v1, BUILD-001): A. Warlock Solar Ticuu's+Dawn Chorus ✔ · B. Titan Strand Wish-Keeper+Oathkeeper · C. Hunter Void Le Monarque · D. Hunter Arc Trinity+Lucky Raspberry · E. Void híbrida arco legendario+Buried Bloodline. La ganadora sigue siendo A por: (1) kit del arco más completo (marca/detona/cadena/stun Overload), (2) bucle de supervivencia que las bajas del arco cierran (Empyrean oficial), (3) adquisición fácil, (4) base reutilizable en PvP. VALIDATION-002 corrige la mecánica interna; no cambia la comparación de candidatas.
+Se compararon 5 configuraciones con enfoques mecánicos distintos (v1, BUILD-001): A. Warlock Solar Ticuu's+Dawn Chorus ✔ · B. Titan Strand Wish-Keeper+Oathkeeper · C. Hunter Void Le Monarque · D. Hunter Arc Trinity+Lucky Raspberry · E. Void híbrida arco legendario+Buried Bloodline. La ganadora sigue siendo A por: (1) kit del arco más completo (marca/detona/cadena/stun Overload), (2) bucle de supervivencia que las bajas del arco cierran (Empyrean oficial), (3) adquisición fácil, (4) base reutilizable en PvP. VALIDATION-002 corrige la mecánica interna; no cambia la comparación de candidatas. **Nota de corrección (EXPLORATION-001, 2026-12-26):** la candidata B contenía un error de clase — según el Manifest `bnet.66137` (4 hashes coherentes), **Oathkeeper es de HUNTER**, no de Titan; el emparejamiento Wish-Keeper+Oathkeeper legal es Hunter Strand, y para Wish-Keeper en Titan la vía es Abeyant Leap. Documentado en `research/GROUNDED_BOW_BUILDS_EXPLORATION.md` §2.
 
 ## 3. Equipamiento completo (v3)
 
