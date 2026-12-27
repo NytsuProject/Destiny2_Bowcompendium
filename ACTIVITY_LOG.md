@@ -155,3 +155,7 @@
 **FASE 6 — Documentación:** B003 v2 (9 ediciones: cabecera, tabla campeones Overload/Barrier, Argent Quiver, limitación #3, tabla validación, hipótesis §14, historial v2, fuentes); HYPOTHESES (H-023/H-030/H-031/H-032 actualizadas con historia preservada); SOURCES (+S55..S59); audit (anexo VALIDATION-003 V-1..V-6); sandbox (§3 corroborado; Manifest deuda con causa).
 
 **FASE 7 — Validaciones y publicación:** B002/B001/TEMPLATE verificadas intactas (diff vs origin/main = 0); tablas markdown validadas; Manifest endpoint bloqueado (limitación del entorno, deuda registrada). Publicación vía PR con fusión inmediata + verificación en origin/main (detalle abajo).
+
+## Sesión 9 — 2026-12-26 · VALIDATION-003 (intake de resultados H-023)
+
+**Evento:** el usuario devolvió la plantilla de resultados H-023 SIN datos (todos los campos en blanco, sin versión del juego ni evidencia). Según las reglas del laboratorio NO se inventaron resultados: H-023 permanece `COMMUNITY_REPORTED` y B003 permanece en v2. Acción: formalizada la hoja de toma de datos `audit/H-023_TEST_RESULTS.md` (estructura del envío del usuario + config obligatoria + criterios de lectura pre-registrados §V-3) para que el próximo envío cumplimentado se procese directamente.
