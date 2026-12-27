@@ -159,3 +159,15 @@
 ## Sesión 9 — 2026-12-26 · VALIDATION-003 (intake de resultados H-023)
 
 **Evento:** el usuario devolvió la plantilla de resultados H-023 SIN datos (todos los campos en blanco, sin versión del juego ni evidencia). Según las reglas del laboratorio NO se inventaron resultados: H-023 permanece `COMMUNITY_REPORTED` y B003 permanece en v2. Acción: formalizada la hoja de toma de datos `audit/H-023_TEST_RESULTS.md` (estructura del envío del usuario + config obligatoria + criterios de lectura pre-registrados §V-3) para que el próximo envío cumplimentado se procese directamente.
+
+## Sesión 10 — 2026-12-26 · GUIDE-003 (guía interactiva HTML + auditoría de adquisición)
+
+**Mandato del usuario:** crear `guides/B003_SOMBRA_EN_VENENO_GUIDE.html` (aplicación web autónoma, inmersiva, responsive, con checklist/persistencia/filtros/búsqueda/ruta adaptativa/impresión) tras INVESTIGAR la adquisición real de cada pieza; auditar especialmente la fuente de Commemoration; no inventar datos; publicar en main.
+
+**Investigación (S60–S66):** Commemoration = **Deep Stone Crypt (Beyond Light)** — Taniks/60 Spoils/5 Deepsight — NO Vow of the Disciple → **error real en B003 v1/v2 detectado y corregido (v3)**. A499 = Renegades/Lawless Frontier/compra Pikers (Rank 2; Rank 5 = T5). Bushido = Pinnacle Ops + Zavala Focused Decoding desde 9.7.0 (1 Engram + 3 Ciphers + 15k Glimmer/pieza). Gyrfalcon = engramas exóticos (Solo LS diarios por destino) + Rahool Novel Decryption — conflicto de fuentes sobre gate Rank 16 documentado como UNKNOWN-verificar. Monarque = kiosko (Forsaken Pack; monedas detalladas) + catalizador por playlists (700 kills → Unrelenting). Artefacto = inventario abajo-izq bajo Ghost; 1 activo de 7; slots T1 7/T2 5/T3 máx 2. Subclase = Ikora "Grow your Light" por Glimmer. Mods = sin bloqueo de colecciones documentado (UNKNOWN con causa).
+
+**Build:** HTML autónomo 4 chunks (CSS atmósfera/niebla/paneles; portada con anillo de progreso; 11 secciones; diagrama de ciclo interactivo de 9 etapas; tarjetas de equipamiento; Acquisition Center con 7 guías paso a paso; Subclass/Mods/Artifact/Optimization/Combat/Champions/Route/Sources; JS nativo: estado 3-valores, localStorage, progreso global/categorías, ruta adaptativa, filtros+búsqueda, reset con confirmación, impresión, accesibilidad por teclado).
+
+**QC ejecutado:** parseo HTML balanceado ✓ · IDs duplicados ninguno ✓ · data-goto/objetivos ✓ · 38 enlaces https de fuentes documentadas ✓ · node --check ✓ · **batería jsdom 25/25 OK** (ciclo 9 nodos, pestañas, checklist→localStorage→anillo 8%, chips de ruta, filtros, búsqueda, goto, reset, barras, compare). **2 bugs reales encontrados y corregidos:** (1) arranque no robusto del init (patrón boot único con readyState/DOMContentLoaded/timer); (2) chips de ruta recreados sin prefijo de estado. Sin screenshots reales (sin navegador en el entorno) — declarado.
+
+**Publicación:** commit + push + PR con fusión inmediata + verificación en origin/main (abajo). Preview en vivo servido por el entorno de la sesión.

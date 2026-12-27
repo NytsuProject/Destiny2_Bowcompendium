@@ -19,3 +19,9 @@
 9. **Prismatic:** evaluación de fragmentos/aspectos combinados para builds de arco (class item RNG documentado).
 
 > Regla del índice: una build entra aquí solo cuando su documento cumple la plantilla (`builds/TEMPLATE.md`). Las puntuaciones de toda build son estimaciones salvo prueba en juego.
+
+## Guías interactivas
+
+| Build | Guía | Descripción |
+| --- | --- | --- |
+| B003 | [`guides/B003_SOMBRA_EN_VENENO_GUIDE.html`](guides/B003_SOMBRA_EN_VENENO_GUIDE.html) | Dossier táctico HTML autónomo: adquisición paso a paso con evidencia etiquetada, checklist con persistencia local (localStorage), progreso global y por categorías, ruta recomendada adaptativa, filtros/búsqueda, diagrama de ciclo interactivo, impresión. Datos: B003 v3 / sandbox 9.7.0.6. |
