@@ -11,7 +11,7 @@
 
 ## 2. Verificaciones ejecutadas (con resultados reales)
 
-### 2.1 Ranuras y costes de los 18 mods (script contra `DestinyInventoryItemDefinition`)
+### 2.1 Ranuras y costes de los 19 mods (script contra `DestinyInventoryItemDefinition`)
 Primera ejecución del script **FALLÓ por error del auditor** (usó hashes de coste legado y comparó 'class' contra 'class_item'). Re-ejecución con hashes vigentes → **VERIFICACIÓN GLOBAL: OK**:
 
 - Casco: Harmonic Siphon 1 (`v2_head`) · Ashes to Assets 3 (`v2_head`) · +10 Class 3 (`v2_general`)
@@ -29,8 +29,8 @@ Primera ejecución del script **FALLÓ por error del auditor** (usó hashes de c
 
 ### 2.3 Armas y slots
 - Le Monarque: Void primary **energy slot** ✓; draw 600 ms / Impact 68 / Estabilidad 46 verificados en stats del item; intrínseco Overload verbatim ✓.
-- Refurbished A499: sniper **kinetic** con Disruption→Barrier intrínseco (verificado en VALIDATION-001; re-confirmado por documento) ✓.
-- Commemoration: MG Void heavy slot ✓ (recepción de VR como arma Void = lectura directa del texto "Your Void weapons gain Volatile Rounds" ✓ — aplicable a cualquier arma Void equipada).
+- Refurbished A499: la ficha actual de Light.gg/Manifest-backed lo clasifica como **Legendary / ImagePower / Sniper Rifle**, con Disruption [Shield-Piercing] [S70]. Ocupa **Power / ranura pesada**, no Kinetic.
+- Commemoration: MG Void **Power / ranura pesada**. Por tanto A499 y Commemoration son alternativas y no pueden equiparse simultáneamente.
 - Bushido brazos+piernas con pecho exótico → solo 2p posible → el build recomienda 2p Iaido ✓ (legal; la restricción está documentada, no oculta).
 
 ### 2.4 Integridad de documentos
@@ -166,3 +166,11 @@ El mapa de verbos del patch 9.7.0 ya leído directamente por el lab (S01, reflej
 - **Sandbox vigente:** 9.7.0.6 (20-oct-2026) re-confirmado documentalmente: Known Issues de Bungie Help seccionada MoT con última act. 7-jul-2026; guías de nov/dic-2026 citan 9.7.0.6 como sandbox vigente; no hay parche posterior en ninguna fuente consultada.
 - **Manifest:** re-verificación del endpoint https://www.bungie.net/Platform/Destiny2/Manifest/ **BLOQUEADA en esta sesión** (egress allowlist del entorno no alcanzó bungie.net) → la última versión verificada sigue siendo `bnet.66137` (2026-12-26); deuda registrada con causa. No se necesitaron datos nuevos del Manifest para esta validación (el cambio de H-030 es de notas oficiales, no del Manifest).
 - Las 9 ediciones de B003 v2 aplicadas con diff revisado; tablas markdown validadas.
+
+
+## 7. Addendum GUIDE-004 — legalidad de slots y adquisición (2026-12-27)
+
+- **Corrección material de la composición:** Refurbished A499 (item hash 3661051060) figura como Legendary / ImagePower / Sniper Rifle y su intrínseco es Disruption [Shield-Piercing] [S70]. La etiqueta previa de A499 como sniper cinético/secundario era incorrecta. A499 ocupa Power/Heavy, igual que Commemoration; ambas no pueden equiparse en el mismo loadout.
+- **Loadout legal:** Le Monarque (Energy) + una cinética flexible + una sola Power: A499 para Anti-Barrier o Commemoration para Void add-clear. El núcleo Hunter Void + Le Monarque + Gyrfalcon + Bushido 2p no cambia.
+- **Adquisición re-auditada:** Forsaken Ciphers desde Forsaken Pack en Monument [S67]; Rahool Novel focusing sin antiguo reputation track/Rank 16 [S68]; Lawless Frontier y Pikers en Tharsis [S69/S70]; Commemoration de Taniks/Deep Stone Crypt y patrón 5/5 [S71]; Bushido vía Zavala [S72]; Light subclass vía Ikora y unlock de mods vía Guardian Ranks [S73]. Costes comunitarios se deben contrastar con la interfaz del vendedor.
+- Esta corrección no valida la build en juego. H-023 y H-032 siguen pendientes de pruebas en cliente.
