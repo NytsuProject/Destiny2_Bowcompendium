@@ -4,12 +4,13 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | B001 | Trinity Ghoul — Arc Hunter add-clear | PvE (strikes/ops/dungeons suaves) | Hunter Arc | Trinity Ghoul | THEORETICALLY_VALIDATED (parcial) | 🟢 v2 (AUDIT-001) |
 | B002 | "Flama Causal" — versátil principal | PvE versátil (+PvP aplicable) | Warlock Solar | Ticuu's Divination | THEORETICALLY_VALIDATED (estructura; H-015 con evidencia en contra; sin pruebas en juego) | 🟢 v3 (VALIDATION-002) |
+| B003 | "Sombra en Veneno" — Hunter terrestre | PvE versátil (strikes→GM; PvP aplicable) | Hunter Void (Nightstalker) | Le Monarque | THEORETICALLY_VALIDATED (estructura + legalidad verificada por Manifest; sin pruebas en juego) | 🟢 v1 (BUILD-003) |
 
 ## Roadmap de especializaciones (cola de investigación)
 
 1. ~~PvE solo-endgame: Wish-Ender~~ (pendiente)
 2. **PvE avanzado (GM/Contest):** arco Precision + cobertura total de Champions + Bushido 4p; especial para DPS de jefe.
-3. ~~Void poison/overshield~~ → **C. candidata descartada en BUILD-001**: Le Monarque + Void Hunter (documentada como runner-up en B002 §2).
+3. ~~Void poison/overshield~~ → **COMPLETADA como B003 "Sombra en Veneno"** (Le Monarque + Gyrfalcon's Hauberk; combate terrestre por reposicionamiento — BUILD-003, tras EXPLORATION-001).
 4. ~~Solar ignitions: Ticuu's~~ → **COMPLETADA como B002** (ganadora de BUILD-001).
 5. **Strand suspend control:** Wish-Keeper (+Oathkeeper si H-005 se confirma) — runner-up B002; requiere Lightfall/Equilibrium-adjacente verificación.
 6. **Stasis freeze/shatter:** Verglas Curve; cobertura Overload + Unstoppable vía shatter.
