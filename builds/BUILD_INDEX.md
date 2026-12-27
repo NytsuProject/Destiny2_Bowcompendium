@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | B001 | Trinity Ghoul — Arc Hunter add-clear | PvE (strikes/ops/dungeons suaves) | Hunter Arc | Trinity Ghoul | THEORETICALLY_VALIDATED (parcial) | 🟢 v2 (AUDIT-001) |
 | B002 | "Flama Causal" — versátil principal | PvE versátil (+PvP aplicable) | Warlock Solar | Ticuu's Divination | THEORETICALLY_VALIDATED (estructura; H-015 con evidencia en contra; sin pruebas en juego) | 🟢 v3 (VALIDATION-002) |
-| B003 | "Sombra en Veneno" — Hunter terrestre | PvE versátil (strikes→GM; PvP aplicable) | Hunter Void (Nightstalker) | Le Monarque | THEORETICALLY_VALIDATED (estructura + legalidad verificada por Manifest; sin pruebas en juego) | 🟢 v1 (BUILD-003) |
+| B003 | "Sombra en Veneno" — Hunter terrestre | PvE versátil (strikes→GM; PvP aplicable) | Hunter Void (Nightstalker) | Le Monarque | THEORETICALLY_VALIDATED (estructura; legalidad de armas corregida; sin pruebas en juego) | 🟢 v4 (GUIDE-004) |
 
 ## Roadmap de especializaciones (cola de investigación)
 
@@ -24,4 +24,4 @@
 
 | Build | Guía | Descripción |
 | --- | --- | --- |
-| B003 | [`guides/B003_SOMBRA_EN_VENENO_GUIDE.html`](guides/B003_SOMBRA_EN_VENENO_GUIDE.html) | Dossier táctico HTML autónomo: adquisición paso a paso con evidencia etiquetada, checklist con persistencia local (localStorage), progreso global y por categorías, ruta recomendada adaptativa, filtros/búsqueda, diagrama de ciclo interactivo, impresión. Datos: B003 v3 / sandbox 9.7.0.6. |
+| B003 | [`guides/B003_SOMBRA_EN_VENENO_GUIDE.html`](guides/B003_SOMBRA_EN_VENENO_GUIDE.html) | Dossier táctico HTML autónomo: adquisición paso a paso con evidencia etiquetada, checklist localStorage, progreso adaptativo, filtros/búsqueda, diagrama interactivo, export/import de progreso e impresión. GUIDE-004 corrige A499 a Power/Heavy: A499 y Commemoration son opciones excluyentes. Datos consultados 2026-12-27; sandbox de referencia 9.7.0.6. |
