@@ -1,5 +1,7 @@
 # B003 — "Sombra en Veneno" · Hunter Void · Le Monarque × Gyrfalcon's Hauberk
 
+- **v4 — GUIDE-004 (2026-12-27).** Corrección de ranuras y adquisición: Refurbished A499 aparece como arma **Power / ranura pesada**, no Kinetic; por tanto A499 y Commemoration **son alternativas y no se pueden equipar juntas**. Loadout legal: Le Monarque (Energy) + una cinética flexible + una única Power (A499 para Barrier o Commemoration para add-clear). Rutas de adquisición detalladas y contrastadas en la guía HTML; costes comunitarios sujetos a la UI actual del vendedor.
+
 - **v3 — GUIDE-003 (2026-12-26).** Corrección de adquisición auditada para la guía HTML [S60]: **Commemoration procede de Deep Stone Crypt (Beyond Light)** — Taniks (encuentro final), 60 Spoils en la cache final, craftable con 5 Deepsight — **NO de Vow of the Disciple** (error de la v1/v2). Refinamientos de adquisición: Monarque = kiosko con Forsaken Pack + catalizador por playlists (700 kills [S64]); Gyrfalcon = Rahool Novel Decryption/Solo Lost Sectors con conflicto de fuentes documentado [S63]; Bushido = Zavala Focused Decoding desde 9.7.0 [S62].
 - **v2 — VALIDATION-003 (2026-12-26).** Revisión contra notas oficiales: **Volatile Rounds ya NO aturden ni atraviesan Barrier Champions desde 9.7.0** (retirado por Bungie [S01/S55/S56]; VR otorga +10% de daño vs Campeones). Tabla de campeones corregida (§8): Barrier = swap obligatoria a A499. H-030 → `OUTDATED`; H-031 (suppress→Overload) promovida a `VERIFIED_FROM_OFFICIAL_DATA`; H-032 refinada (texto verbatim + bug oficial de recarga). Protocolo A/B/C de Gyrfalcon (H-023) documentado SIN ejecutar (sin acceso al cliente en esta sesión).
 - **v1 — BUILD-003 (2026-12-26).** Desarrollo de la finalista F1 de `research/GROUNDED_BOW_BUILDS_EXPLORATION.md` (selección del usuario). Estilo: **combate terrestre, ágil, agresivo, por reposicionamiento** — sin vuelo, sin Heat Rises/Icarus, sin bajas aéreas. **No probada en juego**; etiquetas por componente.
@@ -22,8 +24,8 @@ El arco **es** el motor: sus impactos de precisión generan Armor Charge (artefa
 | Slot | Ítem | Configuración | Fuente/estado |
 | --- | --- | --- | --- |
 | Energía (PRINCIPAL) | **Le Monarque** (Exótico, Void, **Precision Frame**, draw **600 ms** — Manifest; Impact 68, Estabilidad 46, Manejo 54, Recarga 40) | Poison Arrows: perfect draw → flechas de veneno; precision hits aturden y **esparcen veneno**; intrínseco **Overload** [Manifest]. Catalizador: **Unrelenting** (curación por bajas rápidas +20 recarga/estabilidad [S47 — comunidad]) | Kiosk Monument to Lost Lights (requiere contenido legacy [S47 — comunidad; verificar]) → `AVAILABLE_WITH_REQUIREMENTS` |
-| Cinética (secundaria) | **Refurbished A499** (sniper cinético, Renegades) — intrínseco oficial **"Disruption [Shield-Piercing] — Strong against Barrier Champions"** [Manifest, VALIDATION-001] | Cobertura Barrier por swap + daño preciso | Renegades → `AVAILABLE_WITH_REQUIREMENTS` |
-| Pesada | **Commemoration** (MG Void, Rapid-Fire→**Adaptive 450 RPM** [S60]) — recibe Volatile Rounds de Gyrfalcon (arma Void) | Limpieza pesada con VR; swap Unstoppable: cualquier pesada **High-Impact/Aggressive** (regla oficial 9.7.0) | **Deep Stone Crypt** (Beyond Light) [S60 — corrección v3; antes figuraba Vow of the Disciple por error] → `AVAILABLE_WITH_REQUIREMENTS` |
+| Pesada (alternativa Anti-Barrier) | **Refurbished A499** (sniper Power / ranura pesada, Renegades) — intrínseco oficial **"Disruption [Shield-Piercing] — Strong against Barrier Champions"** [Manifest, VALIDATION-001] | Cobertura Barrier por swap; reemplaza a Commemoration en la ranura Power | Renegades → `AVAILABLE_WITH_REQUIREMENTS` |
+| Pesada (alternativa add-clear) | **Commemoration** (MG Void, **Adaptive 450 RPM** [S60]) — recibe Volatile Rounds de Gyrfalcon (arma Void) | Alternativa Power para limpieza sostenida; no equipable junto a A499. Swap Unstoppable: cualquier pesada **High-Impact/Aggressive** (regla oficial 9.7.0) | **Deep Stone Crypt** (Beyond Light) [S60 — corrección v3; antes figuraba Vow of the Disciple por error] → `AVAILABLE_WITH_REQUIREMENTS` |
 | Exótico (pecho) | **Gyrfalcon's Hauberk** — "See Me, Feel Me" [Manifest; cifras S45 — comunidad]: **al salir de invisibilidad → Volatile Rounds (9 s PvE / 3 s PvP)**; finisher invisible → **+35% daño de armas (6 s)** + overshield de reserva (desplegado por la habilidad de clase: 40 HP/10 s [S45]) | Pivote del ciclo: esquiva→invis→VR | Engramas exóticos / focusing Rahool / Solo Lost Sector rotation [S45] → `AVAILABLE` |
 | Brazos + Piernas | **Bushido** (2 piezas) → **2p Iaido**: "Final blows with freshly drawn or reloaded weapons heal you" [Manifest] | Con un arco, cada kill tras draw fresco cura (sinergia directa arco↔supervivencia) | Pinnacle Ops [S38/S38b — comunidad] → `AVAILABLE_WITH_REQUIREMENTS` |
 | Arquetipos armadura | Class/Grenade/Melee altos (ghost mods orientan) | T4/T5 recomendadas (11 energía; T5 tuning) | Farming → `AVAILABLE` |
@@ -33,7 +35,7 @@ El arco **es** el motor: sus impactos de precisión generan Armor Charge (artefa
 - Subclase: **2 aspectos** (Stylish Executioner + Vanishing Step → **4 ranuras de fragmento**: Stylish y Vanishing otorgan 2 cada una; Trapper's Ambush otorgaría solo 1 [S54 — comunidad, estructura oficial de aspectos]).
 - Fragments: Echoes = fragmentos Void agnósticos de clase ✓.
 - Mods: ranuras por whitelists del Manifest (1 general + 3 específicas/pieza); costes vigentes; energía por pieza ≤ 10 (§5) → legal en T1–T3 (10) y T4/T5 (11). Todo equipable simultáneamente ✓.
-- Armas: Monarque (energía) + sniper cinético (kinetic) + MG (pesada) — sin conflictos de slot ✓.
+- Armas: Le Monarque (Energy) + una cinética flexible + una única arma Power: A499 (Barrier) **o** Commemoration (add-clear). A499 y Commemoration comparten ranura pesada; no son simultáneas [S70].
 
 ## 3. Subclase (Nightstalker — Void)
 
@@ -161,16 +163,19 @@ Tuning T5 (+5 al stat aleatorio o balanced). Estimaciones: rendimiento decrecien
 | Facilidad de mantener el ciclo | **8.5** | Múltiples puntos de re-entrada (dodge incondicional), PERO bugs/ICD (H-022/H-023) y gestión de cargas añaden fricción hasta verificar |
 | Versatilidad | **8** | Excelente en add-clear/supervivencia/solo; flojo en DPS de jefe puro y Unstoppable |
 
-## 10. Adquisición (ruta ordenada)
+## 10. Adquisición (ruta ordenada · GUIDE-004)
 
-1. **Le Monarque** — Kiosk "Monument to Lost Lights" (Requiere contenido legacy Forsaken [S47 — comunidad; verificar requisitos vigentes en juego]).
-2. **Catalizador Unrelenting** — drop aleatorio al completar playlist (Strike/Gambit/Crucible [S47 — comunidad]); completado con kills del arma (número exacto UNKNOWN).
-3. **Gyrfalcon's Hauberk** — engramas exóticos/focusing Rahool/rotación de Solo Lost Sectors [S45].
-4. **Refurbished A499** — Renegades (pool; verificar fuente exacta en juego).
-5. **Commemoration** — **Deep Stone Crypt (requiere Beyond Light)** [S60 — CORREGIDO en v3: la v1/v2 lo atribuyó erróneamente a Vow of the Disciple]: drop del encuentro final (Taniks, The Abomination) con rotación semanal; cache final del raid por **60 Spoils of Conquest**; **craftable** con 5 Deepsight (red borders) → patrón en la Enclave. Alternativa: cualquier MG Void/LFR de tu pool.
-6. **Bushido brazos+piernas** — Pinnacle Ops [S38/S38b — comunidad].
-7. Mods: Guardian Ranks; Artifact: Implement of Curiosity disponible junto a los demás (sistema 2.0).
-8. Nada esencial es `UNAVAILABLE`. Elemento de mayor requisito: Forsaken legacy para el kiosk (si el usuario no lo posee → alternativa Monarque temporal: Under Your Skin/Anamnesis (Void Precision legendarios) — el loop funciona degradado sin veneno esparcido: perdería H-022/veneno-perpetuo pero mantiene VR/Invis/Undermining).
+1. **Le Monarque** — Torre → Monument to Lost Lights → sección Forsaken. Bungie indica que Forsaken Pack incluye 3 Forsaken Ciphers en esa sección; cada cipher compra un arma exótica Forsaken del archivo [S67]. Si el juego muestra otros requisitos/costes, utiliza la UI actual del kiosko, no listas antiguas de monedas.
+2. **Catalizador Unrelenting** — drop de playlist (Strikes/Crucible/Gambit), según fuentes comunitarias; objetivo de 700 derrotas, +20 Recarga, +30 Estabilidad y Unrelenting según ficha de datos [S74]. Confirma contador y progreso dentro del juego.
+3. **Gyrfalcon's Hauberk** — Torre → Master Rahool → Focused Decoding → Novel Decryption → pool Witch Queen. Bungie eliminó el Rahool Reputation Track y puso Novel focusing de armaduras de expansiones pasadas disponible inmediatamente, sin rank reset [S68]. Respuesta de soporte de Bungie indica 1 Exotic Engram + 1 Exotic Cipher para Novel Decryption; confirma el coste y la disponibilidad de tu cuenta en la propia UI [S68]. No persigas el antiguo requisito Rank 16.
+4. **Refurbished A499** — requiere Renegades. Completa la campaña para desbloquear Lawless Frontier y Tharsis Outpost. Juega Jobs en Lawless Frontier, prioriza los de Pikers, recoge Dark Matter Ingots/ Credits, abre cofres y exfiltra con la carga. En Tharsis Outpost, deposita Ingots en Pikers War Chest y sube reputación; Piker Rank 2 abre el Piker Gear Shop para comprar A499 con Credits [S69/S70]. Es un arma Power/Pesada para Barrier; no puede ir junto a Commemoration.
+5. **Commemoration** — requiere Beyond Light y Deep Stone Crypt. Derrota a Taniks (encuentro final); la cache final permite una compra extra por 60 Spoils of Conquest según fuentes comunitarias. Patrón: 5 extracciones Deepsight y fabricación en la Enclave [S71]. Es alternativa Power/Pesada a A499, no se equipa simultáneamente.
+6. **Bushido brazos + piernas (Hunter)** — Torre → Zavala → Focused Decoding → Armor → selecciona las piezas Hunter de Bushido (brazos y piernas). Coste comunitario listado: 1 Vanguard Engram + 3 Vanguard Ciphers + 15.000 Glimmer por pieza; comprueba el precio mostrado en la UI antes de confirmar [S72].
+7. **Nightstalker Void** — Torre → Ikora Rey → opciones Void; compra los aspectos, fragmentos y habilidades con Glimmer según la lista visible en tu cuenta [S73].
+8. **Mods de armadura** — revisa Guardian Ranks y los sockets de tus piezas. Bungie documenta que los rangos iniciales desbloquean funciones permanentes, entre ellas Armor Modifications; no fijes un rango universal para cada mod sin verificar tu cuenta [S73].
+9. **Artefacto** — equipa Implement of Curiosity y activa Semi-Auto Striker + Argent Quiver. No contabilices el supuesto +35% de daño; el bug de bonus de recarga estuvo listado en Known Issues oficial [S75].
+
+**Loadouts recomendados:** (A) Commemoration para PvE general/add-clear; (B) A499 en la ranura Power para actividades con Barrier. En ambos, el slot Kinetic queda libre para una opción de utilidad. Los pasos de vendedor pueden cambiar; confirma siempre el coste y disponibilidad que muestre el juego.
 
 ## 11. Variantes y adaptaciones
 
