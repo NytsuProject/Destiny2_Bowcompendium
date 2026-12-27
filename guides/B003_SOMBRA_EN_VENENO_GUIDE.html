@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOMBRA EN VENENO · B003 — Void Hunter Field Dossier</title>
+<meta name="description" content="Guía interactiva no oficial de la build B003 'Sombra en Veneno' (Hunter Void · Le Monarque · Gyrfalcon's Hauberk) — adquisición, configuración y combate. Datos verificados hasta Destiny 2 Update 9.7.0.6.">
+<style>
+/* ============================================================
+   SOMBRA EN VENENO — VOID HUNTER FIELD DOSSIER (B003)
+   Guía interactiva autónoma: HTML5 + CSS + JS en un archivo.
+   Sin dependencias externas. Datos: B003 v3 (9.7.0.6).
+   ============================================================ */
+:root{
+  --bg0:#04070f;            /* negro azulado profundo */
+  --bg1:#0a0f1f;            /* superficie azul oscuro */
+  --bg2:#101828;            /* grafito */
+  --panel:rgba(15,21,38,.78);
+  --panel2:rgba(20,28,50,.65);
+  --violet:#8f7bff;         /* violeta del Vacío */
+  --violet-dim:#5a4bb8;
+  --violet-soft:#c4b5fd;
+  --toxic:#8dff5e;          /* verde tóxico Le Monarque */
+  --toxic-dim:#3f7a2c;
+  --silver:#c9d4e8;         /* plata fría */
+  --white:#f2f6ff;
+  --warn:#ffb066;           /* advertencias naranja tenue */
+  --danger:#ff7a7a;
+  --line:rgba(143,123,255,.28);
+  --line-soft:rgba(143,123,255,.14);
+  --shadow:0 10px 40px rgba(0,0,0,.55);
+  --radius:14px;
+  --mono:ui-monospace,'Cascadia Mono','SF Mono',Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg0);
+  color:var(--silver);
+  font-family:ui-sans-serif,system-ui,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;min-height:100vh;overflow-x:hidden;
+}
+/* ---- Atmósfera: gradientes + niebla del Vacío ---- */
+.fog{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1100px 600px at 15% -10%, rgba(90,75,184,.22), transparent 60%),
+    radial-gradient(900px 550px at 110% 20%, rgba(143,123,255,.14), transparent 60%),
+    radial-gradient(800px 700px at 50% 115%, rgba(141,255,94,.07), transparent 60%),
+    linear-gradient(180deg,var(--bg0),var(--bg1) 45%,var(--bg0));
+}
+.fog::before,.fog::after{content:"";position:absolute;inset:-20%;pointer-events:none;filter:blur(60px);opacity:.55}
+.fog::before{background:radial-gradient(600px 380px at 20% 30%, rgba(143,123,255,.16), transparent 70%);animation:drift1 26s ease-in-out infinite alternate}
+.fog::after{background:radial-gradient(520px 320px at 80% 65%, rgba(141,255,94,.10), transparent 70%);animation:drift2 34s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0)}to{transform:translate(6%,9%)}}
+@keyframes drift2{from{transform:translate(0,0)}to{transform:translate(-7%,-6%)}}
+/* ---- Accesibilidad ---- */
+.skip{position:absolute;left:-999px;top:0;background:var(--violet);color:var(--white);padding:.6rem 1rem;border-radius:0 0 10px 0;z-index:100}
+.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--toxic);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--violet-soft)}
+a:hover{color:var(--white)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+/* ---- Cabecera ---- */
+header.mast{position:relative;padding:3.2rem 1.2rem 1.4rem;text-align:center;max-width:1180px;margin:0 auto}
+header.mast .code{font-family:var(--mono);font-size:.72rem;letter-spacing:.35em;color:var(--toxic);text-transform:uppercase}
+h1.title{
+  font-size:clamp(2.1rem,6vw,4rem);letter-spacing:.14em;color:var(--white);text-transform:uppercase;
+  text-shadow:0 0 26px rgba(143,123,255,.55),0 0 70px rgba(143,123,255,.25);
+  margin:.4rem 0 .2rem;
+}
+.subtitle{font-family:var(--mono);letter-spacing:.42em;font-size:clamp(.62rem,2vw,.86rem);color:var(--violet-soft);text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1rem 0 .6rem}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;padding:.32rem .7rem;border:1px solid var(--line);border-radius:999px;color:var(--silver);background:var(--panel2)}
+.chip.v{border-color:rgba(143,123,255,.6);color:var(--violet-soft);box-shadow:0 0 14px rgba(143,123,255,.18) inset}
+.chip.g{border-color:rgba(141,255,94,.5);color:var(--toxic)}
+.chip.w{border-color:rgba(255,176,102,.5);color:var(--warn)}
+/* Anillo de progreso global */
+.ringwrap{display:flex;gap:1.2rem;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.ring{position:relative;width:118px;height:118px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:rgba(143,123,255,.16);stroke-width:9}
+.ring .bar{fill:none;stroke:url(#gradRing);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:1.25rem;color:var(--white)}
+.ringwrap .stats{display:grid;gap:.25rem;text-align:left;font-family:var(--mono);font-size:.78rem;color:var(--silver)}
+.ringwrap .stats b{color:var(--toxic)}
+.actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.btn{
+  background:linear-gradient(180deg,rgba(143,123,255,.22),rgba(143,123,255,.08));
+  border:1px solid var(--line);color:var(--white);padding:.55rem 1.1rem;border-radius:10px;
+  letter-spacing:.08em;font-size:.85rem;transition:box-shadow .2s,transform .2s,background .2s;
+}
+.btn:hover{box-shadow:0 0 18px rgba(143,123,255,.35);transform:translateY(-1px)}
+.btn.ghost{background:rgba(10,15,31,.6)}
+.btn.g{background:linear-gradient(180deg,rgba(141,255,94,.20),rgba(141,255,94,.06));border-color:rgba(141,255,94,.4)}
+.btn.danger{border-color:rgba(255,122,122,.5);background:rgba(255,122,122,.08)}
+/* ---- Navegación por pestañas ---- */
+nav.tabs{position:sticky;top:0;z-index:50;background:rgba(4,7,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+nav.tabs .in{max-width:1180px;margin:0 auto;display:flex;gap:.15rem;overflow-x:auto;padding:.4rem 1rem;scrollbar-width:thin}
+nav.tabs button{
+  background:none;border:none;color:var(--silver);padding:.6rem .95rem;border-radius:8px;white-space:nowrap;
+  font-size:.82rem;letter-spacing:.06em;position:relative;transition:color .2s,background .2s;
+}
+nav.tabs button::after{content:"";position:absolute;left:.95rem;right:.95rem;bottom:.25rem;height:2px;background:var(--violet);opacity:0;transition:opacity .2s;box-shadow:0 0 10px var(--violet)}
+nav.tabs button:hover{color:var(--white);background:rgba(143,123,255,.10)}
+nav.tabs button[aria-selected="true"]{color:var(--white);background:rgba(143,123,255,.14)}
+nav.tabs button[aria-selected="true"]::after{opacity:1}
+/* ---- Secciones ---- */
+main{max-width:1180px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+section.panel{display:none;animation:fadein .35s ease}
+section.panel.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sect-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:1.6rem 0 1rem;border-bottom:1px solid var(--line-soft);padding-bottom:.7rem}
+.sect-head h2{font-size:clamp(1.2rem,3vw,1.7rem);letter-spacing:.14em;color:var(--white);text-transform:uppercase}
+.sect-head .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;color:var(--toxic)}
+.sect-head .note{font-size:.8rem;color:var(--violet-soft)}
+/* ---- Tarjetas / paneles ---- */
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:1.1rem 1.2rem;
+  position:relative;box-shadow:var(--shadow);transition:border-color .25s,transform .25s;
+}
+.card:hover{border-color:var(--line);transform:translateY(-2px)}
+.card.core{border-top:2px solid var(--violet)}
+.card::before,.card::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none;opacity:.85}
+.card::before{top:-1px;left:-1px;border-top:2px solid var(--violet);border-left:2px solid var(--violet);border-top-left-radius:10px}
+.card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--toxic-dim);border-right:2px solid var(--toxic-dim);border-bottom-right-radius:10px}
+.card h3{color:var(--white);font-size:1.02rem;letter-spacing:.05em;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.card .kind{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--violet-soft);text-transform:uppercase}
+.badge{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;padding:.18rem .55rem;border-radius:999px;border:1px solid;text-transform:uppercase;white-space:nowrap}
+.b-core{color:var(--violet-soft);border-color:rgba(143,123,255,.6)}
+.b-rec{color:var(--toxic);border-color:rgba(141,255,94,.5)}
+.b-opt{color:var(--silver);border-color:rgba(201,212,232,.4)}
+.b-warn{color:var(--warn);border-color:rgba(255,176,102,.55)}
+.b-out{color:var(--danger);border-color:rgba(255,122,122,.5);text-decoration:line-through}
+.b-man{color:var(--violet-soft);border-color:rgba(143,123,255,.5)}
+.b-comm{color:var(--warn);border-color:rgba(255,176,102,.45)}
+.b-un{color:#9aa7bf;border-color:rgba(154,167,191,.45);border-style:dashed}
+.card p,.card li{font-size:.9rem;color:var(--silver)}
+.card ul{padding-left:1.1rem;margin:.4rem 0}
+.meta{font-family:var(--mono);font-size:.72rem;color:var(--violet-soft);margin-top:.5rem}
+.meta b{color:var(--toxic)}
+/* ---- Estado (checklist) ---- */
+.state{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:.7rem}
+.state button{background:transparent;border:none;color:var(--silver);font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;padding:.34rem .6rem;text-transform:uppercase;transition:background .2s,color .2s}
+.state button + button{border-left:1px solid var(--line-soft)}
+.state button[aria-pressed="true"]{background:rgba(143,123,255,.22);color:var(--white)}
+.state button[data-v="done"][aria-pressed="true"]{background:rgba(141,255,94,.2);color:var(--toxic)}
+.state button[data-v="progress"][aria-pressed="true"]{background:rgba(255,176,102,.16);color:var(--warn)}
+/* ---- Diagrama del ciclo (Overview) ---- */
+.cycle{display:grid;gap:1.2rem;grid-template-columns:minmax(280px,420px) 1fr;align-items:start;margin-top:.6rem}
+.cyc-nodes{display:flex;flex-direction:column;gap:.15rem}
+.cyc-node{
+  display:flex;align-items:center;gap:.8rem;background:var(--panel2);border:1px solid var(--line-soft);
+  border-radius:10px;padding:.62rem .85rem;width:100%;text-align:left;transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.cyc-node:hover{border-color:var(--line);background:rgba(143,123,255,.10)}
+.cyc-node[aria-expanded="true"]{border-color:var(--violet);background:rgba(143,123,255,.16);box-shadow:0 0 16px rgba(143,123,255,.22) inset}
+.cyc-node .dot{width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;border-radius:8px;background:rgba(143,123,255,.14);border:1px solid var(--line)}
+.cyc-node .dot svg{width:17px;height:17px}
+.cyc-node .lbl{font-size:.86rem;color:var(--white);letter-spacing:.05em}
+.cyc-node .sub{font-family:var(--mono);font-size:.62rem;color:var(--violet-soft);letter-spacing:.14em;text-transform:uppercase}
+.cyc-arrow{align-self:center;height:16px;color:var(--violet);opacity:.7;font-family:var(--mono);font-size:.75rem;padding-left:1.1rem}
+.cyc-detail{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;min-height:230px;box-shadow:var(--shadow)}
+.cyc-detail h3{color:var(--white);letter-spacing:.06em;margin-bottom:.4rem}
+.cyc-detail p{font-size:.92rem}
+.cyc-detail .evi{margin-top:.8rem}
+@media (max-width:860px){.cycle{grid-template-columns:1fr}}
+/* ---- Acordeones de adquisición ---- */
+details.acc{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);margin-bottom:.9rem;box-shadow:var(--shadow);overflow:hidden}
+details.acc[open]{border-color:var(--line)}
+details.acc summary{
+  cursor:pointer;list-style:none;padding:1rem 1.2rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;
+  color:var(--white);font-size:.98rem;letter-spacing:.04em;transition:background .2s;
+}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary:hover{background:rgba(143,123,255,.08)}
+details.acc summary .kind{font-family:var(--mono);font-size:.66rem;color:var(--violet-soft);letter-spacing:.14em;text-transform:uppercase}
+details.acc summary .chev{margin-left:auto;transition:transform .25s;color:var(--violet-soft)}
+details.acc[open] summary .chev{transform:rotate(90deg)}
+.acc-body{padding:.4rem 1.3rem 1.2rem;border-top:1px solid var(--line-soft)}
+.steps{counter-reset:st;list-style:none;margin:.6rem 0}
+.steps li{counter-increment:st;position:relative;padding:.55rem 0 .55rem 2.6rem;font-size:.9rem;border-bottom:1px dashed var(--line-soft)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:.55rem;
+  font-family:var(--mono);font-size:.72rem;color:var(--toxic);border:1px solid rgba(141,255,94,.35);
+  border-radius:6px;padding:.12rem .4rem;background:rgba(141,255,94,.06);
+}
+.warnbox{border:1px solid rgba(255,176,102,.4);background:rgba(255,176,102,.07);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.86rem;color:var(--warn)}
+.okbox{border:1px solid rgba(141,255,94,.35);background:rgba(141,255,94,.06);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.86rem;color:var(--toxic)}
+.errbox{border:1px solid rgba(255,122,122,.4);background:rgba(255,122,122,.06);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:.86rem;color:var(--danger)}
+.evi{font-family:var(--mono);font-size:.68rem;color:var(--violet-soft);letter-spacing:.04em}
+.evi a{color:var(--toxic);text-decoration:none;border-bottom:1px dotted rgba(141,255,94,.4)}
+/* ---- Filtros y búsqueda ---- */
+.toolbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin:1rem 0 1.2rem}
+.toolbar input[type="search"]{
+  flex:1 1 240px;max-width:380px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  color:var(--white);padding:.55rem .9rem;font:inherit;font-size:.9rem;
+}
+.toolbar input::placeholder{color:rgba(201,212,232,.5)}
+.fchips{display:flex;gap:.4rem;flex-wrap:wrap}
+.fchips button{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--silver);
+  background:var(--panel2);border:1px solid var(--line-soft);border-radius:999px;padding:.34rem .75rem;transition:all .2s;
+}
+.fchips button:hover{border-color:var(--line)}
+.fchips button[aria-pressed="true"]{background:rgba(143,123,255,.22);color:var(--white);border-color:var(--violet);box-shadow:0 0 12px rgba(143,123,255,.2)}
+.noresults{display:none;padding:1.4rem;text-align:center;color:var(--warn);border:1px dashed rgba(255,176,102,.4);border-radius:12px}
+/* ---- Tabla de mods ---- */
+.tblwrap{overflow-x:auto;border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow)}
+table.mods{width:100%;border-collapse:collapse;font-size:.85rem;min-width:680px}
+table.mods th{background:rgba(143,123,255,.12);color:var(--white);letter-spacing:.08em;text-align:left;padding:.7rem .85rem;font-size:.72rem;text-transform:uppercase;font-family:var(--mono)}
+table.mods td{padding:.62rem .85rem;border-top:1px solid var(--line-soft);vertical-align:top}
+table.mods tr:hover td{background:rgba(143,123,255,.05)}
+.cost{font-family:var(--mono);color:var(--toxic)}
+.energypieces{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0}
+.energypieces .piece{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);border-radius:10px;padding:.4rem .7rem;color:var(--silver)}
+.energypieces .piece b{color:var(--toxic)}
+/* ---- Ruta recomendada ---- */
+.route{list-style:none;counter-reset:rt;display:grid;gap:.8rem}
+.route>li{counter-increment:rt;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:1rem 1.2rem 1rem 4rem;position:relative;box-shadow:var(--shadow)}
+.route>li::before{
+  content:counter(rt,decimal-leading-zero);position:absolute;left:1.1rem;top:1rem;
+  width:1.9rem;height:1.9rem;display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;
+  color:var(--white);background:linear-gradient(180deg,rgba(143,123,255,.35),rgba(143,123,255,.12));
+  border:1px solid var(--line);border-radius:50%;
+}
+.route>li.done{border-color:rgba(141,255,94,.4)}
+.route>li.done::before{background:rgba(141,255,94,.2);border-color:rgba(141,255,94,.5);color:var(--toxic);content:"✓"}
+.route h3{font-size:.95rem;color:var(--white);letter-spacing:.05em}
+.route .ritems{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.5rem}
+.route .rit{font-family:var(--mono);font-size:.66rem;padding:.28rem .6rem;border-radius:8px;border:1px solid var(--line-soft);color:var(--silver)}
+.route .rit.done{border-color:rgba(141,255,94,.45);color:var(--toxic)}
+.route .rit.prog{border-color:rgba(255,176,102,.45);color:var(--warn)}
+.route .nextact{margin-top:.5rem;font-size:.82rem;color:var(--violet-soft)}
+.route .nextact b{color:var(--white)}
+/* ---- Barras de progreso por categoría ---- */
+.cats{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:1rem 0}
+.cat{background:var(--panel2);border:1px solid var(--line-soft);border-radius:12px;padding:.7rem .9rem}
+.cat .lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--silver);margin-bottom:.35rem}
+.cat .bar{height:7px;border-radius:99px;background:rgba(143,123,255,.14);overflow:hidden}
+.cat .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--toxic));transition:width .5s ease}
+/* ---- Modales ---- */
+dialog{background:var(--bg1);color:var(--silver);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.5rem;max-width:420px;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(4,7,15,.7);backdrop-filter:blur(4px)}
+dialog h3{color:var(--white);margin-bottom:.5rem}
+dialog .row{display:flex;gap:.7rem;margin-top:1rem;justify-content:flex-end}
+/* ---- Pie ---- */
+footer{border-top:1px solid var(--line-soft);padding:1.6rem 1.2rem 2.4rem;text-align:center;font-size:.78rem;color:#8fa0bd}
+footer .evi{display:block;margin-top:.4rem}
+.legend{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 1.2rem}
+/* ---- Impresión: checklist compacta ---- */
+@media print{
+  .fog,nav.tabs,.actions,.toolbar,.state,dialog,.cyc-detail .hint,header.mast .actions{display:none!important}
+  body{background:#fff;color:#111}
+  .card,details.acc,.route>li,.cyc-detail,.cat{background:#fff!important;border-color:#bbb!important;box-shadow:none!important;color:#111}
+  h1.title,.sect-head h2,.card h3,.route h3,.cyc-detail h3{color:#000!important;text-shadow:none!important}
+  .card p,.card li,.route,.cyc-detail p,.steps li{color:#222!important}
+  .badge,.chip{color:#333!important;border-color:#888!important}
+  .evi,.meta,.kind,.sub{color:#555!important}
+  a{color:#1a0dab!important}
+  section.panel{display:block!important;page-break-before:always}
+  section#overview{page-break-before:avoid}
+  details.acc .acc-body{display:block!important}
+  .route .nextact{display:none}
+  .cyc-nodes{display:none!important}
+  .cyc-detail{min-height:0}
+}
+@media (max-width:560px){
+  header.mast{padding-top:2.2rem}
+  .grid{grid-template-columns:1fr}
+  .ring{width:96px;height:96px}
+  main{padding:1.2rem .9rem 3rem}
+  .card::before,.card::after{display:none}
+}
+</style>
+</head>
+<body>
+<div class="fog" aria-hidden="true"></div>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- ================= CABECERA / PORTADA ================= -->
+<header class="mast">
+  <div class="code">// DESTINY 2 · FIELD DOSSIER · CLASSIFIED</div>
+  <h1 class="title">Sombra en Veneno</h1>
+  <div class="subtitle">Void Hunter Field Dossier</div>
+  <div class="chips" aria-label="Identificación de la build">
+    <span class="chip v">BUILD B003</span>
+    <span class="chip v">HUNTER · NIGHTSTALKER · VOID</span>
+    <span class="chip g">LE MONARQUE × GYRFALCON'S HAUBERK</span>
+    <span class="chip">SANDBOX 9.7.0.6</span>
+    <span class="chip w">NO OFICIAL · FAN DOSSIER</span>
+  </div>
+
+  <!-- Emblema original: arquero del Vacío (SVG propio, no oficial) -->
+  <svg width="150" height="118" viewBox="0 0 150 118" role="img" aria-label="Emblema estilizado de un Hunter del Vacío tensando un arco" style="margin-top:1.2rem;filter:drop-shadow(0 0 18px rgba(143,123,255,.45))">
+    <defs>
+      <linearGradient id="gBow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#5a4bb8"/>
+      </linearGradient>
+      <radialGradient id="gMist" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="rgba(141,255,94,.5)"/><stop offset="1" stop-color="rgba(141,255,94,0)"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="108" cy="26" rx="26" ry="12" fill="url(#gMist)" opacity=".8"/>
+    <path d="M38 14 Q88 59 38 104" fill="none" stroke="url(#gBow)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="38" y1="14" x2="38" y2="104" stroke="rgba(201,212,232,.55)" stroke-width="1.6"/>
+    <path d="M38 59 L118 59" stroke="#8dff5e" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M118 59 l-11 -5 v10 z" fill="#8dff5e"/>
+    <path d="M14 112 q14-34 34-42" fill="none" stroke="#8f7bff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    <circle cx="52" cy="62" r="9" fill="#0a0f1f" stroke="#c4b5fd" stroke-width="3"/>
+    <path d="M46 71 q6 8 12 0 l3 22 q-9 6-18 0 z" fill="#8f7bff" opacity=".85"/>
+    <path d="M56 96 l-8 16 M60 96 l10 15" stroke="#c4b5fd" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="38" cy="59" r="4.5" fill="#8dff5e"/>
+  </svg>
+
+  <p style="max-width:760px;margin:1.1rem auto 0;font-size:.95rem">
+    Dossier táctico del Vacío para montar y dominar la build <b style="color:var(--white)">B003 "Sombra en Veneno"</b>:
+    un Hunter Nightstalker que pelea <b style="color:var(--toxic)">en el suelo</b>, entra invisible por reposicionamiento,
+    sale <b style="color:var(--white)">disparando</b> con <b style="color:var(--toxic)">Volatile Rounds</b>, esparce
+    <b style="color:var(--toxic)">veneno de Le Monarque</b> y desaparece otra vez con cada baja debilitada.
+  </p>
+  <p class="meta" style="text-align:center">Estilo: terrestre · ágil · agresivo — sin combate aéreo · el arco es el motor</p>
+
+  <!-- Progreso global de adquisición -->
+  <div class="ringwrap" role="status" aria-live="polite">
+    <div class="ring" aria-label="Progreso global de adquisición">
+      <svg width="118" height="118" viewBox="0 0 118 118">
+        <defs>
+          <linearGradient id="gradRing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8f7bff"/><stop offset="1" stop-color="#8dff5e"/>
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="59" cy="59" r="50"/>
+        <circle class="bar" id="ringBar" cx="59" cy="59" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+      </svg>
+      <div class="pct" id="ringPct">0%</div>
+    </div>
+    <div class="stats">
+      <span>Adquisición global: <b id="pctGlobal">0%</b></span>
+      <span>Conseguidos: <b id="cntDone">0</b>/<span id="cntTotal">0</span></span>
+      <span>En progreso: <b id="cntProg">0</b> · Pendientes: <b id="cntPend">0</b></span>
+      <span>Próxima acción: <b id="nextAction">—</b></span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="btnRoute" type="button">Ir a la ruta recomendada</button>
+    <button class="btn ghost" id="btnPrint" type="button">🖨 Imprimir checklist</button>
+    <button class="btn danger" id="btnReset" type="button">Reiniciar progreso</button>
+  </div>
+</header>
+
+<!-- ================= NAVEGACIÓN ================= -->
+<nav class="tabs" aria-label="Secciones del dossier">
+  <div class="in" role="tablist" id="tablist">
+    <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Overview</button>
+    <button role="tab" id="tab-equipment" aria-controls="equipment" aria-selected="false">Equipment</button>
+    <button role="tab" id="tab-acquisition" aria-controls="acquisition" aria-selected="false">Acquisition</button>
+    <button role="tab" id="tab-subclass" aria-controls="subclass" aria-selected="false">Subclass Lab</button>
+    <button role="tab" id="tab-mods" aria-controls="mods" aria-selected="false">Armor Mods</button>
+    <button role="tab" id="tab-artifact" aria-controls="artifact" aria-selected="false">Artifact</button>
+    <button role="tab" id="tab-optim" aria-controls="optim" aria-selected="false">Optimization</button>
+    <button role="tab" id="tab-combat" aria-controls="combat" aria-selected="false">Combat Guide</button>
+    <button role="tab" id="tab-champions" aria-controls="champions" aria-selected="false">Champions</button>
+    <button role="tab" id="tab-route" aria-controls="route" aria-selected="false">Route &amp; Checklist</button>
+    <button role="tab" id="tab-sources" aria-controls="sources" aria-selected="false">Sources</button>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ================= A. OVERVIEW ================= -->
+<section class="panel active" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+  <div class="sect-head">
+    <h2>Overview — Identidad de la build</h2>
+    <span class="tag">A · IDENTITY</span>
+    <span class="note">Qué hace, quién manda y por qué funciona</span>
+  </div>
+
+  <div class="grid">
+    <div class="card core">
+      <h3>El concepto</h3>
+      <p><b style="color:var(--white)">"El debuff es la moneda; la invisibilidad es el transporte."</b>
+      Todo el combate ocurre en el suelo: la esquiva te vuelve invisible para <em>entrar</em> por un flanco,
+      sales <em>disparando</em> (eso activa Volatile Rounds), el veneno de Le Monarque + vólatil desmonta al grupo,
+      y cada baja sobre un objetivo debilitado te vuelve a hacer invisible.</p>
+      <ul>
+        <li><b style="color:var(--toxic)">Weaken</b> = granada Vortex (Echo of Undermining), Snare Bomb y tether del Super — tres fuentes con texto oficial.</li>
+        <li>El build <b style="color:var(--white)">NO depende</b> de que el veneno cuente como "weaken" (H-022 sin verificar): hay tres fuentes oficiales.</li>
+        <li>Rotación H-023: <b style="color:var(--warn)">sal SIEMPRE de la invisibilidad disparando</b> (el reporte comunitario dice que expirarla naturalmente puede no dar Volatile Rounds — sin confirmar en 9.7.0.6).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>El papel de cada pieza</h3>
+      <ul>
+        <li><b style="color:var(--white)">Le Monarque</b> (arco exótico Void, energía): el motor. Veneno con perfect draw, se <em>esparce</em> por impactos de precisión, intrínseco <b style="color:var(--toxic)">Overload</b>. Sus precisiones alimentan el artefacto (Armor Charge).</li>
+        <li><b style="color:var(--white)">Gyrfalcon's Hauberk</b> (pecho exótico): al salir de invisibilidad → <b style="color:var(--toxic)">Volatile Rounds</b> (9 s PvE / 3 s PvP <span class="evi">cifras COMMUNITY</span>); finisher invisible → +35% daño 6 s + overshield de reserva.</li>
+        <li><b style="color:var(--white)">Bushido 2p Iaido</b>: bajas con arma recién tensada/recargada <b style="color:var(--toxic)">te curan</b> — con un arco, cada kill dispara la cura.</li>
+        <li><b style="color:var(--white)">Devour + Orbs</b> (Echoes): supervivencia pasiva entre bajas.</li>
+      </ul>
+      <p class="meta">Detalles y evidencia por componente: <b>B003 v3 §13</b> (repo)</p>
+    </div>
+    <div class="card">
+      <h3>Volatile Rounds (vólatil)</h3>
+      <p>Buff de arma Void: los impactos aplican <b style="color:var(--toxic)">Volatile</b> al objetivo — el objetivo explota en bloques Void al morir/recibir daño, encadenando el caos en grupos.</p>
+      <ul>
+        <li>Gyrfalcon lo otorga al <b style="color:var(--white)">salir de invisibilidad</b> → tu primer disparo ya puede ser vólatil.</li>
+        <li>Desde 9.7.0: <b style="color:var(--warn)">+10% de daño vs Campeones</b> mientras esté activo (oficial).</li>
+        <li><b style="color:var(--danger)">NO aturde ni atraviesa Barrier Champions desde 9.7.0</b> — mecánica retirada por Bungie (H-030 <s>OUTDATED</s>). Barrier = swap a A499.</li>
+      </ul>
+      <p class="evi">Oficial: Dev Insights "Abilities &amp; Armor Preview" (4-jun-2026) · <a href="https://www.bungie.net/7/en/News/Article/dev_insights_abilities_armor_preview" target="_blank" rel="noopener">bungie.net ↗</a></p>
+    </div>
+    <div class="card">
+      <h3>Supervivencia (tres capas)</h3>
+      <ul>
+        <li><b style="color:var(--toxic)">Iaido</b> (Bushido 2p): cura por kill con draw fresco — constante con arco.</li>
+        <li><b style="color:var(--toxic)">Devour</b> (Echo of Starvation): recoges Orb/Breach → Devour → curación y granada por kill.</li>
+        <li><b style="color:var(--toxic)">Invisibilidad</b>: rompe el aggro; finisher invisible → overshield de reserva (desplegado por tu siguiente dodge).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="font-size:1.05rem;color:var(--white);letter-spacing:.1em;margin:1.8rem 0 .3rem;text-transform:uppercase">Ciclo de combate — diagrama interactivo</h2>
+  <p style="font-size:.85rem;color:var(--violet-soft)">Selecciona cada etapa (clic o teclado) para ver la explicación detallada.</p>
+
+  <div class="cycle">
+    <div class="cyc-nodes" id="cycNodes" role="list">
+      <!-- Nodos generados por JS desde CYCLE_DATA -->
+    </div>
+    <div class="cyc-detail" id="cycDetail" aria-live="polite">
+      <h3>El ciclo completo</h3>
+      <p>El bucle entra-castiga-desaparece: <b style="color:var(--toxic)">esquiva → invisible → sales disparando → Volatile Rounds → Le Monarque (veneno+vólatil) → bajas → Stylish → invisible otra vez</b>.</p>
+      <p style="margin-top:.5rem">Cada etapa del diagrama explica su papel, su evidencia y cómo recuperarte si se rompe el bucle en ese punto.</p>
+      <p class="evi hint">Fuente de cada etapa: B003 v3 §7 (rotación) con etiquetas de evidencia del repositorio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- (Secciones siguientes insertadas abajo) -->
+
+<!-- ================= B. EQUIPMENT ================= -->
+<section class="panel" id="equipment" role="tabpanel" aria-labelledby="tab-equipment" tabindex="0">
+  <div class="sect-head">
+    <h2>Equipment — Equipamiento completo</h2>
+    <span class="tag">B · LOADOUT</span>
+    <span class="note">Marca el estado de cada pieza: se guarda en tu navegador</span>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="searchBox" placeholder="Buscar pieza, requisito o actividad…" aria-label="Buscar en el dossier">
+    <div class="fchips" id="filterChips" role="group" aria-label="Filtros por categoría">
+      <button data-cat="all" aria-pressed="true">Todos</button>
+      <button data-cat="weapon" aria-pressed="false">Armas</button>
+      <button data-cat="armor" aria-pressed="false">Armadura</button>
+      <button data-cat="mods" aria-pressed="false">Mods</button>
+      <button data-cat="subclass" aria-pressed="false">Subclase</button>
+      <button data-cat="artifact" aria-pressed="false">Artefacto</button>
+      <button data-cat="req" aria-pressed="false">Requisitos</button>
+      <button data-cat="opt" aria-pressed="false">Opcionales</button>
+    </div>
+  </div>
+
+  <div id="cards">
+  <div class="grid" data-cat="weapon">
+    <div class="card core" data-item="monarque" data-name="le monarque arco arco exotico void energia veneno poison overload principal">
+      <h3>Le Monarque <span class="badge b-core">Imprescindible</span></h3>
+      <div class="kind">Arco exótico · Energía · Void · Precision Frame · draw 600 ms</div>
+      <p><b style="color:var(--toxic)">Función:</b> el motor del build. Flechas de veneno con perfect draw; los impactos de precisión <b>esparcen veneno</b> a objetivos cercanos; intrínseco <b>Overload</b> (atura Overload Champions). Sus precisiones generan Armor Charge (artefacto).</p>
+      <ul>
+        <li>Impact 68 · Estabilidad 46 · Manejo 54 · Recarga 40 <span class="badge b-man">MANIFEST</span></li>
+        <li>Catalizador Unrelenting (+20 recarga/+30 estabilidad, cura por bajas rápidas) — recomendable.</li>
+      </ul>
+      <p class="meta"><b>Requisitos:</b> Forsaken Pack (DLC) · moneda del kiosko (ver Acquisition)<br><b>Fuente:</b> Monument to Lost Lights (kiosko de la Torre) <span class="badge b-man">MANIFEST+GUIA</span></p>
+      <div class="state" data-item="monarque" aria-label="Estado de Le Monarque">
+        <button data-v="pending" aria-pressed="true">Pendiente</button>
+        <button data-v="progress" aria-pressed="false">En progreso</button>
+        <button data-v="done" aria-pressed="false">Conseguido</button>
+      </div>
+      <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-monarque" type="button">Guía paso a paso ↓</button>
+    </div>
+
+    <div class="card core" data-item="gyrfalcon" data-name="gyrfalcon's hauberk pecho exotico void volatile rounds invisibilidad chest">
+      <h3>Gyrfalcon's Hauberk <span class="badge b-core">Imprescindible</span></h3>
+      <div class="kind">Armadura exótica · Pecho · Hunter</div>
+      <p><b style="color:var(--toxic)">Función:</b> el pivote del ciclo. Al <b>salir de invisibilidad</b> otorga <b>Volatile Rounds</b> a tus armas Void (9 s PvE / 3 s PvP — cifras COMMUNITY). Finisher invisible → +35% daño 6 s + overshield de reserva.</p>
+      <p class="meta"><b>Requisitos:</b> Witch Queen (reporte comunitario — verificar) · engrama exóticos + foco en Rahool<br><b>Fuente:</b> engramas exóticos (Solo Lost Sectors, Nightfalls, Vex Strike Force) → Rahool <span class="badge b-comm">COMMUNITY</span></p>
+      <div class="state" data-item="gyrfalcon" aria-label="Estado de Gyrfalcon's Hauberk">
+        <button data-v="pending" aria-pressed="true">Pendiente</button>
+        <button data-v="progress" aria-pressed="false">En progreso</button>
+        <button data-v="done" aria-pressed="false">Conseguido</button>
+      </div>
+      <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-gyrfalcon" type="button">Guía paso a paso ↓</button>
+    </div>
+
+    <div class="card" data-item="a499" data-name="refurbished a499 sniper cinetico pesado disruption barrier renegades">
+      <h3>Refurbished A499 <span class="badge b-rec">Recomendable</span></h3>
+      <div class="kind">Sniper legendario · Kinetic · ranura Pesada · Disruption</div>
+      <p><b style="color:var(--toxic)">Función:</b> cobertura <b>Anti-Barrier</b> por swap + daño burst contra élites/jefes. Intrínseco oficial "Disruption [Shield-Piercing] — Strong against Barrier Champions" <span class="badge b-man">MANIFEST (VALIDATION-001)</span>.</p>
+      <p class="meta"><b>Requisitos:</b> Renegades (DLC) · créditos de Lawless Frontier / facción Pikers<br><b>Fuente:</b> Lawless Frontier (Portal → Renegades) + compra en Pikers <span class="badge b-comm">COMMUNITY ×4</span></p>
+      <div class="state" data-item="a499" aria-label="Estado de Refurbished A499">
+        <button data-v="pending" aria-pressed="true">Pendiente</button>
+        <button data-v="progress" aria-pressed="false">En progreso</button>
+        <button data-v="done" aria-pressed="false">Conseguido</button>
+      </div>
+      <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-a499" type="button">Guía paso a paso ↓</button>
+    </div>
+
+    <div class="card" data-item="commemoration" data-name="commemoration mg void pesada machine gun deep stone crypt craftable">
+      <h3>Commemoration <span class="badge b-rec">Recomendable</span></h3>
+      <div class="kind">MG legendaria · Void · Adaptive 450 RPM · Pesada</div>
+      <p><b style="color:var(--toxic)">Función:</b> limpieza pesada que <b>también recibe Volatile Rounds</b> (arma Void). God roll PvE histórico: Reconstruction + Killing Tally.</p>
+      <p class="errbox" style="margin:.5rem 0">⚠ Corrección v3: procede de <b>Deep Stone Crypt (Beyond Light)</b>, NO de Vow of the Disciple como decían versiones anteriores de B003.</p>
+      <p class="meta"><b>Requisitos:</b> Beyond Light (DLC) · Spoils of Conquest o 5 Deepsight<br><b>Fuente:</b> Taniks (encuentro final DSC) / cache por 60 Spoils / craftable <span class="badge b-comm">COMMUNITY ×3 (2026)</span></p>
+      <div class="state" data-item="commemoration" aria-label="Estado de Commemoration">
+        <button data-v="pending" aria-pressed="true">Pendiente</button>
+        <button data-v="progress" aria-pressed="false">En progreso</button>
+        <button data-v="done" aria-pressed="false">Conseguido</button>
+      </div>
+      <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-commemoration" type="button">Guía paso a paso ↓</button>
+    </div>
+
+    <div class="card" data-item="bushido_arms" data-name="bushido brazos guantes arms set bonus iaido zavala">
+      <h3>Bushido — Brazos <span class="badge b-rec">Recomendable</span> <span class="badge b-opt">½ del 2p</span></h3>
+      <div class="kind">Armadura legendaria · Brazos · set Bushido</div>
+      <p><b style="color:var(--toxic)">Función:</b> primera pieza del <b>2p Iaido</b>: "Final blows with freshly drawn or reloaded weapons heal you" (~35 HP, cooldown corto). Los arcos cuentan como recargados tras cada disparo → cura constante con Monarque.</p>
+      <p class="meta"><b>Requisitos:</b> ninguno (contenido base) · 1 Vanguard Engram + 3 Vanguard Ciphers + 15k Glimmer por pieza<br><b>Fuente:</b> Zavala Focused Decoding (desde 9.7.0) o drops de Pinnacle Ops <span class="badge b-comm">COMMUNITY ×4</span></p>
+      <div class="state" data-item="bushido_arms" aria-label="Estado de Bushido brazos">
+        <button data-v="pending" aria-pressed="true">Pendiente</button>
+        <button data-v="progress" aria-pressed="false">En progreso</button>
+        <button data-v="done" aria-pressed="false">Conseguido</button>
+      </div>
+      <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-bushido" type="button">Guía paso a paso ↓</button>
+    </div>
+
+    <div class="card" data-item="bushido_legs" data-name="bushido piernas botas legs set bonus iaido zavala">
+      <h3>Bushido — Piernas <span class="badge b-rec">Recomendable</span> <span class="badge b-opt">½ del 2p</span></h3>
+      <div class="kind">Armadura legendaria · Piernas · set Bushido</div>
+      <p><b style="color:var(--toxic)">Función:</b> segunda pieza del <b>2p Iaido</b>. Nota: el 4p (Unfaltering Focus, DR con arco/escopeta/espada) es <b>imposible con pecho exótico</b> — restricción documentada en B003 §2, no la persigas.</p>
+      <p class="meta"><b>Requisitos:</b> ninguno (contenido base) · mismo coste de foco en Zavala<br><b>Fuente:</b> Zavala Focused Decoding o drops de Pinnacle Ops <span class="badge b-comm">COMMUNITY ×4</span></p>
+      <div class="state" data-item="bushido_legs" aria-label="Estado de Bushido piernas">
+        <button data-v="pending" aria-pressed="true">Pendiente</button>
+        <button data-v="progress" aria-pressed="false">En progreso</button>
+        <button data-v="done" aria-pressed="false">Conseguido</button>
+      </div>
+      <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-bushido" type="button">Guía paso a paso ↓</button>
+    </div>
+  </div>
+  </div>
+  <div class="noresults" id="noresults">Sin resultados para esa búsqueda/filtro. Prueba con otro término (p. ej. "kiosko", "Zavala", "Deepsight", "Rahool").</div>
+</section>
+
+<!-- ================= C. ACQUISITION CENTER ================= -->
+<section class="panel" id="acquisition" role="tabpanel" aria-labelledby="tab-acquisition" tabindex="0">
+  <div class="sect-head">
+    <h2>Acquisition Center — Cómo conseguir TODO</h2>
+    <span class="tag">C · INTEL</span>
+    <span class="note">Paso a paso · evidencia etiquetada · sin datos inventados</span>
+  </div>
+
+  <div class="warnbox" style="font-size:.9rem">
+    <b>Regla de honestidad de este dossier:</b> cada paso lleva etiqueta de evidencia.
+    <span class="badge b-man">MANIFEST/OFICIAL</span> = verificado contra Manifest o notas oficiales ·
+    <span class="badge b-comm">COMMUNITY</span> = reporte comunitario contrastado (mín. 2 fuentes) ·
+    <span class="badge b-un">UNKNOWN</span> = no determinable con las fuentes vigentes (con causa declarada).
+    Los procedimientos exactos de menús pueden variar levemente con tu progreso personal: verifica en juego.
+  </div>
+
+  <!-- REQUISITOS PREVIOS -->
+  <details class="acc" id="acc-prereq" data-item="req">
+    <summary><span class="kind">00 · Requisitos previos</span> Expansiones y monedas <span class="chev">▶</span></summary>
+    <div class="acc-body">
+      <p>La build completa requiere hasta <b style="color:var(--white)">4 contenidos de pago</b>, según lo que ya poseas. Las alternativas sin DLC están en cada pieza.</p>
+      <ul>
+        <li><b style="color:var(--white)">Forsaken Pack</b> — para comprar Le Monarque en el kiosko <span class="badge b-comm">COMMUNITY ×3</span>. <b>Estado de venta en el sandbox vigente: UNKNOWN</b> (la tienda de contenido cambia; compruébalo en tu plataforma). Sin alternativa exótica con veneno esparcido.</li>
+        <li><b style="color:var(--white)">Witch Queen</b> — reportado como requisito de Gyrfalcon's Hauberk <span class="badge b-comm">COMMUNITY (Reddit 2025-04)</span>; no re-verificado en 9.7.0.6.</li>
+        <li><b style="color:var(--white)">Beyond Light</b> — Commemoration (Deep Stone Crypt) <span class="badge b-comm">COMMUNITY ×3 (2026)</span>. Alternativa sin DLC: cualquier MG Void de tu pool (el rol "recibir Volatile Rounds" vale para cualquier arma Void).</li>
+        <li><b style="color:var(--white)">Renegades</b> — Refurbished A499 <span class="badge b-comm">COMMUNITY ×4</span>. Alternativa Anti-Barrier sin DLC: cualquier sniper Precision/Adaptive con el rol intrínseco correcto (los arquetipos gobiernan los stuns desde 9.7.0 — oficial) o un arma con piercing del artefacto si está disponible.</li>
+        <li><b style="color:var(--toxic)">Gratuito:</b> subclase completa (Ikora), Bushido (Zavala/Pinnacle Ops), mods de armadura, artefactos MoT.</li>
+      </ul>
+      <p class="evi">Monedas de kiosko (comunidad): Exotic Cipher (quest semanal de Xûr) · Ascendant Shard (GM/Trials o 10 Prismas en Rahool) · Glimmer · Dusklight Shards (EDZ). <a href="https://www.destiny2hub.com/articles/destiny-2-le-monarque-and-its-catalyst-remain-a-poison-powerhouse-in-2026.html" target="_blank" rel="noopener">S47 ↗</a> · <a href="https://www.destinypedia.com/Exotic_Catalyst" target="_blank" rel="noopener">S64 ↗</a></p>
+    </div>
+  </details>
+
+  <!-- LE MONARQUE -->
+  <details class="acc" id="acc-monarque" data-item="monarque">
+    <summary><span class="kind">01 · Arma principal</span> Le Monarque + Catalizador <span class="chev">▶</span></summary>
+    <div class="acc-body">
+      <h3 style="color:var(--white);font-size:.95rem">A. Comprar el arco — Monument to Lost Lights (Torre)</h3>
+      <ol class="steps">
+        <li>Ve a la <b>Torre</b> (Destino central del Director). El kiosko <b>Monument to Lost Lights</b> está junto a la bóveda, en el patio <span class="badge b-comm">COMMUNITY ×3</span>.</li>
+        <li>Abre el kiosko y localiza la pestaña/categoría de exóticos de la era Forsaken → <b>Le Monarque</b> (arco Void).</li>
+        <li>Verifica los requisitos mostrados en el propio kiosko: <b>poseer Forsaken Pack</b> + monedas <span class="badge b-comm">COMMUNITY</span>.</li>
+        <li>Prepara las monedas si no las tienes: <b>1 Exotic Cipher</b> (quest semanal de Xûr, viernes→viernes), <b>1 Ascendant Shard</b> (GM Nightfall/Trials; o cambia 10 Prismas de Mejora por 1 Ascendant en Rahool), <b>125.000 Glimmer</b>, <b>200 Dusklight Shards</b> (nodos de resource en la EDZ) <span class="badge b-comm">COMMUNITY ×2</span>.</li>
+        <li>Compra y equipa. Verifica en el arma: trait <b>Poison Arrows</b> + intrínseco <b>Overload</b> (icono de campeón Overload junto al nombre del arquetipo) <span class="badge b-man">MANIFEST</span>.</li>
+        <li><b>Si no aparece en el kiosko:</b> confirma que tu cuenta posee Forsaken Pack ( tienda/plataforma → contenido adicionado a tu cuenta); UNKNOWN si Forsaken sigue comprable en tu región/plataforma — verifica en la tienda.</li>
+        <li><b>Alternativa temporal sin Forsaken:</b> Under Your Skin o Anamnesis (arcos Void Precision legendarios) — el loop VR/invis/Devour funciona degradado: pierdes veneno esparcido e intrínseco Overload (B003 §11).</li>
+      </ol>
+      <h3 style="color:var(--white);font-size:.95rem;margin-top:1rem">B. Catalizador Unrelenting</h3>
+      <ol class="steps">
+        <li><b>Obtención:</b> drop aleatorio al <b>completar actividades de playlist</b> — Strikes, Crucible y Gambit con igual probabilidad <span class="badge b-comm">COMMUNITY ×3 (destinypedia 2026-11 · blueberries · S47)</span>.</li>
+        <li>Al dropear, se aplica al arma desde su pantalla de detalles (slot de catalizador).</li>
+        <li><b>Progreso:</b> <b>700 kills con Le Monarque</b> (cuenta en cualquier actividad; strikes y eventos públicos son eficientes). Progreso visible en <b>Triunfos</b> <span class="badge b-comm">COMMUNITY ×2</span>.</li>
+        <li><b>Efecto al completar:</b> perk <b>Unrelenting</b> (regeneración de salud por bajas rápidas; Guardianes y combatientes poderosos cuentan como más de una kill) + <b>+20 Recarga / +30 Estabilidad</b> <span class="badge b-comm">COMMUNITY ×2</span>.</li>
+        <li><b>Atajo documentado:</b> los Active Orders del Seasonal Hub pueden otorgar catalizadores garantizados de exóticos que ya posees (Sportskeeda 2026-06 <span class="badge b-comm">COMMUNITY</span>) — revisa tus órdenes activos.</li>
+        <li><b>UNKNOWN con causa:</b> el número exacto de kills/cifras proviene de fuentes 2022-2026 coherentes entre sí pero no del Manifest (el socket de catalizador no resuelve su item en el dump) — no se declara como dato oficial.</li>
+      </ol>
+      <p class="evi">Fuentes: <a href="https://www.destiny2hub.com/articles/destiny-2-le-monarque-and-its-catalyst-remain-a-poison-powerhouse-in-2026.html" target="_blank" rel="noopener">S47 Destiny2Hub (2026-10) ↗</a> · <a href="https://www.destinypedia.com/Exotic_Catalyst" target="_blank" rel="noopener">S64 Destinypedia (2026-11) ↗</a> · <a href="https://www.blueberries.gg/weapons/destiny-2-catalysts/" target="_blank" rel="noopener">S64 Blueberries ↗</a></p>
+    </div>
+  </details>
+
+  <!-- GYRFALCON -->
+  <details class="acc" id="acc-gyrfalcon" data-item="gyrfalcon">
+    <summary><span class="kind">02 · Armadura exótica</span> Gyrfalcon's Hauberk <span class="chev">▶</span></summary>
+    <div class="acc-body">
+      <p><b>Objetivo:</b> conseguir el pecho exótico del Hunter (al menos 1 copia) y luego enfocar mejoras de stats en Rahool.</p>
+      <ol class="steps">
+        <li><b>Requisito reportado:</b> poseer <b>Witch Queen</b> <span class="badge b-comm">COMMUNITY (2025-04)</span> — no re-verificado post-MoT; UNKNOWN en el sandbox vigente.</li>
+        <li><b>Ruta A (dirigida):</b> Torre → <b>Cryptarch Master Rahool</b> (junto a Banshee-44) → <b>Focused Decoding</b>. Busca la página de <b>Novel Decryption</b> (piezas NO poseídas): selecciona <b>Gyrfalcon's Hauberk</b> y compra con <b>1 Engrama Exótico + 1 Exotic Cipher</b> <span class="badge b-comm">COMMUNITY ×2</span>.</li>
+        <li><b>⚠ Conflicto de fuentes (declarado):</b> dos fuentes post-EoF afirman que el rank-track de Rahool fue eliminado y el foco está disponible de inmediato; una fuente de nov-2026 aún lista "reset Rank 16" como gate de Novel Decryption <span class="badge b-un">UNKNOWN — verificar en juego</span>. Si Novel Decryption aparece bloqueada, sube rank de Rahool decifrando engramas y reinicia el rank (mecánica histórica).</li>
+        <li><b>Ruta B (RNG):</b> farmea <b>World Lost Sectors Expert/Master SOLO</b> (rotación diaria por destino; el engrama exótico solo cuenta en solitario, mata a los campeones para Platinum) → engramas exóticos → descifra en Rahool <span class="badge b-comm">COMMUNITY ×3</span>.</li>
+        <li>Otras fuentes de engramas exóticos: Vex Strike Force (Neomuna), Nightfalls, Pase de Temporada, Xûr <span class="badge b-comm">COMMUNITY</span>.</li>
+        <li><b>Si no aparece:</b> acumula engramas SIN descifrar y céntrate en Novel/Precision Decryption; las exóticas de expansión no salen del pool de descifrado gratuito hasta poseerlas 1 vez (comunidad 2025-04/2026-06).</li>
+        <li><b>Alternativas (degradado):</b> sin Gyrfalcon el ciclo pierde el eje VR-on-exit. Sustituto parcial: Graviton Forfeit o builds de Devour puro — documentado como alternativa comunitaria, no recomendada por el lab (B003 mantiene Gyrfalcon como imprescindible).</li>
+        <li><b>Verificación:</b> el exótico correcto muestra el perk "See Me, Feel Me": salir de invisibilidad → Volatile Rounds; finisher invisible → buff de daño + overshield de reserva <span class="badge b-man">MANIFEST (texto)</span>.</li>
+      </ol>
+      <p class="evi">Fuentes: <a href="https://timesaver.gg/blog/destiny-2-how-to-get-exotic-engrams" target="_blank" rel="noopener">S63 Timesaver (2026-07) ↗</a> · <a href="https://lfcarry.com/guides/destiny-2-exotic-engram-farm" target="_blank" rel="noopener">S63 LFCarry (2026-11) ↗</a> · <a href="https://kyberscorner.com/destiny2/world-lost-sectors/" target="_blank" rel="noopener">S63 KybersCorner ↗</a> · <a href="https://www.light.gg/db/items/461841403/gyrfalcons-hauberk/" target="_blank" rel="noopener">S45 light.gg ↗</a></p>
+    </div>
+  </details>
+
+  <!-- A499 -->
+  <details class="acc" id="acc-a499" data-item="a499">
+    <summary><span class="kind">03 · Arma secundaria</span> Refurbished A499 <span class="chev">▶</span></summary>
+    <div class="acc-body">
+      <ol class="steps">
+        <li><b>Requisito:</b> expansión <b>Renegades</b> (2-dic-2025) en tu cuenta <span class="badge b-comm">COMMUNITY ×4</span>.</li>
+        <li><b>Ruta A (garantizada):</b> viaja a la <b>Tharsis Cantina</b> (hub de Lawless Frontier) y alinea tu facción con los <b>Pikers</b> (facción Fallen). Sube su <b>reputación completando jobs</b> (Bounty Hunt/Smuggle/Sabotage, priorizando contratos de la facción).</li>
+        <li>Con reputación suficiente la compra del A499 se desbloquea en el vendedor de los Pikers (reportes: compra desde Rank 2; <b>Rank 5 = copia Tier 5 garantizada</b> según Sportskeeda) — paga con <b>créditos</b> de las actividades <span class="badge b-comm">COMMUNITY ×3</span>.</li>
+        <li><b>Ruta B (RNG):</b> cualquier actividad de <b>Lawless Frontier</b> (Portal → pestaña Renegades) puede dropear el A499; también dropa en la <b>campaña de Renegades</b> <span class="badge b-comm">COMMUNITY ×3</span>.</li>
+        <li><b>Verificación del intrínseco Anti-Barrier:</b> abre los detalles del arma y comprueba el texto del arquetipo/intrínseco: "Disruption [Shield-Piercing] — Strong against Barrier Champions" <span class="badge b-man">MANIFEST (VALIDATION-001)</span>. Ese es el texto que valida su uso en B003 para Barrier.</li>
+        <li><b>Si no aparece:</b> sigue farmeando Lawless Frontier con Power alto (drops Tier superiores) o invierte en la facción Pikers; UNKNOWN el precio exacto en créditos (varía con descuentos diarios según comunidad).</li>
+        <li><b>Alternativa sin Renegades:</b> cualquier sniper con rol anti-Barrier por arquetipo (Precision/Adaptive) — los arquetipos gobiernan los stuns desde 9.7.0 (oficial); o cubre Barrier con el artefacto si hay mod de piercing disponible ese ciclo.</li>
+      </ol>
+      <p class="evi">Fuentes: <a href="https://www.blueberries.gg/weapons/refurbished-a499-god-rolls/" target="_blank" rel="noopener">S61 Blueberries ↗</a> · <a href="https://games.gg/destiny-2/guides/destiny-2-refurbished-a499-god-rolls/" target="_blank" rel="noopener">S61 Games.gg ↗</a> · <a href="https://www.sportskeeda.com/mmo/refurbished-a499-god-roll-guide-destiny-2-pve-pvp" target="_blank" rel="noopener">S61 Sportskeeda ↗</a> · <a href="https://deltiasgaming.com/destiny-2-renegades-refurbished-a499-god-roll/" target="_blank" rel="noopener">S61 Deltia's ↗</a></p>
+    </div>
+  </details>
+
+  <!-- COMMEMORATION -->
+  <details class="acc" id="acc-commemoration" data-item="commemoration">
+    <summary><span class="kind">04 · Arma pesada</span> Commemoration <span class="badge b-warn">fuente corregida</span> <span class="chev">▶</span></summary>
+    <div class="acc-body">
+      <div class="errbox"><b>Corrección auditada (GUIDE-003):</b> versiones anteriores de B003 la atribuían a <s>Vow of the Disciple</s>. Fuentes convergentes 2024-2026 (3 independientes) la sitúan en <b>Deep Stone Crypt (Beyond Light)</b>. B003 corregido a v3. <span class="badge b-comm">COMMUNITY ×3</span></div>
+      <ol class="steps">
+        <li><b>Requisito:</b> <b>Beyond Light</b> en tu cuenta (el raid es contenido de esa expansión) <span class="badge b-comm">COMMUNITY ×3</span>.</li>
+        <li><b>Fuente principal:</b> drop del <b>encuentro final</b> de Deep Stone Crypt — <b>Taniks, The Abomination</b> (Europa). Hasta 3 chances semanales (1 por personaje) <span class="badge b-comm">COMMUNITY ×2</span>.</li>
+        <li><b>Semana rotator:</b> cuando DSC es el raid rotator del fin de semana (pinnacle por clear), el encuentro final se puede <b>farmear repetidamente</b> sin límite semanal <span class="badge b-comm">COMMUNITY (2024; vigencia en 9.7.0.6 verificar)</span>.</li>
+        <li><b>Ruta por moneda:</b> al terminar el raid, abre la <b>cache de loot final</b> y gasta <b>60 Spoils of Conquest</b> por una copia aleatoria <span class="badge b-comm">COMMUNITY ×3</span>. Los Spoils se ganan por encuentros de raid (~5/encuentro, comunidad).</li>
+        <li><b>Ruta craftable (la mejor para la build):</b> consigue <b>5 versiones Deepsight (borde rojo)</b> del arma y extrae el patrón → fabrica la versión con perks exactos (Reconstruction + Killing Tally recomendado) en la <b>Enclave</b> (Mars/Savathun's Throne World) <span class="badge b-comm">COMMUNITY ×3</span>.</li>
+        <li><b>Verificación:</b> la MG debe ser Void, Adaptive 450 RPM y recibir el icono de Volatile Rounds cuando Gyrfalcon lo otorga (es arma Void) — el rol del build no exige perks concretos.</li>
+        <li><b>Si no aparece:</b> prioriza Spoils (determinista) o espera semana rotator; UNKNOWN el estado exacto del sistema rotator tras el roadmap de unvaulting (feb-2027) — verifica en el Director.</li>
+        <li><b>Alternativa:</b> cualquier MG Void o LFR de tu pool — cumple el rol de recibir Volatile Rounds.</li>
+      </ol>
+      <p class="evi">Fuentes: <a href="https://godroll.tv/weapons/craftable" target="_blank" rel="noopener">S60 Godroll.tv ↗</a> · <a href="https://skycoach.gg/blog/destiny/articles/best-pve-weapons-guide" target="_blank" rel="noopener">S60 Skycoach (2026-08) ↗</a> · <a href="https://gamingcy.com/en-us/product/commemoration" target="_blank" rel="noopener">S60 Gamingcy (2026-11) ↗</a> · <a href="https://www.destructoid.com/how-to-get-the-commemoration-in-destiny-2/" target="_blank" rel="noopener">S60 Destructoid ↗</a></p>
+    </div>
+  </details>
+
+  <!-- BUSHIDO -->
+  <details class="acc" id="acc-bushido" data-item="bushido_arms">
+    <summary><span class="kind">05 · Set de armadura</span> Bushido — brazos + piernas (2p Iaido) <span class="chev">▶</span></summary>
+    <div class="acc-body">
+      <p><b>Objetivo:</b> 2 piezas del set Bushido (brazos y piernas) para activar <b>Iaido</b>. El 4p es inalcanzable con pecho exótico — no lo persigas (documentado).</p>
+      <ol class="steps">
+        <li><b>Ruta dirigida (recomendada, desde 9.7.0):</b> Torre → <b>Comandante Zavala</b> → página de <b>offering 2 → "Focused Decoding"</b> → pestaña <b>Armor</b> → página 3 → <b>set Bushido</b> <span class="badge b-comm">COMMUNITY ×2 (GameRant jun-2026)</span>.</li>
+        <li><b>Coste por pieza:</b> <b>1 Vanguard Engram + 3 Vanguard Ciphers + 15.000 Glimmer</b> (necesitas brazos y piernas = el doble) <span class="badge b-comm">COMMUNITY ×2</span>.</li>
+        <li><b>Monedas:</b> los <b>Vanguard Engrams</b> llegan por reputation al subir rango con Zavala jugando <b>Vanguard Ops</b> — NO los abras: al enfocar piezas se consumen automáticamente. Los <b>Vanguard Ciphers</b> dropean en la playlist (comunidad: "Arena Ops" los da más a menudo — reporte no verificado) <span class="badge b-comm">COMMUNITY</span>.</li>
+        <li><b>Ruta RNG alternativa:</b> cualquier actividad de <b>Pinnacle Ops</b> (Portal) puede dropear piezas Bushido al completar; cada día hay una actividad con <b>Bonus Focus</b> — cuando la pieza Bushido sea el Bonus Focus del día, farmeala con Grade B o superior <span class="badge b-comm">COMMUNITY ×2</span>.</li>
+        <li><b>Verificación:</b> con las 2 piezas equipadas, el bonus "Iaido" aparece en tu ficha de armadura; mata con el arco tras tensar/recargar → observas la cura (~35 HP, cooldown corto entre procs) <span class="badge b-comm">COMMUNITY ×2</span>.</li>
+        <li><b>Si no aparece:</b> el foco de Zavala es determinista — farmea Vanguard Ops para engramas/ciphers y compra ambas piezas; sin límite semanal documentado.</li>
+        <li><b>Alternativa si el set no está disponible:</b> cualquier brazos+piernas con buenos stats; pierdes la capa de cura de Iaido (Devour/overshield siguen).</li>
+      </ol>
+      <p class="evi">Fuentes: <a href="https://gamerant.com/destiny-2-d2-how-where-get-farm-bushido-armor-set-monument-of-triumph/" target="_blank" rel="noopener">S62 GameRant (2026-06-24) ↗</a> · <a href="https://gamerant.com/destiny-2-armor-set-bonuses/" target="_blank" rel="noopener">S62 GameRant 56 sets ↗</a> · <a href="https://dotesports.com/destiny/news/bushido-armor-set-destiny-2" target="_blank" rel="noopener">S62 DotEsports ↗</a> · <a href="https://www.thegamer.com/destiny-2-every-armor-set-explained/" target="_blank" rel="noopener">S62 TheGamer ↗</a></p>
+    </div>
+  </details>
+</section>
+
+<!-- (Secciones siguientes insertadas abajo) -->
+
+<!-- ================= D. SUBCLASS LAB ================= -->
+<section class="panel" id="subclass" role="tabpanel" aria-labelledby="tab-subclass" tabindex="0">
+  <div class="sect-head">
+    <h2>Subclass Lab — Nightstalker</h2>
+    <span class="tag">D · SUBCLASS</span>
+    <span class="note">Dónde se desbloquea todo y cómo se configura</span>
+  </div>
+
+  <div class="okbox"><b>Desbloqueo unificado (sistema vigente):</b> TODAS las habilidades, aspectos y fragmentos de las subclases Light (Void incluida) se obtienen en la <b>Torre → Ikora Rey → "Grow your Light"</b>, comprándolos con <b>Glimmer</b>. No hay meditaciones ni grind de rank <span class="badge b-comm">COMMUNITY ×2 (Sportskeeda jun-2026)</span>. Si un componente no aparece en tu lista: revisa la pestaña de su subclase en el propio menú de Ikora y confirma que estás en la sección de Nightstalker (Vacío).</div>
+
+  <div class="grid">
+    <div class="card" data-item="sub_config" data-name="subclase nightstalker void aspectos fragmentos ikora grow your light super granada melee dodge">
+      <h3>Configuración completa <span class="badge b-core">Imprescindible</span></h3>
+      <div class="kind">Menú de subclase · 11 componentes</div>
+      <ul>
+        <li><b style="color:var(--white)">Super — Moebius Quiver</b>: tether con weaken+suppress, 2 volleys de 3, volatile, orbs por kills tethered y <b>buff de daño a tus arcos</b> mientras dura el Super <span class="badge b-man">MANIFEST</span>.</li>
+        <li><b style="color:var(--white)">Aspectos — Stylish Executioner + Vanishing Step</b>: kill sobre debilitado → invis+truesight / dodge → invis incondicional <span class="badge b-man">MANIFEST</span>. Solo 2 aspectos equipables → juntos dan 4 ranuras de fragmento <span class="badge b-comm">COMMUNITY (S54)</span>.</li>
+        <li><b style="color:var(--white)">Granada — Vortex</b> · <b style="color:var(--white)">Melee — Snare Bomb</b> · <b style="color:var(--white)">Clase — Gambler's Dodge</b> · <b style="color:var(--white)">Salto — Triple Jump</b>.</li>
+        <li><b style="color:var(--toxic)">Fragmentos (4):</b> Undermining (−10 Granada) · Starvation (−10 Clase) · Harvest (0) · Obscurity (+10 Clase) <span class="badge b-man">MANIFEST (costes)</span>.</li>
+      </ul>
+      <ol class="steps" style="margin-top:.7rem">
+        <li>Torre → <b>Ikora Rey</b> → opción <b>"Grow your Light"</b> → Void/Nightstalker.</li>
+        <li>Compra (Glimmer): los 2 aspectos (Stylish Executioner, Vanishing Step), la granada Vortex, Snare Bomb, Gambler's Dodge y el Super Moebius Quiver.</li>
+        <li>Compra los 4 Echoes (fragmentos) listados arriba.</li>
+        <li>Abre tu pantalla de subclase (tecla de inventario → pestaña de Vacío) y <b>equipa</b> los 2 aspectos; verifica que aparecen <b>4 ranuras de fragmento</b> activas <span class="badge b-un">número de slots: verificar en tu cuenta (S54)</span>.</li>
+        <li>Inserta los 4 fragmentos (los costes de stat se aplican automáticamente).</li>
+        <li>Verificación final: dodgear te vuelve <b>inmediatamente invisible</b> (Vanishing Step) — si no, revisa el aspecto equipado.</li>
+      </ol>
+      <div class="state" data-item="sub_config" aria-label="Estado de la configuración de subclase">
+        <button data-v="pending" aria-pressed="true">Pendiente</button>
+        <button data-v="progress" aria-pressed="false">En progreso</button>
+        <button data-v="done" aria-pressed="false">Configurado</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Qué NO elegir <span class="badge b-warn">avoid</span></h3>
+      <ul>
+        <li><b>Echo of Persistence</b> — B003 no lo lleva (buffs más largos, pero −10 a Class/Weapons/Health y la prueba H-023 usa la config exacta de B003).</li>
+        <li><b>Trapper's Ambush</b> como 2.º aspecto — solo da 1 ranura de fragmento (perderías el dodge-invis incondicional).</li>
+        <li>Heat Rises / kits aéreos — fuera del alcance: B003 es terrestre por diseño.</li>
+      </ul>
+      <p class="meta">Alternativas evaluadas y descartadas: B003 v3 §3</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= E. ARMOR MODS ================= -->
+<section class="panel" id="mods" role="tabpanel" aria-labelledby="tab-mods" tabindex="0">
+  <div class="sect-head">
+    <h2>Armor Mods — Configuración legal verificada</h2>
+    <span class="tag">E · MODS</span>
+    <span class="note">18 mods · energía por pieza ≤ 10 · ranuras contra Manifest</span>
+  </div>
+
+  <div class="okbox"><b>Cómo instalar mods:</b> pantalla de personaje → selecciona la pieza → slot de <b>energía/mods</b>. Cada pieza tiene 3 sockets específicos + 1 socket general; el <b>coste total no puede superar la energía</b> de la pieza (máx 10 en Tier 1-3, 11 en Tier 4-5). Los mods se pueden cambiar gratis en cualquier momento fuera de combate.
+  <b>Desbloqueo:</b> en el sistema vigente no hay progreso de colecciones que bloquee estos mods estándar <span class="badge b-comm">COMMUNITY (S38)</span> — si alguno no te aparece, verifica la ranura correcta (cada mod pertenece a un tipo de socket) <span class="badge b-un">UNKNOWN el mecanismo exacto de disponibilidad por cuenta</span>.</div>
+
+  <div class="energypieces" aria-label="Energía total por pieza">
+    <span class="piece">CASCO: <b>7</b>/10</span>
+    <span class="piece">BRAZOS: <b>10</b>/10</span>
+    <span class="piece">PECHO: <b>10</b>/10</span>
+    <span class="piece">PIERNAS: <b>10</b>/10</span>
+    <span class="piece">CLASS ITEM: <b>9</b>/10</span>
+    <span class="piece" style="border-color:rgba(141,255,94,.5);color:var(--toxic)">LEGAL ✓ T1–T5</span>
+  </div>
+
+  <div class="tblwrap">
+  <table class="mods" data-item="mods_config">
+    <thead><tr><th>Pieza</th><th>Mod</th><th>Coste</th><th>Función en B003</th></tr></thead>
+    <tbody>
+      <tr><td>Casco (exótico)</td><td>Harmonic Siphon</td><td class="cost">1</td><td>Bajas rápidas de armas Void (Monarque) → Orb de Poder</td></tr>
+      <tr><td>Casco</td><td>Ashes to Assets</td><td class="cost">3</td><td>Bajas de granada (Vortex SÍ mata) → energía de Super</td></tr>
+      <tr><td>Casco · general</td><td>+10 Class</td><td class="cost">3</td><td>Dodge = motor de invisibilidad</td></tr>
+      <tr><td>Brazos (Bushido)</td><td>Focusing Strike</td><td class="cost">2</td><td>Daño de melee (Snare Bomb) → energía de clase</td></tr>
+      <tr><td>Brazos</td><td>Impact Induction</td><td class="cost">2</td><td>Daño de melee → cooldown de granada</td></tr>
+      <tr><td>Brazos</td><td>Firepower</td><td class="cost">3</td><td>Bajas de granada → Orbs (válido aquí; Vortex mata)</td></tr>
+      <tr><td>Brazos · general</td><td>+10 Grenade</td><td class="cost">3</td><td>Compensa el −10 de Undermining</td></tr>
+      <tr><td>Pecho (exótico)</td><td>Harmonic Resistance</td><td class="cost">1</td><td>DR del elemento del Super (Void) — el más barato</td></tr>
+      <tr><td>Pecho</td><td>Sniper Damage Resistance</td><td class="cost">3</td><td>DR a largo rango (swap: Concussive por contenido)</td></tr>
+      <tr><td>Pecho</td><td>Concussive Dampener</td><td class="cost">3</td><td>DR de daño AoE (swap por actividad)</td></tr>
+      <tr><td>Pecho · general</td><td>+10 Class</td><td class="cost">3</td><td>Dodge uptime</td></tr>
+      <tr><td>Piernas (Bushido)</td><td>Void Weapon Surge</td><td class="cost">3</td><td>+daño de armas Void con Armor Charge — ¡el ARCO y la MG!</td></tr>
+      <tr><td>Piernas</td><td>Orbs of Restoration</td><td class="cost">2</td><td>Orb → energía a la habilidad con menos energía</td></tr>
+      <tr><td>Piernas</td><td>Stacks on Stacks</td><td class="cost">4</td><td>Orb → +1 stack de Armor Charge (ranura PIERNAS)</td></tr>
+      <tr><td>Piernas · general</td><td>+5 Class</td><td class="cost">1</td><td>Dodge uptime</td></tr>
+      <tr><td>Class item (Bushido)</td><td>Reaper</td><td class="cost">3</td><td>Tras el dodge, tu siguiente kill de ARCO genera Orb</td></tr>
+      <tr><td>Class item</td><td>Distribution</td><td class="cost">3</td><td>Dodge cerca de enemigos → regen de todas las habilidades</td></tr>
+      <tr><td>Class item</td><td>Powerful Attraction</td><td class="cost">2</td><td>El dodge atrae Orbs cercanos → Devour/cargas</td></tr>
+      <tr><td>Class item · general</td><td>+5 Grenade</td><td class="cost">1</td><td>Granada uptime</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="evi" style="margin-top:.6rem">Legalidad verificada por script contra Manifest bnet.66137 (ranuras + costes vigentes + energía/pieza): audit/BUILD-003_AUDIT_REPORT.md §2.1 <span class="badge b-man">MANIFEST</span> · Mods NO recomendados (Kickstart: consumen Armor Charge que Argent Quiver/Surge necesitan) — B003 §5.</p>
+</section>
+
+<!-- ================= F. ARTIFACT ================= -->
+<section class="panel" id="artifact" role="tabpanel" aria-labelledby="tab-artifact" tabindex="0">
+  <div class="sect-head">
+    <h2>Artifact — Implement of Curiosity</h2>
+    <span class="tag">F · ARTIFACT</span>
+    <span class="note">Acceso, selección y qué está demostrado</span>
+  </div>
+
+  <div class="grid">
+    <div class="card" data-item="artifact_config" data-name="artefacto implement of curiosity semi-auto striker argent quiver inventario ghost">
+      <h3>Configuración <span class="badge b-rec">Recomendable</span></h3>
+      <ol class="steps">
+        <li><b>Acceso:</b> pantalla de inventario → parte inferior izquierda, <b>bajo el Ghost</b> → slot del artefacto. Los <b>7 artefactos MoT</b> están disponibles a la vez; <b>solo 1 activo</b> <span class="badge b-comm">COMMUNITY ×2 (Sportskeeda/GameRant)</span>.</li>
+        <li>Selecciona <b>Implement of Curiosity</b> (elementos Solar/Stasis/Strand/Kinetic — armas <b>Bows/Swords/Micro-Missiles</b>).</li>
+        <li>Selecciona <b>Semi-Auto Striker</b> (Tier 1): precision shots con arcos/snipers/scouts → Armor Charge si tienes &lt;2 cargas.</li>
+        <li>Selecciona <b>Argent Quiver</b> (Tier 3): recargar el arco consume 1 Armor Charge → +daño y recarga para los <b>3 disparos siguientes o hasta guardar el arco</b>; se apila con mods similares.</li>
+        <li><b>Reglas de slots:</b> T1 cabe en los 7 slots; T2 solo en las últimas 5; máx <b>2 Tier 3</b> activos <span class="badge b-comm">COMMUNITY ×3</span>. T1+T3 (2 slots usados) es legal.</li>
+        <li><b>Verificación:</b> los perks activos aparecen en la rejilla del artefacto; Semi-Auto Striker genera el icono de Armor Charge al criticar con el arco.</li>
+        <li><b>Restablecer:</b> la selección de perks se guarda en tus loadouts; tras el reset global de 9.7.0.2 todos los perks se deseleccionaron una vez — re-selecciona si cargas un loadout antiguo <span class="badge b-man">OFICIAL (Known Issues)</span>.</li>
+      </ol>
+      <div class="state" data-item="artifact_config" aria-label="Estado del artefacto">
+        <button data-v="pending" aria-pressed="true">Pendiente</button>
+        <button data-v="progress" aria-pressed="false">En progreso</button>
+        <button data-v="done" aria-pressed="false">Configurado</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Evidencia honesta <span class="badge b-comm">COMMUNITY</span> <span class="badge b-un">UNKNOWN</span></h3>
+      <ul>
+        <li>Texto de Argent Quiver: verbatim de la API (light.gg, item 2659604386, MODIFIED 6/22/2026) <span class="badge b-man">MANIFEST vía BD</span>.</li>
+        <li><b>Bug oficial:</b> "The Argent Quiver artifact perk is not giving bows bonus reload speed" (Bungie Help, Known Issues, act. 7-jul-2026) — la parte de <b>recarga no funciona</b>; la de daño no está listada como rota.</li>
+        <li><b>El supuesto +35% de daño NO está confirmado y no se usa en ningún cálculo de B003</b> <span class="badge b-un">UNKNOWN con causa (sin medición de cliente)</span>.</li>
+        <li>UNKNOWN si los perks requieren XP para activarse (comportamiento histórico de artefactos): ninguna fuente vigente lo describe — verifica en juego.</li>
+      </ul>
+      <p class="evi"><a href="https://www.light.gg/db/items/2659604386/argent-quiver/" target="_blank" rel="noopener">S58 light.gg ↗</a> · <a href="https://help.bungie.net/hc/en-us/articles/39007140765204" target="_blank" rel="noopener">S57 Bungie Help ↗</a> · <a href="https://gamerant.com/destiny-2-all-artifacts-best-perks-monument-of-triumph/" target="_blank" rel="noopener">S66 GameRant ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= G. OPTIMIZATION ================= -->
+<section class="panel" id="optim" role="tabpanel" aria-labelledby="tab-optim" tabindex="0">
+  <div class="sect-head">
+    <h2>Build Optimization — Optimización final</h2>
+    <span class="tag">G · TUNING</span>
+    <span class="note">Stats, Ghost mods, energía y comparación tengo/necesito</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Prioridad de estadísticas</h3>
+      <ul>
+        <li><b style="color:var(--toxic)">Class 90–100</b> — dodge = motor; Distribution/Focusing Strike lo devuelven. TOP 1.</li>
+        <li><b style="color:var(--toxic)">Grenade 90–100</b> — Vortex+Undermining alimenta el bucle. TOP 2.</li>
+        <li><b>Weapons 60–80</b> — no maxear por hábito (H-006 sin resolver); Argent Quiver añade por su cuenta.</li>
+        <li><b>Melee 50–70</b> · <b>Health 40–60</b> (Devour+Iaido cubren) · <b>Super 30–40</b>.</li>
+      </ul>
+      <p class="meta">Estimaciones teóricas — no resultados medidos (B003 §6)</p>
+    </div>
+    <div class="card">
+      <h3>Piezas y energía</h3>
+      <ul>
+        <li><b>Ghost mods</b> (vigentes): usa el Armorer del Ghost para orientar el arquetipo de stats (Class/Grenade) en las drops <span class="badge b-comm">COMMUNITY (S38b)</span>.</li>
+        <li><b>Subir energía:</b> mejora la pieza con Prismas de Mejora/Ascendant Shards hasta energía 10 (Tier 4-5 permiten 11 — no lo necesitas: la config cabe en 10).</li>
+        <li><b>Qué reemplazar primero:</b> 1.º piezas con energía &lt;10 que no soportan su configuración completa; 2.º stats Class/Grenade bajos; 3.º el resto.</li>
+        <li><b>Tuning T5:</b> prioriza Class → Grenade en los rerolls.</li>
+      </ul>
+    </div>
+    <div class="card" data-item="opt_final" data-name="optimizacion final comparacion tengo necesito checklist energia stats ghost">
+      <h3>Comparación tengo / necesito <span class="badge b-opt">Opcional</span></h3>
+      <p>Derivada automáticamente de tus estados marcados:</p>
+      <ul id="compareList">
+        <!-- JS genera: pieza → estado → lo que falta -->
+      </ul>
+      <p class="meta" id="compareSummary">Marca piezas en Equipment/Acquisition para ver tu déficit aquí.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= H. COMBAT GUIDE ================= -->
+<section class="panel" id="combat" role="tabpanel" aria-labelledby="tab-combat" tabindex="0">
+  <div class="sect-head">
+    <h2>Combat Guide — Cómo jugarla</h2>
+    <span class="tag">H · TACTICS</span>
+    <span class="note">Ejemplos prácticos por situación</span>
+  </div>
+  <div class="grid">
+    <div class="card core">
+      <h3>Iniciar un encuentro (entrada)</h3>
+      <ol class="steps">
+        <li>Avanza <b>terrestre</b> (sprint de cubierta en cubierta; slide para cerrar).</li>
+        <li>A ~15 m del grupo → <b>Gambler's Dodge</b> hacia un flanco → te vuelves <b>invisible</b> (Vanishing Step) y desplaza tu posicional.</li>
+        <li><b>Sal disparando</b>: el acto de atacar al salir de la invisibilidad activa <b>Volatile Rounds</b> de Gyrfalcon (9 s). No dejes que expire sola (H-023).</li>
+      </ol>
+    </div>
+    <div class="card core">
+      <h3>El bucle de bajas</h3>
+      <ol class="steps">
+        <li><b>Perfect draw de Monarque</b> a cabezas: veneno que se <b>esparce</b> por precisión + vólatil aplicado → explosiones en cadena.</li>
+        <li><b>Granada Vortex</b> al núcleo del grupo → <b>weaken</b> (Undermining) + posibles kills → Orbs (Firepower) + Breaches (Harvest).</li>
+        <li><b>Kill sobre debilitado/vólatil → Stylish Executioner</b> → nueva invisibilidad (ICD ~2 s, comunitario). Recoge Orb/Breach al pasar → <b>Devour</b>.</li>
+        <li><b>Iaido</b> cura cada kill con draw fresco; <b>Reaper</b> convierte la primera kill post-dodge en Orb; Stacks on Stacks acumula cargas → Surge (daño del arco).</li>
+        <li>Repite: dodge → salir disparando → veneno → bajas → invisible…</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Recuperar habilidades</h3>
+      <ul>
+        <li><b>Dodge:</b> Distribution (usa el dodge CERCA de enemigos) + Focusing Strike (Snare Bomb en contacto).</li>
+        <li><b>Granada:</b> Impact Induction (melee DoT) + kills de granada (Ashes/Firepower).</li>
+        <li><b>Todo:</b> Orbs of Restoration recicla con cada Orb que recoges (Powerful Attraction los atrae al dodgear).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Sin bajas disponibles (seco)</h3>
+      <ul>
+        <li>El dodge da <b>invisibilidad incondicional</b> — VR disponible bajo demanda aunque no mates nada.</li>
+        <li>Vortex+Undermining <b>debilita sin matar</b>; Snare Bomb debilita por DoT → prepara la siguiente kill.</li>
+        <li>Prioriza sobrevivir y reposicionar: el bucle se re-arma solo cuando reaparecen objetivos.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Élites y jefes</h3>
+      <ul>
+        <li><b>Majors:</b> mantén weaken (Vortex) + vólatil + veneno; el buff del finisher (+35% 6 s) y Surge/Argent Quiver suben la ventana de daño.</li>
+        <li><b>Jefes:</b> el arco es primary — plan honesto: tether (Moebius: buff de daño de arcos) → finisher buff → Surge → veneno/vólatil → <b>swap a Commemoration/heavy</b> para el grueso del DPS. No es una build de boss-DPS (limitación declarada).</li>
+        <li><b>Super:</b> guárdalo para rooms/Champions o para el buff de arcos en fases de daño.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>¿Cuándo cambiar a A499?</h3>
+      <ul>
+        <li>Aparece un <b>Barrier Champion</b> → swap a A499, rompe el escudo con el intrínseco y termina con burst (Aggregate Charge si lo tienes).</li>
+        <li>Vuelve al arco tras el stun/kill — el swap es quirúrgico, no permanente.</li>
+        <li><b>Reminder oficial:</b> los Volatile Rounds <b>NO</b> cubren Barrier desde 9.7.0 (H-030 OUTDATED) — no intentes el pierce.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= I. CHAMPION GUIDE ================= -->
+<section class="panel" id="champions" role="tabpanel" aria-labelledby="tab-champions" tabindex="0">
+  <div class="sect-head">
+    <h2>Champion Guide — Cobertura real</h2>
+    <span class="tag">I · CHAMPIONS</span>
+    <span class="note">Principal · respaldo · swaps — reglas vigentes 9.7.0</span>
+  </div>
+  <div class="grid">
+    <div class="card core">
+      <h3>Overload <span class="badge b-man">VERIFICADO</span></h3>
+      <p><b style="color:var(--toxic)">Principal (sin swap):</b> Le Monarque — intrínseco <b>Overload</b>: "Precision hits with poison arrows stun the combatant" <span class="badge b-man">MANIFEST</span>.</p>
+      <p><b style="color:var(--silver)">Respaldo:</b> verbos de subclase — <b>Suppress/Slow/Jolt</b> aturden Overload según el mapa oficial de verbos de 9.7.0 (H-031 <span class="badge b-man">OFICIAL</span>): Snare Bomb no suprime, pero el tether del Super y granada Suppressor (variante) sí.</p>
+    </div>
+    <div class="card core">
+      <h3>Barrier <span class="badge b-man">SWAP OBLIGATORIA</span></h3>
+      <p><b style="color:var(--toxic)">Principal:</b> swap a <b>Refurbished A499</b> — intrínseco "Disruption [Shield-Piercing] — Strong against Barrier Champions" <span class="badge b-man">MANIFEST</span>.</p>
+      <div class="errbox"><b>H-030 OUTDATED:</b> desde 9.7.0 los Volatile Rounds <b>ya no aturden ni atraviesan</b> los escudos de Barrier Champions (retirado oficialmente por Bungie). VR ahora otorga <b>+10% de daño vs Campeones</b> — útil, pero NO cobertura. <a href="https://www.bungie.net/7/en/News/Article/dev_insights_abilities_armor_preview" target="_blank" rel="noopener">Fuente oficial ↗</a></div>
+      <p><b style="color:var(--silver)">Respaldo:</b> cualquier arma con piercing por arquetipo (Precision/Adaptive) o mod de artefacto de piercing si está disponible ese ciclo.</p>
+    </div>
+    <div class="card">
+      <h3>Unstoppable <span class="badge b-warn">LIMITACIÓN DECLARADA</span></h3>
+      <p><b style="color:var(--warn)">Sin cobertura nativa del kit</b> (Void no aporta Shatter/Blind/Ignition/Suspend en este build).</p>
+      <p><b style="color:var(--silver)">Cobertura:</b> swap a pesada <b>High-Impact/Aggressive</b> (regla oficial de arquetipos 9.7.0) o apoyo del fireteam. Elemental Daze (artefacto, COMMUNITY) amplifica los stuns que generes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROUTE & CHECKLIST ================= -->
+<section class="panel" id="route" role="tabpanel" aria-labelledby="tab-route" tabindex="0">
+  <div class="sect-head">
+    <h2>Route &amp; Checklist — Tu camino</h2>
+    <span class="tag">K · ROADMAP</span>
+    <span class="note">Se adapta automáticamente a lo que marques como conseguido</span>
+  </div>
+  <div class="cats" id="catBars" aria-label="Progreso por categorías">
+    <!-- JS genera barras por categoría -->
+  </div>
+  <ol class="route" id="routeList">
+    <!-- JS genera la ruta ordenada desde ROUTE_DATA -->
+  </ol>
+  <div class="actions" style="margin-top:1.4rem">
+    <button class="btn ghost" id="btnPrint2" type="button">🖨 Imprimir checklist de adquisición</button>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section class="panel" id="sources" role="tabpanel" aria-labelledby="tab-sources" tabindex="0">
+  <div class="sect-head">
+    <h2>Sources &amp; Evidence</h2>
+    <span class="tag">Z · PROVENANCE</span>
+    <span class="note">Trazabilidad completa en el repositorio</span>
+  </div>
+  <div class="legend">
+    <span class="badge b-man">VERIFIED_FROM_OFFICIAL_DATA</span>
+    <span class="badge b-man">MANIFEST</span>
+    <span class="badge b-comm">COMMUNITY_REPORTED</span>
+    <span class="badge b-rec">THEORETICALLY_VALIDATED</span>
+    <span class="badge b-un">UNKNOWN (con causa)</span>
+    <span class="badge b-out">OUTDATED</span>
+  </div>
+  <div class="card">
+    <h3>Fuentes principales usadas por esta guía</h3>
+    <ul style="font-size:.86rem">
+      <li><b>S01/S55 (OFICIAL):</b> Bungie — Update 9.7.0 patch notes + Dev Insights "Abilities &amp; Armor Preview" (4-jun-2026) — VR/Radiant ya no aturden Barrier; +10% vs Campeones; arquetipos gobiernan stuns de arma. <a href="https://www.bungie.net/7/en/News/Article/dev_insights_abilities_armor_preview" target="_blank" rel="noopener">↗</a></li>
+      <li><b>S57 (OFICIAL):</b> Bungie Help — Known Issues MoT (act. 7-jul-2026) — bug de recarga de Argent Quiver; reset de perks 9.7.0.2. <a href="https://help.bungie.net/hc/en-us/articles/39007140765204" target="_blank" rel="noopener">↗</a></li>
+      <li><b>S47+S64:</b> Destiny2Hub (2026-10) + Destinypedia/Blueberries — Le Monarque kiosko/catalizador. <a href="https://www.destiny2hub.com/articles/destiny-2-le-monarque-and-its-catalyst-remain-a-poison-powerhouse-in-2026.html" target="_blank" rel="noopener">↗</a> <a href="https://www.destinypedia.com/Exotic_Catalyst" target="_blank" rel="noopener">↗</a></li>
+      <li><b>S60:</b> Godroll.tv + Skycoach + Gamingcy + Destructoid — Commemoration/DSC/Deepsight/Spoils. <a href="https://godroll.tv/weapons/craftable" target="_blank" rel="noopener">↗</a></li>
+      <li><b>S61:</b> Blueberries + Games.gg + Sportskeeda + Deltia's — A499/Renegades/Pikers. <a href="https://www.blueberries.gg/weapons/refurbished-a499-god-rolls/" target="_blank" rel="noopener">↗</a></li>
+      <li><b>S62:</b> GameRant ×2 + DotEsports + TheGamer — Bushido/Pinnacle Ops/Zavala. <a href="https://gamerant.com/destiny-2-d2-how-where-get-farm-bushido-armor-set-monument-of-triumph/" target="_blank" rel="noopener">↗</a></li>
+      <li><b>S63:</b> Timesaver + LFCarry + KybersCorner + Reddit — Gyrfalcon/engramas/Rahool (conflicto de gate documentado). <a href="https://timesaver.gg/blog/destiny-2-how-to-get-exotic-engrams" target="_blank" rel="noopener">↗</a></li>
+      <li><b>S65/S66:</b> Sportskeeda returning guide + GameRant artifacts — inventario/artefacto/Ikora. <a href="https://www.sportskeeda.com/mmo/destiny-2-returning-player-guide-2026-power-cap-activities-gear-tier-start" target="_blank" rel="noopener">↗</a> <a href="https://gamerant.com/destiny-2-all-artifacts-best-perks-monument-of-triumph/" target="_blank" rel="noopener">↗</a></li>
+      <li><b>S45/S58:</b> light.gg — Gyrfalcon's Hauberk + Argent Quiver (texto verbatim de API). <a href="https://www.light.gg/db/items/461841403/gyrfalcons-hauberk/" target="_blank" rel="noopener">↗</a> <a href="https://www.light.gg/db/items/2659604386/argent-quiver/" target="_blank" rel="noopener">↗</a></li>
+    </ul>
+    <p class="evi">Registro completo con URL/fechas/afirmación: <b>sources/SOURCES.md</b> en el repositorio (S01–S66 + MANIFEST-1..4). Dossier no oficial, sin afiliación con Bungie. Datos verificados hasta Destiny 2 Update 9.7.0.6 (dic-2026); hypótesis H-022/H-023 permanecen sin verificar — nunca se presentan como hechos.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  VOID HUNTER FIELD DOSSIER · B003 "Sombra en Veneno" · Destiny 2 Bow Lab (NytsuProject/Destiny2_Bowcompendium)<br>
+  Dossier de fan no oficial · no afiliado a Bungie · datos verificados hasta Update 9.7.0.6 · progreso guardado localmente (localStorage)
+</footer>
+
+<dialog id="resetDialog" aria-modal="true">
+  <h3>¿Reiniciar todo el progreso?</h3>
+  <p>Tu checklist de adquisición guardada en este navegador se borrará permanentemente. La guía y la documentación no se modifican.</p>
+  <div class="row">
+    <button class="btn ghost" id="resetCancel" type="button">Cancelar</button>
+    <button class="btn danger" id="resetConfirm" type="button">Reiniciar</button>
+  </div>
+</dialog>
+
+<!-- (JavaScript insertado abajo) -->
+<script>
+/* ============================================================
+   SOMBRA EN VENENO — lógica de la guía (JS nativo, sin deps)
+   Estado en localStorage · sin frameworks · accesible por teclado
+   ============================================================ */
+'use strict';
+
+/* ---------- 1. Modelo de datos ---------- */
+// Etiquetas de evidencia usadas en el HTML: MANIFEST/OFICIAL, COMMUNITY, UNKNOWN — ver Sources.
+const ITEMS = [
+  { id:'req',            name:'Requisitos previos (expansiones)', cat:'req',      stage:0 },
+  { id:'monarque',       name:'Le Monarque (kiosko)',             cat:'weapon',   stage:1 },
+  { id:'monarque_cat',   name:'Catalizador Unrelenting (700 kills)', cat:'opt',   stage:1 },
+  { id:'gyrfalcon',      name:"Gyrfalcon's Hauberk",              cat:'armor',    stage:2 },
+  { id:'a499',           name:'Refurbished A499',                 cat:'weapon',   stage:3 },
+  { id:'commemoration',  name:'Commemoration (Deep Stone Crypt)', cat:'weapon',   stage:3 },
+  { id:'bushido_arms',   name:'Bushido — Brazos',                 cat:'armor',    stage:4 },
+  { id:'bushido_legs',   name:'Bushido — Piernas',                cat:'armor',    stage:4 },
+  { id:'mods_config',    name:'Mods de armadura (18)',            cat:'mods',     stage:5 },
+  { id:'sub_config',     name:'Subclase Nightstalker (config)',   cat:'subclass', stage:6 },
+  { id:'artifact_config',name:'Artefacto Implement of Curiosity', cat:'artifact', stage:7 },
+  { id:'opt_final',      name:'Optimización final (stats/energía)', cat:'opt',    stage:8 }
+];
+const STAGES = [
+  'Requisitos previos','Arma principal','Armadura exótica','Armas complementarias',
+  'Set de armadura (Bushido)','Mods','Subclase','Artefacto','Optimización final'
+];
+const CAT_LABEL = { weapon:'Armas', armor:'Armadura', mods:'Mods', subclass:'Subclase',
+                    artifact:'Artefacto', req:'Requisitos', opt:'Mejoras opcionales' };
+
+/* Ciclo de combate (Overview) — textos de B003 v3 §7 con etiquetas de evidencia */
+const CYCLE = [
+  { key:'dodge', glyph:'⬥', label:'Dodge', sub:"Gambler's Dodge",
+    html:'<p><b>Gambler\'s Dodge</b> cerca o lejos: con <b>Vanishing Step</b> el dodge te vuelve <b>incondicionalmente invisible</b> — el bucle nunca depende de bajas para arrancar. Distribution (dodge cerca de enemigos) y Focusing Strike lo reciclan.</p><p class="evi">Texto oficial del aspecto: MANIFEST (bnet.66137).</p>' },
+  { key:'invis', glyph:'◐', label:'Invisibility', sub:'Vanishing Step',
+    html:'<p>Invisibilidad = <b>rompimiento de aggro</b> y transporte: úsala para <b>entrar</b> por el flanco terrestre, no para huir del combate. Duración estándar Void; On the Prowl marca un objetivo prioritario al entrar.</p><p class="evi">MANIFEST · aggro: mecánica general del juego (comunitaria).</p>' },
+  { key:'exit', glyph:'➤', label:'Exit invisibility', sub:'salir DISPARANDO',
+    html:'<p><b>Regla de la rotación:</b> sal SIEMPRE de la invisibilidad atacando. El reporte comunitario (H-023) indica que dejarla expirar naturalmente puede <b>no</b> otorgar Volatile Rounds en el bug vigente — sin verificación en 9.7.0.6; el protocolo A/B/C está en el repositorio.</p><p class="evi">H-023: COMMUNITY_REPORTED — mitiga por diseño, no asume.</p>' },
+  { key:'vr', glyph:'✸', label:'Volatile Rounds', sub:'Gyrfalcon ~9 s PvE',
+    html:'<p>Al salir de la invisibilidad, <b>Gyrfalcon\'s Hauberk</b> otorga <b>Volatile Rounds</b> a tus armas Void (~9 s PvE / 3 s PvP — cifras COMMUNITY [S45]). Tus próximos impactos aplican <b>Volatile</b>. Desde 9.7.0 además: +10% daño vs Campeones (OFICIAL) — pero NO aturden Barrier (H-030 OUTDATED).</p><p class="evi">Texto del exótico: MANIFEST · cifras: COMMUNITY · +10%/no-Barrier: OFICIAL S55.</p>' },
+  { key:'monarque', glyph:'➳', label:'Le Monarque', sub:'perfect draw · spread',
+    html:'<p><b>Perfect draw</b> → flechas de veneno; los <b>impactos de precisión esparcen veneno</b> a objetivos cercanos. Cada crit alimenta Semi-Auto Striker (Armor Charge) y cada recarga puede activar Argent Quiver (3 disparos potenciados — bug de recarga oficial, número de daño NO confirmado).</p><p class="evi">MANIFEST (stats/traits) · artefacto: COMMUNITY + bug OFICIAL S57.</p>' },
+  { key:'poison', glyph:'☣', label:'Poison + Volatile', sub:'esparce · explota',
+    html:'<p>Veneno (DoT que continúa mientras reposicionas) + <b>vólatil</b> (explosiones Void al recibir daño/morir) = caos en cadena sobre el grupo sin que tengas que insistir con más flechas. Snare Bomb añade otro DoT debilitante.</p><p class="evi">Comportamiento de veneno: MANIFEST (trait Poison Arrows) · vólatil: MANIFEST/comunidad.</p>' },
+  { key:'kill', glyph:'☠', label:'Enemy defeat', sub:'bajas debilitadas',
+    html:'<p>Bajas sobre objetivos <b>debilitados/suprimidos/vólatiles</b> alimentan el bucle: Firepower (granada→Orb), Harvest (debilitado→Orb+Breach), Harmonic Siphon (Monarque→Orb), Reaper (post-dodge→Orb), Ashes (granada→Super).</p><p class="evi">Textos de mods/fragmentos: MANIFEST · direcciones verificadas en audit §2.5.</p>' },
+  { key:'stylish', glyph:'✦', label:'Stylish Executioner', sub:'kill → invis + truesight',
+    html:'<p>Con <b>Stylish Executioner</b>, cualquier baja debilitada/suprimida/vólatil te devuelve <b>invisibilidad + truesight</b> (ICD ~2 s, comunitario). El debuff garantizado es la granada Vortex con <b>Echo of Undermining</b> (weaken oficial) — el build NO depende de que el veneno cuente como weaken (H-022 sin verificar).</p><p class="evi">MANIFEST · ICD: COMMUNITY [S44] · H-022: mitigada por diseño.</p>' },
+  { key:'loop', glyph:'↺', label:'Invisibility again', sub:'el bucle se cierra',
+    html:'<p>De vuelta a invisible: recoge Orb/Breach al pasar (o dodge con Powerful Attraction) → <b>Devour</b> (Starvation) + cargas. Finisher invisible (Obscurity) → buff +35% 6 s + overshield de reserva que tu próximo dodge despliega. Y vuelve a empezar.</p><p class="evi">MANIFEST (fragmentos/exótico) · cifras de Gyrfalcon: COMMUNITY [S45].</p>' }
+];
+
+/* ---------- 2. Estado + persistencia ---------- */
+const STORE_KEY = 'b003_progress_v1';
+const store = load();
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const obj = JSON.parse(raw);
+      if(obj && typeof obj === 'object') return obj;
+    }
+  }catch(e){ /* file:// sin storage o JSON corrupto → estado vacío */ }
+  return {};
+}
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){ /* sin storage: solo sesión */ }
+}
+function stateOf(id){ return store[id] || 'pending'; }
+
+/* ---------- 3. Render del ciclo interactivo ---------- */
+function renderCycle(){
+  const wrap = document.getElementById('cycNodes');
+  const detail = document.getElementById('cycDetail');
+  CYCLE.forEach((st, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'cyc-node'; btn.setAttribute('role','listitem');
+    btn.setAttribute('aria-expanded','false');
+    btn.innerHTML = '<span class="dot" aria-hidden="true">'+st.glyph+'</span><span><span class="lbl">'+st.label+'</span><br><span class="sub">'+st.sub+'</span></span>';
+    btn.addEventListener('click', () => selectCycle(i));
+    wrap.appendChild(btn);
+    if(i < CYCLE.length-1){
+      const arr = document.createElement('div');
+      arr.className='cyc-arrow'; arr.setAttribute('aria-hidden','true'); arr.textContent='▼';
+      wrap.appendChild(arr);
+    }
+  });
+  function selectCycle(i){
+    wrap.querySelectorAll('.cyc-node').forEach((b,j) => b.setAttribute('aria-expanded', String(j===i)));
+    const st = CYCLE[i];
+    detail.innerHTML = '<h3>'+(i+1)+' · '+st.label+' <span class="sub" style="color:var(--violet-soft)">— '+st.sub+'</span></h3>'+st.html+
+      '<p class="evi hint" style="margin-top:.7rem;color:var(--violet-soft);font-size:.72rem">Etapa '+(i+1)+' de '+CYCLE.length+' · flechas ◀ ▶ para navegar</p>';
+    detail.setAttribute('tabindex','-1'); detail.focus({preventScroll:true});
+  }
+  // navegación por teclado entre nodos
+  wrap.addEventListener('keydown', (e) => {
+    const nodes = [...wrap.querySelectorAll('.cyc-node')];
+    const cur = nodes.findIndex(b => b.getAttribute('aria-expanded')==='true');
+    let target = -1;
+    if(e.key==='ArrowDown') target = (cur+1)%nodes.length;
+    else if(e.key==='ArrowUp') target = (cur-1+nodes.length)%nodes.length;
+    else if(e.key==='Home') target = 0;
+    else if(e.key==='End') target = nodes.length-1;
+    if(target>=0){ e.preventDefault(); nodes[target].focus(); selectCycle(target); }
+  });
+  selectCycle(0);
+}
+
+/* ---------- 4. Checklist (estado sincronizado) ---------- */
+function renderStates(){
+  document.querySelectorAll('.state[data-item]').forEach(box => {
+    const id = box.dataset.item, cur = stateOf(id);
+    box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v===cur)));
+  });
+  // chips de la ruta (control clickeable para items sin tarjeta, p.ej. catalizador y requisitos)
+  document.querySelectorAll('.rit[data-item]').forEach(chip => {
+    const v = stateOf(chip.dataset.item);
+    chip.classList.toggle('done', v==='done');
+    chip.classList.toggle('prog', v==='progress');
+    chip.textContent = (v==='done'?'✓ ':v==='progress'?'◐ ':'') + chip.dataset.name;
+  });
+}
+function wireStateButtons(){
+  document.querySelectorAll('.state[data-item]').forEach(box => {
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-v]');
+      if(!btn) return;
+      store[box.dataset.item] = btn.dataset.v;
+      save(); renderAll();
+    });
+  });
+}
+
+/* ---------- 5. Progreso global + categorías ---------- */
+function computeProgress(){
+  let done=0, prog=0, total=ITEMS.length, score=0;
+  const perCat = {};
+  ITEMS.forEach(it => {
+    const v = stateOf(it.id);
+    if(v==='done'){ done++; score+=1; }
+    else if(v==='progress'){ prog++; score+=0.5; }
+    perCat[it.cat] = perCat[it.cat] || {done:0, prog:0, total:0};
+    perCat[it.cat].total++;
+    if(v==='done') perCat[it.cat].done++;
+    else if(v==='progress') perCat[it.cat].prog++;
+  });
+  return { done, prog, total, score, perCat, pct: total? Math.round(100*score/total):0 };
+}
+function renderProgress(){
+  const p = computeProgress();
+  const C = 2*Math.PI*50; // circunferencia del anillo r=50
+  document.getElementById('ringBar').style.strokeDashoffset = String(C*(1-p.pct/100));
+  document.getElementById('ringPct').textContent = p.pct+'%';
+  document.getElementById('pctGlobal').textContent = p.pct+'%';
+  document.getElementById('cntDone').textContent = p.done;
+  document.getElementById('cntTotal').textContent = p.total;
+  document.getElementById('cntProg').textContent = p.prog;
+  document.getElementById('cntPend').textContent = p.total-p.done-p.prog;
+  // siguiente acción = primer item no conseguido en orden de ruta
+  const next = ITEMS.find(it => stateOf(it.id)!=='done');
+  document.getElementById('nextAction').textContent = next ? next.name : '¡Build completa! 🎉';
+  // barras por categoría
+  const bars = document.getElementById('catBars');
+  bars.innerHTML = '';
+  Object.keys(CAT_LABEL).forEach(cat => {
+    const d = p.perCat[cat]; if(!d) return;
+    const pct = Math.round(100*(d.done + 0.5*d.prog)/d.total);
+    const div = document.createElement('div');
+    div.className='cat';
+    div.innerHTML = '<div class="lbl"><span>'+CAT_LABEL[cat].toUpperCase()+'</span><span>'+d.done+'/'+d.total+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+    bars.appendChild(div);
+  });
+}
+
+/* ---------- 6. Ruta recomendada (adaptativa) ---------- */
+function renderRoute(){
+  const list = document.getElementById('routeList');
+  list.innerHTML='';
+  STAGES.forEach((sname, si) => {
+    const its = ITEMS.filter(it => it.stage===si);
+    const li = document.createElement('li');
+    let allDone = its.every(it => stateOf(it.id)==='done');
+    li.className = allDone ? 'done' : '';
+    let chips = '';
+    its.forEach(it => {
+      const v = stateOf(it.id);
+      const pre = v==='done' ? '✓ ' : v==='progress' ? '◐ ' : '';
+      chips += '<button type="button" class="rit" data-item="'+it.id+'" data-name="'+it.name+'" title="Clic para cambiar estado (pendiente→en progreso→conseguido)">'+pre+it.name+'</button>';
+    });
+    // siguiente acción de la etapa: primer item no conseguido
+    const pending = its.find(it => stateOf(it.id)!=='done');
+    let nextact = '';
+    if(!allDone && pending){
+      nextact = '<div class="nextact">Siguiente: <b>'+pending.name+'</b> — <span class="evi">ver guía en Acquisition'+(pending.id==='monarque_cat'?' (Le Monarque · B)':'')+'</span></div>';
+    } else if(allDone){
+      nextact = '<div class="nextact" style="color:var(--toxic)">Etapa completa ✓</div>';
+    }
+    li.innerHTML = '<h3>'+sname+'</h3><div class="ritems">'+chips+'</div>'+nextact;
+    list.appendChild(li);
+  });
+  // chips clickeables: ciclo de estado pending→progress→done→pending
+  list.querySelectorAll('.rit').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const cur = stateOf(chip.dataset.item);
+      store[chip.dataset.item] = cur==='pending' ? 'progress' : cur==='progress' ? 'done' : 'pending';
+      save(); renderAll();
+    });
+  });
+}
+
+/* ---------- 7. Comparación tengo/necesito (Optimization) ---------- */
+function renderCompare(){
+  const ul = document.getElementById('compareList');
+  const sum = document.getElementById('compareSummary');
+  ul.innerHTML='';
+  const missing = ITEMS.filter(it => stateOf(it.id)!=='done');
+  if(missing.length===0){
+    sum.textContent = 'Todo configurado según tu checklist: B003 equipada y legal. Solo quedan las pruebas H-023 del protocolo §V-3.';
+    return;
+  }
+  missing.forEach(it => {
+    const v = stateOf(it.id);
+    const li = document.createElement('li');
+    li.innerHTML = (v==='progress'?'◐ ':'○ ')+'<b style="color:var(--white)">'+it.name+'</b> — '+CAT_LABEL[it.cat]+
+      (v==='progress' ? ' (en progreso)' : '') + ' · guía: Acquisition';
+    ul.appendChild(li);
+  });
+  sum.textContent = missing.length+' elemento(s) pendiente(s) · progreso '+computeProgress().pct+'%';
+}
+
+/* ---------- 8. Filtros + búsqueda ---------- */
+let activeFilter = 'all';
+const UNITS_SELECTOR = '.card[data-name], details.acc';
+function unitMatches(unit, q){
+  const text = (unit.dataset.name || '') + ' ' + (unit.textContent || '').toLowerCase();
+  return text.includes(q);
+}
+function applyFilters(){
+  const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll(UNITS_SELECTOR).forEach(unit => {
+    let cat = unit.dataset.cat;
+    if(!cat){
+      const item = ITEMS.find(i => (unit.dataset.item||'')===i.id || (unit.querySelector('.state[data-item]')||{}).dataset?.item===i.id);
+      cat = item ? item.cat : 'req';
+      unit.dataset.cat = cat;
+    }
+    const okCat = activeFilter==='all' || cat===activeFilter;
+    const okQ = !q || unitMatches(unit, q);
+    const show = okCat && okQ;
+    unit.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+  document.getElementById('noresults').style.display = visible===0 ? 'block' : 'none';
+}
+
+/* ---------- 9. Pestañas (teclado incluido) ---------- */
+function wireTabs(){
+  const tabs = [...document.querySelectorAll('nav.tabs [role="tab"]')];
+  function select(tab){
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t===tab)));
+    document.querySelectorAll('section.panel').forEach(p => p.classList.toggle('active', p.id===tab.getAttribute('aria-controls')));
+  }
+  tabs.forEach((tab,i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      let t=-1;
+      if(e.key==='ArrowRight') t=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft') t=(i-1+tabs.length)%tabs.length;
+      else if(e.key==='Home') t=0;
+      else if(e.key==='End') t=tabs.length-1;
+      if(t>=0){ e.preventDefault(); tabs[t].focus(); select(tabs[t]); }
+    });
+  });
+}
+
+/* ---------- 10. Botones globales ---------- */
+function wireButtons(){
+  document.getElementById('btnRoute').addEventListener('click', () => {
+    const tab = document.getElementById('tab-route'); tab.click();
+    document.getElementById('route').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+  document.getElementById('btnPrint2').addEventListener('click', () => window.print());
+  // "Guía paso a paso" de las tarjetas → abrir acordeón en Acquisition
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.goto);
+      if(!target) return;
+      document.getElementById('tab-acquisition').click();
+      target.open = true;
+      setTimeout(() => target.scrollIntoView({behavior:'smooth', block:'start'}), 60);
+    });
+  });
+  // Reinicio con confirmación (dialog nativo)
+  const dlg = document.getElementById('resetDialog');
+  document.getElementById('btnReset').addEventListener('click', () => { try{ dlg.showModal(); }catch(e){ if(confirm('¿Reiniciar todo el progreso?')){ resetProgress(); } } });
+  document.getElementById('resetCancel').addEventListener('click', () => dlg.close());
+  document.getElementById('resetConfirm').addEventListener('click', () => { resetProgress(); dlg.close(); });
+}
+function resetProgress(){
+  Object.keys(store).forEach(k => delete store[k]);
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  renderAll();
+}
+
+/* ---------- 11. Render completo ---------- */
+function renderAll(){
+  renderStates();
+  renderProgress();
+  renderRoute();
+  renderCompare();
+}
+
+/* ---------- 12. Init ---------- */
+function init(){
+  renderCycle();
+  wireTabs();
+  wireStateButtons();
+  wireButtons();
+  document.getElementById('searchBox').addEventListener('input', applyFilters);
+  document.querySelectorAll('#filterChips button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.cat;
+      document.querySelectorAll('#filterChips button').forEach(b => b.setAttribute('aria-pressed', String(b===btn)));
+      applyFilters();
+    });
+  });
+  applyFilters();
+  renderAll();
+}
+// Robusto: arranque único por cualquiera de las tres vías (navegador real y entornos con orden de eventos distinto).
+let booted = false;
+function boot(){ if (booted) return; booted = true; init(); }
+if (document.readyState !== 'loading') {
+  boot();
+} else {
+  document.addEventListener('DOMContentLoaded', boot);
+  setTimeout(boot, 0); // red de seguridad: garantiza el arranque aunque el evento no llegue
+}
+</script>
+</body>
+</html>
