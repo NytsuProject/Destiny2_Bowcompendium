@@ -173,3 +173,16 @@
 **Publicación:** commit + push + PR con fusión inmediata + verificación en origin/main (abajo). Preview en vivo servido por el entorno de la sesión.
 
 **Corrección de preview (misma sesión):** el servidor de preview servía el listado del repo en `/` (el usuario reportó "no se ve nada"); corregido con redirección a la guía + `index.html` raíz de redirección (duradero para cualquier servidor estático). Verificación: GET / → 302 ruta relativa → guía 200 text/html.
+
+
+## Sesión 10 — 2026-12-27 · GUIDE-004 (guía interactiva y auditoría de adquisición)
+
+**Mandato:** investigar las rutas reales de adquisición de B003 y crear una aplicación HTML autónoma, interactiva, responsive y usable como manual de progreso personal.
+
+**Investigación/ajustes incorporados:** Forsaken Ciphers en Monument para Le Monarque [S67]; retirada del Rahool Reputation Track y Novel focusing sin Rank 16 [S68]; Lawless Frontier, Tharsis Outpost, Pikers, Dark Matter Ingots, Jobs y exfiltración [S69]; A499 y Piker Gear Shop Rank 2 [S70]; Commemoration de Taniks/Deep Stone Crypt, Spoils y patrón Deepsight [S71]; Bushido via Zavala [S72]; Ikora para subclases Light y Guardian Ranks para funciones como Armor Modifications [S73]; catalizador Le Monarque [S74]; artefactos y Known Issues [S75]. Los costes comunitarios se identifican como tales y deben cotejarse con la UI actual del vendedor.
+
+**Corrección material de legalidad:** Refurbished A499 se clasifica como ImagePower/Power Sniper con Disruption [Shield-Piercing], no como Kinetic. Comparte ranura pesada con Commemoration; son alternativas mutuamente excluyentes. B003 v4 documenta dos configuraciones: A499 para Anti-Barrier o Commemoration para add-clear. El núcleo de la build no cambia.
+
+**Artefacto local:** `/mnt/data/B003_Sombra_en_Veneno_Guia_Interactiva.html` — HTML5/CSS/JS autónomo sin dependencias CDN; incluye 10 secciones, ciclo interactivo de 9 pasos, guías de adquisición, checklist 3 estados, progreso global/categorías, búsqueda/filtros, ruta adaptativa, import/export JSON, persistencia localStorage, reinicio y print/PDF.
+
+**Control técnico ejecutado:** `node --check` del JavaScript ✓. Prueba con Chromium/DOM: 9 nodos del ciclo; 9 etapas; cambio de checklist y progreso 0→4→8%; filtros/búsqueda; expansión de pasos; responsive móvil 390 px sin overflow; 0 errores de consola/página. No se ejecutó Destiny 2: H-023 y H-032 siguen sin prueba en cliente. La guía es una referencia de adquisición, no un certificado de gameplay.
