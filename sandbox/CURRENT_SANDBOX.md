@@ -2,7 +2,7 @@
 
 **Fecha de investigación:** 2026-12-26 (re-auditado: AUDIT-001; re-verificado: VALIDATION-002)
 **Versión del juego comprobada:** Update 9.7.0.6 (20-oct-2026) + actualización de mantenimiento 19-nov-2026 (sin número publicado)
-**Versión del Manifest verificada:** `245114.26.10.13.2000-1-bnet.66137` (2026-12-26, vía endpoint oficial + mirror verbatim; re-verificada en VALIDATION-002)
+**Versión del Manifest verificada:** `245114.26.10.13.2000-1-bnet.66137` (2026-12-26, vía endpoint oficial + mirror verbatim; re-verificada en VALIDATION-002) — **VALIDATION-003 (2026-12-26): re-verificación del endpoint BLOQUEADA por el entorno (egress); sin cambio confirmado → bnet.66137 sigue siendo la última verificada; deuda abierta con causa registrada (audit §V-6)**
 **Última actualización de CONTENIDO:** 9.7.0 "Monument of Triumph" (9-jun-2026) — anunciada por Bungie como la última de contenido en vivo.
 **Último parche de BALANCE:** 9.7.0 (9-jun-2026); 9.7.0.2 (23-jun) contiene fixes de exóticos/actividades y al menos un cambio de arma pendiente de identificación exacta.
 **Último HOTFIX:** 9.7.0.6 (20-oct-2026, Eververse).
@@ -71,7 +71,7 @@
 
 ## 3. Anti-Champion 2.0 [S01][S24][S25]
 
-Cada arma tiene un stun de Champion **intrínseco por arquetipo**; basta disparar y golpear. Los exóticos reciben asignaciones individuales (no heredan de su arquetipo necesariamente). Radiant y Volatile Rounds ya **no** aturden Barrera; ahora aumentan el daño vs Champions. Verbos con interacción: Overload ← Slow/Jolt/Suppress; Unstoppable ← Shatter/Blind/Ignition/Suspend.
+Cada arma tiene un stun de Champion **intrínseco por arquetipo**; basta disparar y golpear. Los exóticos reciben asignaciones individuales (no heredan de su arquetipo necesariamente). Radiant y Volatile Rounds ya **no** aturden Barrera; ahora aumentan el daño vs Champions. Verbos con interacción: Overload ← Slow/Jolt/Suppress; Unstoppable ← Shatter/Blind/Ignition/Suspend. **Re-corroborado en VALIDATION-003 (2026-12-26)** con la fuente primaria Dev Insights "Abilities & Armor Preview" (4-jun-2026 [S55], verbatim: "Weapon damage with volatile rounds no longer stuns Barrier Champions" + "+10% versus Champions") y foro oficial Bungie (24-jun-2026 [S56], "intended behaviour", sin reversiones hasta 9.7.0.6) → H-030 `OUTDATED`; H-031 (suppress→Overload) promovida a `VERIFIED_FROM_OFFICIAL_DATA` por este mapa de verbos [S01].
 
 **Asignación oficial por arquetipo (notas 9.7.0):** [S01]
 

@@ -1,5 +1,6 @@
 # B003 — "Sombra en Veneno" · Hunter Void · Le Monarque × Gyrfalcon's Hauberk
 
+- **v2 — VALIDATION-003 (2026-12-26).** Revisión contra notas oficiales: **Volatile Rounds ya NO aturden ni atraviesan Barrier Champions desde 9.7.0** (retirado por Bungie [S01/S55/S56]; VR otorga +10% de daño vs Campeones). Tabla de campeones corregida (§8): Barrier = swap obligatoria a A499. H-030 → `OUTDATED`; H-031 (suppress→Overload) promovida a `VERIFIED_FROM_OFFICIAL_DATA`; H-032 refinada (texto verbatim + bug oficial de recarga). Protocolo A/B/C de Gyrfalcon (H-023) documentado SIN ejecutar (sin acceso al cliente en esta sesión).
 - **v1 — BUILD-003 (2026-12-26).** Desarrollo de la finalista F1 de `research/GROUNDED_BOW_BUILDS_EXPLORATION.md` (selección del usuario). Estilo: **combate terrestre, ágil, agresivo, por reposicionamiento** — sin vuelo, sin Heat Rises/Icarus, sin bajas aéreas. **No probada en juego**; etiquetas por componente.
 - **Sandbox:** 9.7.0.6 · **Manifest:** `bnet.66137` (re-verificado vía endpoint oficial en esta sesión)
 - **Modalidad:** PvE versátil priorizada (strikes → GM); PvP aplicable con ajustes
@@ -63,7 +64,7 @@ Elección recomendada: **Implement of Curiosity** (arco/espada/micro-misiles [S5
 | Perk | Tier | Efecto | Rol en B003 | Evidencia |
 | --- | --- | --- | --- | --- |
 | **Semi-Auto Striker** | T1 | Tiros de precisión con **arcos**/snipers/scouts generan Armor Charge si tienes <2 cargas | Monarque crit-ea constantemente → recarga la economía de cargas SIN depender solo de Orbs | S53 (multi-fuente) — `COMMUNITY_REPORTED` |
-| **Argent Quiver** | T3 | Recargar un arco consume 1 Armor Charge → **+daño y recarga para los siguientes 3 tiros** [~35% daño stackable según d2eg — comunidad; bug conocido: la parte de recarga no aplica [S53]] | El arco recarga tras cada disparo → ventana de 3 tiros potenciados casi permanente | S53 — `COMMUNITY_REPORTED` (bug badge) |
+| **Argent Quiver** | T3 | Recargar un arco consume 1 Armor Charge → **+daño y recarga para los siguientes 3 tiros o hasta guardar el arco** [S58 — texto verbatim]; se apila con mods similares [S58]; el ~35% de daño (d2eg [S53]) **NO confirmado**; **bug oficial: la parte de recarga no aplica** [S57 — Known Issues 7-jul-2026] | El arco recarga tras cada disparo → ventana de 3 tiros potenciados casi permanente | Mecánica `COMMUNITY_REPORTED` (texto verbatim [S58]) — NÚMERO sin medir (H-032; protocolo audit §V-4) |
 | Flex (T2): Shoulder to Shoulder / Elemental Daze | — | DR cerca de aliados / aturdir Champion→explosión+debuff | Según actividad (solo vs fireteam; campeones) | S53 — `COMMUNITY_REPORTED` |
 
 ⚠️ **No se contabiliza ningún número del artefacto en el ciclo de la build** (todo S53 — comunidad, con número de Argent Quiver sin confirmar). Alternativa de artefacto: **Encrypted Data Disk** (Lawless: Kinetic/Void/Arc) con **Reload at Range** (precision hits con arcos → recarga apilable) — verificado existencia por S53. Configuración exacta de tiers/columnas = verificar en juego (H-025).
@@ -131,8 +132,8 @@ Tuning T5 (+5 al stat aleatorio o balanced). Estimaciones: rendimiento decrecien
 
 | Champion | Cobertura | Fuente | Estado |
 | --- | --- | --- | --- |
-| **Overload** | **Le Monarque (intrínseco)**: "Precision hits with poison arrows stun the combatant" + regla Lightweight→Overload; **respaldo**: Suppressor del Super/weapons ("When suppressed, Overload Champions are stunned" [S44 dump de keywords — comunidad]) | Manifest (intrínseco) | `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` + stun por suppress `COMMUNITY_REPORTED` (H-031) |
-| **Barrier** | **Volatile Rounds de Gyrfalcon sobre Monarque**: "Volatile Rounds from your Void weapons pierce the shields of Barrier Champions and stun them" [S44/S50 — comunidad] (H-030) — **el ARCO aturde Barrier sin swap si H-030 se confirma**; **fallback verificado**: swap a Refurbished A499 (Disruption intrínseco [Manifest]) | Comunidad + Manifest | `COMMUNITY_REPORTED` (H-030) / fallback `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` |
+| **Overload** | **Le Monarque (intrínseco)**: "Precision hits with poison arrows stun the combatant" + regla Lightweight→Overload; **respaldo**: Suppress/Slow/Jolt aturden Overload [S01 — mapa oficial de verbos 9.7.0; H-031 promovida a `VERIFIED_FROM_OFFICIAL_DATA` en VALIDATION-003] | Manifest + S01 | `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST + PATCH NOTES)` |
+| **Barrier** | **Swap obligatoria a Refurbished A499** (Disruption→Shield-Piercing intrínseco [Manifest]). ~~VR de Gyrfalcon atraviesa y aturde Barrier~~ — **RETIRADO por Bungie en 9.7.0** [S01/S55/S56 — oficial]: desde esa actualización VR solo "+10% daño vs Campeones" (aplica a Monarque/MG mientras VR esté activo, pero NO sustituye el stun de Barrier) | S01/S55/S56 (oficial) + Manifest (A499) | H-030 `OUTDATED` (VALIDATION-003) / A499 `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` |
 | **Unstoppable** | Sin verbo Void nativo (Ignition/Shatter/Blind/Suspend). Mitigación: swap a pesada **High-Impact/Aggressive** (regla oficial 9.7.0) o apoyo del fireteam; Elemental Daze amplifica stuns (artefacto, comunidad) | Notas 9.7.0 + S53 | Limitación declarada |
 
 ## 9. Evaluación teórica por contenido (sin pruebas en juego)
@@ -182,7 +183,7 @@ Tuning T5 (+5 al stat aleatorio o balanced). Estimaciones: rendimiento decrecien
 
 1. **H-022 sin verificar** (veneno→Stylish): MITIGADO por diseño — Undermining/Snare/tether dan weaken con texto oficial. Si H-022 se confirma, el loop se vuelve aún más auto-suficiente.
 2. **H-023 (bug de Gyrfalcon)**: dejar expirar la invis no otorga VR → la rotación especifica SIEMPRE salir disparando. Si el bug se corrige, la gestión se simplifica.
-3. **Unstoppable sin cobertura nativa** — swap de pesada (limitación declarada).
+3. **Cobertura de Barrier y Unstoppable = swap obligatoria** — desde 9.7.0 las Volatile Rounds ya no aturden ni atraviesan Barrier Champions [S01/S55 — oficial]; Barrier se cubre con swap a A499 (intrínseco verificado) y Unstoppable con swap de pesada High-Impact/Aggressive. Nota positiva: VR otorga +10% de daño vs Campeones mientras esté activo [oficial].
 4. **DPS de jefe modesto** con el arco (primary) — heavy obligado; no es una build de boss DPS.
 5. **ICD de Stylish (~2 s [S44 — comunidad])**: la invisibilidad cadencia limita procs consecutivos.
 6. **Catalizador de Monarque** (número exacto de kills, fuente vigente) UNKNOWN [S47 — comunidad].
@@ -202,7 +203,8 @@ Tuning T5 (+5 al stat aleatorio o balanced). Estimaciones: rendimiento decrecien
 | Echoes (textos + costes de stat) | `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` |
 | Mods (perks, ranuras, costes) | `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` + S42/S43 |
 | Artefacto Implement of Curiosity (Semi-Auto Striker/Argent Quiver) | `COMMUNITY_REPORTED` [S53] (H-025) |
-| VR→pierce Barrier (H-030) / suppress→Overload stun (H-031) | `COMMUNITY_REPORTED` (protocolo de prueba) |
+| VR→pierce Barrier (H-030) | `OUTDATED` — retirado oficialmente en 9.7.0 [S01/S55/S56] (VALIDATION-003); sin protocolo de prueba (mecánica retirada) |
+| suppress→Overload stun (H-031) | `VERIFIED_FROM_OFFICIAL_DATA` [S01 — mapa de verbos] (VALIDATION-003); test de control opcional en juego |
 | Bushido 2p Iaido | `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` + H-002 (semántica "freshly drawn") |
 | Refurbished A499 Barrier | `VERIFIED_FROM_OFFICIAL_DATA (MANIFEST)` |
 | Cobertura Lightweight→Overload / High-Impact→Unstoppable | `VERIFIED_FROM_OFFICIAL_DATA` (notas 9.7.0) |
@@ -211,15 +213,16 @@ Tuning T5 (+5 al stat aleatorio o balanced). Estimaciones: rendimiento decrecien
 ## 14. Hipótesis vinculadas (estado tras BUILD-003)
 
 - **H-022** `HYPOTHESIS/COMMUNITY_REPORTED` — mitigada por diseño (§1); protocolo de prueba activo.
-- **H-023** `COMMUNITY_REPORTED` — mitigación en la rotación (salir disparando).
+- **H-023** `COMMUNITY_REPORTED` — mitigación en la rotación (salir disparando). VALIDATION-003: protocolo A/B/C (10 reps por condición) documentado en audit §V-3, sin ejecutar (sin acceso al cliente).
 - **H-025** `COMMUNITY_REPORTED` (multi-fuente S53) —mods de arco del artefacto vigentes; números/known-issues por verificar.
-- **H-030/H-031** `COMMUNITY_REPORTED` — nuevas (Barrier-pierce por VR; suppress→Overload stun) — protocolos en `audit/BUILD-003_AUDIT_REPORT.md` §6.
+- **H-030** `OUTDATED` (VALIDATION-003): Bungie retiró el stun/pierce de Barrier por VR en 9.7.0 [S01/S55/S56] → Barrier = swap A499. **H-031** `VERIFIED_FROM_OFFICIAL_DATA` (VALIDATION-003): mapa oficial de verbos Overload ← Slow/Jolt/Suppress [S01]. **H-032**: mecánica con texto verbatim [S58] + bug oficial de recarga [S57]; número de daño sin confirmar.
 - H-024/H-026/H-027/H-028/H-029 sin cambios (líneas B2/Stasis no desarrolladas).
 
 ## 15. Historial de revisiones
 
+- **v2 (VALIDATION-003, 2026-12-26):** corrección de la cobertura de campeones — VR no aturde ni atraviesa Barrier desde 9.7.0 (S01/S55/S56 — oficial); Barrier = swap obligatoria a A499; +10% de VR vs Campeones documentado. H-030 → OUTDATED; H-031 → VERIFIED_FROM_OFFICIAL_DATA; H-032 refinada (verbatim S58 + bug oficial S57). Protocolo A/B/C de Gyrfalcon documentado sin ejecutar (sin acceso al cliente). B002 intacta.
 - **v1 (BUILD-003, 2026-12-26):** configuración inicial completa (aspectos Stylish+Vanishing; 4 Echoes core; granada Vortex; melee Snare Bomb; super Moebius Quiver; mods legales por pieza ≤10 energía; Bushido 2p Iaido; artefacto Implement of Curiosity). Estrategia de mitigación para H-022/H-023. Pendiente: pruebas en juego del usuario.
 
 ## 16. Fuentes
 
-[MANIFEST bnet.66137 re-verificado 2026-12-26: textos verbatim de Le Monarque (stats incl. draw 600), Nightstalker (sockets: 4 aspectos, 16 Echoes, slots), Moebius/Deadfall, granadas, melees, dodge, mods (perks/costes/ranuras)] · [S42 FullBoosts mods guide nov-2026] · [S43 TWID 10-jul-2025] · [S44 r/destiny2 "Best PvE Le Monarque build?" 2026-07-21] · [S45 light.gg Gyrfalcon act. 2026-09-27] · [S47 Destiny2Hub Monarque 2026-10-01] · [S53 NUEVA — artefactos MoT multi-fuente: NeonLightsMedia (2026-12-23), Gamerant (2026-06-19), d2eg.xyz Endgame Index, thepsychdr (9.7.0.3, known-issues)] · [S54 NUEVA — Reddit r/DestinyTheGame fragment-slots por aspecto (2022-03, estructura vigente)]. Detalle: `sources/SOURCES.md`.
+[MANIFEST bnet.66137 re-verificado 2026-12-26: textos verbatim de Le Monarque (stats incl. draw 600), Nightstalker (sockets: 4 aspectos, 16 Echoes, slots), Moebius/Deadfall, granadas, melees, dodge, mods (perks/costes/ranuras)] · [S42 FullBoosts mods guide nov-2026] · [S43 TWID 10-jul-2025] · [S44 r/destiny2 "Best PvE Le Monarque build?" 2026-07-21] · [S45 light.gg Gyrfalcon act. 2026-09-27] · [S47 Destiny2Hub Monarque 2026-10-01] · [S53 NUEVA — artefactos MoT multi-fuente: NeonLightsMedia (2026-12-23), Gamerant (2026-06-19), d2eg.xyz Endgame Index, thepsychdr (9.7.0.3, known-issues)] · [S54 NUEVA — Reddit r/DestinyTheGame fragment-slots por aspecto (2022-03, estructura vigente)] · [S55 NUEVA VALIDATION-003 — Bungie Dev Insights "Abilities & Armor Preview" (4-jun-2026): VR/Radiant ya no aturden Barrier, +10% daño vs Campeones, arquetipos gobiernan los stuns de arma] · [S56 — foros Bungie (24-jun-2026) + Reddit: retirada intencional, sin reversiones] · [S57 — Bungie Help Known Issues (7-jul-2026): bug de recarga de Argent Quiver; reset de perks de artefacto en 9.7.0.2] · [S58 — light.gg Argent Quiver: texto verbatim (1 Armor Charge → 3 tiros o hasta guardar; stackable)] · [S59 — LFCarry (8-dic-2026): loop Gyrfalcon descrito sin distinguir expiración/ruptura → H-023 sigue abierta]. Detalle: `sources/SOURCES.md`.
