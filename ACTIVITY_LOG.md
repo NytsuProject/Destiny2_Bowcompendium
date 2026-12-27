@@ -99,3 +99,17 @@
 **Limitaciones:** nada probado en juego; magnitudes de mods UNKNOWN (textos sin números); energía del casco exótico tras 9.7.0.1 UNKNOWN exacto; stats dependientes de arquetipos/tuning aleatorios.
 
 **Publicación:** commit + push a rama de sesión + PR con fusión inmediata (procedimiento autorizado); verificación en origin/main abajo.
+
+## Sesión 6 — 2026-12-26 · EXPLORATION-001 (builds de arco con combate terrestre)
+
+**Motivación:** el usuario no está convencido del estilo aéreo de B002 (que se conserva). Explorar estilos terrestres, dinámicos y ágiles con el arco protagonista; SIN crear B003; sin desarrollar build hasta elección del usuario.
+
+**Trabajo realizado:**
+1. Manifest re-verificado vía endpoint (`bnet.66137`) + mirror re-descargado. Extracciones verbatim: kits de subclase (Void/Strand/Arc/Stasis/Solar × 3 clases), Shatter Grenade (nueva), melees/granadas, fragmentos Echo/Spark/Whisper/Thread, intrínsecos de ~25 exóticos, perk texts de Le Monarque/Wish-Keeper/Verglas/Trinity, arquetipos de 20 arcos (nota: Hush = Precision Frame en datos vigentes).
+2. **Corrección de clase:** Oathkeeper = HUNTER (Manifest, 4 hashes coherentes) → corregida la nota de la candidata B en B002 §2 (error "Titan Strand Wish-Keeper+Oathkeeper"); la vía Titan para Wish-Keeper es Abeyant Leap.
+3. Reworks 9.7.0 re-verificados: Caliban's Hand (universal melee post-9.7.0), Graviton Forfeit, Astrocyte Verse (VR con blink), Shinobu's Vow, Sixth Coyote (+orb tras dodge); Gyrfalcon sin cambios (coincide con light.gg 2026-09-27).
+4. Web multi-fuente (S44–S52): loop Monarque+Gyrfalcon vigente; Wish-Keeper números (667 draw, +50/100% vs suspendidos, 0,7× draw, 6 cargas, trampa 6 cables/15 s, Refits 4/7/10); Stasis 9.7.0 rework (shards intrínsecos, Grim Harvest, Shatter Grenade, mods de artefacto de arco); Bolt Charge (Arc); Trinity catalizador Forked Lightning vigente.
+5. Evaluadas 8 candidatas (A Void Hunter, B Strand con 3 sabores Titan/Hunter/Warlock, C Solar Hunter, D Arc Hunter, E Stasis Hunter, F Warlock Void, G Warlock Stasis) con puntuación ponderada según pesos del usuario → 3 finalistas: **F1 Hunter Void (Monarque+Gyrfalcon) 8.96 · F2 Hunter Stasis (Verglas) 8.63 · F3 Titan Strand (Wish-Keeper+Abeyant) 8.50**.
+6. Documento `research/GROUNDED_BOW_BUILDS_EXPLORATION.md` (filosofía, verificaciones, candidatas, puntuaciones, finalistas, prueba de identidad, recomendación, fuentes). Hipótesis nuevas H-022..H-029. BUILD_INDEX sin cambios (sin decisión definitiva). Sin B003.
+
+**Limitaciones:** nada probado en juego; rework Stasis 9.7.0 y mods de artefacto documentados por comunidad (por tooltips); cobertura de Champions de F2 UNKNOWN; catalizador Verglas UNKNOWN; puntuaciones = estimaciones teóricas.
