@@ -113,3 +113,29 @@
 6. Documento `research/GROUNDED_BOW_BUILDS_EXPLORATION.md` (filosofía, verificaciones, candidatas, puntuaciones, finalistas, prueba de identidad, recomendación, fuentes). Hipótesis nuevas H-022..H-029. BUILD_INDEX sin cambios (sin decisión definitiva). Sin B003.
 
 **Limitaciones:** nada probado en juego; rework Stasis 9.7.0 y mods de artefacto documentados por comunidad (por tooltips); cobertura de Champions de F2 UNKNOWN; catalizador Verglas UNKNOWN; puntuaciones = estimaciones teóricas.
+
+## Sesión 7 — 2026-12-26 · BUILD-003 (desarrollo, auditoría y publicación de B003 "Sombra en Veneno")
+
+**Contexto:** el usuario seleccionó el finalista F1 de EXPLORATION-001. Mandato: desarrollar B003 completa, auditarla y publicarla; sin B004; B002 intacta.
+
+**Incidencia de git (resuelta):** el estado local se había reseteado de nuevo entre sesiones (puntero en el commit inicial, árbol intacto). Reconciliación sin force-push: `git add -A` + diff contra tip remoto = idéntico → commit sobre `fd6444b`.
+
+**FASE 1 — Inspección:** origin/main = 88dc231 (PR #7 fusionado); AGENTS/PROTOCOL releídos; EXPLORATION-001 e H-022..H-029 revisados; siguiente ID = B003 ✓.
+
+**FASE 2 — Investigación (Manifest bnet.66137 re-verificado):**
+- Le Monarque: draw 600 ms vigente, Impact 68, Estabilidad 46, Manejo 54, Recarga 40 (stats del item). Catalizador: socket presente, item no resuelto en dump (mismo gap que Ticuu's) → perk Unrelenting por S47 (COMMUNITY).
+- Nightstalker (item 2453351420): **4 aspectos** en plugset (Trapper's Ambush, Vanishing Step, Stylish Executioner, **On the Prowl** — nuevo, texto completo extraído); 16 Echoes con costes de stat (Undermining −10 Grenade, Starvation −10 Class, Harvest 0, Obscurity +10 Class…).
+- Moebius Quiver: texto oficial con **buff de daño de arcos** ("increases the damage of your Void Arrows and Bow weapons") + volatile + orbs.
+- Web multi-fuente (S53): artefacto 2.0 (7 slots, tiers) — Implement of Curiosity con Semi-Auto Striker (precisión de arco→Armor Charge) y Argent Quiver (recarga consume carga→3 tiros buffed; bug de recarga en Known Issues). S54: aspectos otorgan 1-2 slots de fragmento (Stylish 2 + Vanishing 2 = 4).
+
+**FASE 3 — Sinergias:** H-022/H-023 tratadas como hipótesis con MITIGACIÓN por diseño (Undermining/Snare/tether = weaken oficial; rotación siempre sale disparando). H-030 (VR→pierce Barrier) y H-031 (suppress→Overload stun) añadidas como COMMUNITY_REPORTED sin contabilizarlas como garantías (fallbacks verificados).
+
+**FASE 4 — Build:** `builds/B003_SOMBRA_EN_VENENO.md` v1: Moebius Quiver + Stylish + Vanishing; Vortex/Snare Bomb/Gambler's; 4 Echoes; mods legales por pieza (casco 7, brazos 10, pecho 10, piernas 10, class 9 — verificados por script); Bushido 2p Iaido (4p imposible con pecho exótico — documentado); artefacto Implement of Curiosity; stats Class/Grenade 90-100; cobertura de campeones (Overload intrínseco, Barrier swap A499 + H-030 potencial, Unstoppable = swap pesada).
+
+**FASE 5 — Evaluación:** 9 puntuaciones justificadas (arco 9.5, diversión 9.5, movilidad 9, supervivencia 9, control 9, élites 7.5, frecuencia 9.5, ciclo 8.5, versatilidad 8) + evaluación por contenido (strikes→GM, dungeons, raids, grupos, jefes).
+
+**FASE 6 — Auditoría:** `audit/BUILD-003_AUDIT_REPORT.md`: script de ranuras/costes/energía (1ª pasada falló por hashes legados y bug de comparación del auditor — registrado; 2ª pasada VERIFICACIÓN GLOBAL: OK); B002 verificada intacta (git diff vs origin/main vacío); 15 direcciones de sinergia revisadas una a una; fragmentos presentes en plugset Void ✓. Veredicto: APTO PARA PUBLICACIÓN.
+
+**Limitaciones:** nada probado en juego; cifras de Gyrfalcon/artefacto COMMUNITY_REPORTED; catalizador UNKNOWN exacto; energía del casco exótico post-9.7.0.1 UNKNOWN exacto.
+
+**Publicación:** commit + push + PR con fusión inmediata (procedimiento autorizado); verificación en origin/main abajo.

@@ -65,7 +65,7 @@
 - Los 7 artefactos históricos están **disponibles a la vez**, sin rotación; los mods se guardan en los loadouts.
 - **Los mods Anti-Champion fueron eliminados de los artefactos** (movidos a intrínseco por arquetipo).
 - Los mods de artefacto están **deshabilitados en Crucible competitivo** (Glory, Trials). [S01]
-- Deuda de verificación: catálogo completo de mods de los 7 artefactos relevantes para arcos.
+- ~~Deuda de verificación: catálogo completo de mods de los 7 artefactos relevantes para arcos~~ — **Parcialmente resuelto en BUILD-003 (2026-12-26):** modelo 2.0 corroborado (7 slots; tiers 1/2/3 con límites) y catálogo del artefacto **Implement of Curiosity** (Bows/Swords/Micro-Missiles: Semi-Auto Striker, Argent Quiver + known-issue de recarga, Elemental Daze, Reload at Range) documentado con multi-fuente [S53] — `COMMUNITY_REPORTED`; catálogo completo de los 7 artefactos sigue en deuda.
 
 ---
 
