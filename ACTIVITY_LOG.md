@@ -79,3 +79,23 @@
 **Veredicto:** B002 se mantiene como principal (v2); el concepto funciona sin depender de la hipótesis no verificada; nada probado en juego.
 
 **Publicación:** commit + push a rama de sesión + PR con fusión inmediata (procedimiento autorizado); verificación en origin/main abajo.
+
+## Sesión 5 — 2026-12-26 · VALIDATION-002 (corrección de mecánicas y optimización final de B002)
+
+**Disparador:** revisión independiente de VALIDATION-001 con 3 problemas mecánicos + 1 inconsistencia de sinergias. Misión: corregir antes de las pruebas del usuario; sin B003.
+
+**Trabajo realizado:**
+1. Manifest re-verificado vía endpoint oficial (`bnet.66137`) + mirror re-descargado.
+2. Extracciones nuevas (verbatim): Hellion ("class ability → mortar… scaled by the enhanced benefit of the Grenade stat"), Heat Rises (consume → ráfaga de curación; **bajas aéreas → energía de melee** — motor omitido en v2), Touch of Flame (completo; confirmado como 3er aspecto), Healing Grenade (base, sin daño), Celestial Fire/Incinerator Snap, Embers con investmentStats (**Torches −10 Grenade, Empyrean −10 Health, Searing +10 Class, Mercy +10 Health**), perks de TODOS los mods candidatos con plugCategoryIdentifier + energyCost, whitelists de sockets (1 general + 3 específicos por pieza), estructura Bushido T5.
+3. **Corrección 1 (aspectos):** Hellion + Heat Rises como única config; Touch of Flame eliminado del core y documentado como variante B (soporte/supervivencia; única config donde Fusion "doble explosión" existe). Comparación A/B por ejes de la filosofía → A principal.
+4. **Corrección 2 (mods de brazos):** direcciones oficiales verificadas (Induction: melee→granada; Momentum Transfer: granada→melee; Firepower: bajas de granada→orbs). Con Healing Grenade (sin daño): Firepower/Momentum Transfer/Bolstering Detonation/Ashes to Assets = mods muertos. Nuevos brazos: **Impact Induction + Focusing Strike + Heavy Handed** (todo canalizado por Celestial Fire).
+5. **Corrección 3 (Stacks on Stacks):** ranura oficial = **PIERNAS** (`enhancements.v2_legs`); coste vigente 4 (plug de coste 1 = legado). Distribución completa de las 5 piezas con costes vigentes y energía: casco 4, brazos 10, pecho 8, piernas 10, class item 8 → legal en T1–T3 (10) y T4/T5 (11).
+6. **Corrección 4 (economía de Orbs):** arco-primaria (Harmonic Siphon) + melee-secundaria (Heavy Handed); Firepower fuera; orbe de curación de la granada ≠ Orb of Power; variantes Wonder/Speaker's Sight/Power Preservation documentadas.
+7. Descubrimientos de datos: doble registro de plugs (legados coste-1 vs vigentes corroborados con S42/S43 — TWID oficial 10-jul-2025); class item rellenado con **Bomber + Outreach + Distribution** (dive triple valor).
+8. Documentación: `audit/VALIDATION-002_B002_REPORT.md`; B002 **v3** (tabla de cambios v2→v3 incluida); SYNERGIES v3; HYPOTHESES (+H-020, +H-021, nota en H-018); BUILD_INDEX; SOURCES (S42/S43/MANIFEST-3).
+
+**Hipótesis nuevas:** H-020 (procs por hit de Celestial Fire), H-021 (ignitions del mortero sin Daybreak).
+
+**Limitaciones:** nada probado en juego; magnitudes de mods UNKNOWN (textos sin números); energía del casco exótico tras 9.7.0.1 UNKNOWN exacto; stats dependientes de arquetipos/tuning aleatorios.
+
+**Publicación:** commit + push a rama de sesión + PR con fusión inmediata (procedimiento autorizado); verificación en origin/main abajo.

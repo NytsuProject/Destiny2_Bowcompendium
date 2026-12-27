@@ -1,8 +1,8 @@
 # CURRENT_SANDBOX — Estado del sandbox de Destiny 2
 
-**Fecha de investigación:** 2026-12-26 (re-auditado: AUDIT-001)
+**Fecha de investigación:** 2026-12-26 (re-auditado: AUDIT-001; re-verificado: VALIDATION-002)
 **Versión del juego comprobada:** Update 9.7.0.6 (20-oct-2026) + actualización de mantenimiento 19-nov-2026 (sin número publicado)
-**Versión del Manifest verificada:** `245114.26.10.13.2000-1-bnet.66137` (2026-12-26, vía endpoint oficial + mirror verbatim)
+**Versión del Manifest verificada:** `245114.26.10.13.2000-1-bnet.66137` (2026-12-26, vía endpoint oficial + mirror verbatim; re-verificada en VALIDATION-002)
 **Última actualización de CONTENIDO:** 9.7.0 "Monument of Triumph" (9-jun-2026) — anunciada por Bungie como la última de contenido en vivo.
 **Último parche de BALANCE:** 9.7.0 (9-jun-2026); 9.7.0.2 (23-jun) contiene fixes de exóticos/actividades y al menos un cambio de arma pendiente de identificación exacta.
 **Último HOTFIX:** 9.7.0.6 (20-oct-2026, Eververse).
@@ -194,5 +194,6 @@ Cambios reportados por la comunidad (nivel `CONFIRMED_EMPIRICALLY`, verificar en
 - MoT Support Guide (Bungie Help) — https://help.bungie.net/hc/en-us/articles/49848696022548
 - Registro completo con fechas de consulta: `sources/SOURCES.md`.
 - AUDIT-001 (2026-12-26): chunks 7–8 de notas 9.7.0 leídos directamente (exóticos + perks); Manifest leído vía endpoint oficial + mirror verbatim (`weapons/manifest/bows_extract.json`).
+- VALIDATION-002 (2026-12-26): Manifest re-verificado (`bnet.66137`). **Hallazgo de datos:** el dump contiene DOBLE registro de plugs de mods (costes legados coste-1 junto a los vigentes coste 2–4); los costes vigentes se corroboraron con notas oficiales (TWID 10-jul-2025: stat mods +10=3/+5=1) y S42. Whitelists de sockets verificadas: cada pieza = 1 socket general (`v2_general`) + 3 específicos (`v2_head/arms/chest/legs/class_item`) + tuning (T5).
 
 > Regla del laboratorio: este documento se actualiza, nunca se reescribe de cero; los cambios históricos van a `sandbox/history/`.
