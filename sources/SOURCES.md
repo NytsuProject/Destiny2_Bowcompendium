@@ -73,6 +73,7 @@
 | MANIFEST-2b | Destinypedia — Ticuu's Divination (act. 2026-10-28) | https://www.destinypedia.com/Ticuu%27s_Divination | 2026-10-28 | 2026-12-26 | Mecánica histórica mark/detonate, comparativa de darts vs arrow | WIKI_COMUNITARIA |
 
 > Regla de uso v2 (continúa arriba). Añadidos en sesión BUILD-001 (2026-12-26): S31–S38b, MANIFEST-2b.
+> Añadidos en VALIDATION-001 (2026-12-26): S40, S41; nota sobre MANIFEST (descripciones de mods modernos vacías en el dump; efectos vía S38/S40).
 
 ## Reglas de uso (v2)
 
@@ -81,3 +82,6 @@
 3. Solo `OFICIAL` (lectura directa) o `MANIFEST` permiten `VERIFIED_FROM_OFFICIAL_DATA`.
 4. `CONFIRMED_EMPIRICALLY` requiere pruebas reproducibles identificables (metodología + condiciones), no artículos.
 5. Re-verificación directa programada para S02–S04 en la próxima sesión.
+
+| S40 | builders.gg — "Ticuu's Argent Ignitions" Solar Titan build (era MoT, 2026-08-02) | https://builders.gg/destiny/dim-builds/xfspfgq/ticuu-s-argent-ignitions | 2026-08-02 | 2026-12-26 | Textos vigentes de mods Armor 3.0 (Solar Weapon Surge/Stacks on Stacks/Charged Up con Armor Charge), Embers con stats (+10), uso de Ticuu's con fuentes externas de scorch (Khepri's Horn/Consecration) | BD_COMUNITARIA (build indexada) |
+| S41 | Reddit r/destiny2 — "Ticcu's Solar Integration" (2022-09-14) | https://www.reddit.com/r/destiny2/comments/xdq0t2/ | 2022-09-14 | 2026-12-26 | **PROPOSICIÓN de rework (NO mecánica vigente)**: el único texto que afirma "Sacred Flame aplica 3 scorch stacks" — usado como EVIDENCIA EN CONTRA de H-015 (demuestra que en 2022 las detonaciones NO aplicaban scorch) | FORO_COMUNITARIO (propuesta) |

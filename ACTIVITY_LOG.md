@@ -65,3 +65,17 @@
 **Limitaciones:** nada probado en juego; números de daño = bases de datos comunitarias; Barrera sin cobertura propia en B002; DPS de jefe depende del heavy.
 
 **Publicación (verificada):** commit `13a76ae` push a la rama de sesión → PR #3 → **fusionado a main** (mergeCommit `0be4e18`, 2026-12-26T22:24:45Z; `git merge-base --is-ancestor` confirma `13a76ae` en `origin/main`). Nota de flujo: el entorno de esta sesión sigue sin permitir `git push origin main` directo (rama de sesión vinculada por la plataforma); el PR fusionado es el puente documentado en PROTOCOL.md §7, aplicado esta vez con fusión inmediata al estar autorizado el objetivo de publicación en main.
+
+## Sesión 4 — 2026-12-26 · VALIDATION-001 (validación profunda de B002)
+
+**Trabajo realizado:**
+1. Manifest re-descargado y verificado (`bnet.66137`).
+2. **H-015 investigada a fondo → evidencia EN CONTRA:** ninguna fuente vigente describe scorch en las detonaciones de Ticuu's; la única afirmación es una PROPOSICIÓN de rework de 2022 (r/destiny2, descartada como evidencia); builds actuales (builders.gg, era MoT) emparejan Ticuu's con scorch EXTERNO (Khepri's Horn/Consecration/Caliban's Hand). B002 re-basada para NO depender de H-015.
+3. **Discrepancia Sacred Flame resuelta:** dos plugs homónimos en el Manifest; el de Ticuu's es el de hip-fire (hash 3239299468). Draw 567 vs 612 resuelto (567 vigente).
+4. Extracciones nuevas: Celestial Fire/Incinerator Snap (melees con scorch OFICIAL), granadas Solar/Fusion/Firebolt (scorch OFICIAL), Touch of Flame completo (Healing+Heat Rises = restoration a aliados, oficial), Ember of Tempering/Char/Benevolence/etc. (menú completo de Embers), Speaker's Sight (torreta de curación oficial), Refurbished A499 (sniper cinético con Disruption→Barrier OFICIAL), Mykel's Reverence (sidearm Adaptive Burst), mods Armor 3.0 con costes exactos del Manifest (Siphon 1, Firepower 1/3, Impact Induction 1/2, Solar Weapon Surge 1/3, Orbs of Restoration, Stacks on Stacks, resistencias).
+5. **B002 → v2:** ciclo re-basado (dos economías separadas), melee definido (Celestial Fire), secundaria definida (Refurbished A499), mods completos con costes, A/B de fragmentos (Tempering/Char/Singeing/Benevolence) y de exóticos (Speaker's Sight), cobertura de Champions corregida (limitación Unstoppable declarada), protocolos de prueba en juego (6), puntuaciones re-ajustadas.
+6. Hipótesis: H-015 (probablemente falsa, con trazabilidad), H-016/H-017 actualizadas, H-018/H-019 nuevas. Informe en `audit/VALIDATION-001_B002_REPORT.md`.
+
+**Veredicto:** B002 se mantiene como principal (v2); el concepto funciona sin depender de la hipótesis no verificada; nada probado en juego.
+
+**Publicación:** commit + push a rama de sesión + PR con fusión inmediata (procedimiento autorizado); verificación en origin/main abajo.
