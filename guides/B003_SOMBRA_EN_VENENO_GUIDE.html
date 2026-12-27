@@ -9,7 +9,7 @@
 /* ============================================================
    SOMBRA EN VENENO — VOID HUNTER FIELD DOSSIER (B003)
    Guía interactiva autónoma: HTML5 + CSS + JS en un archivo.
-   Sin dependencias externas. Datos: B003 v3 (9.7.0.6).
+   Sin dependencias externas. Datos: B003 v4 (9.7.0.6).
    ============================================================ */
 :root{
   --bg0:#04070f;            /* negro azulado profundo */
@@ -476,11 +476,7 @@ footer .evi{display:block;margin-top:.4rem}
         <li>Catalizador Unrelenting (+20 recarga/+30 estabilidad, cura por bajas rápidas) — recomendable.</li>
       </ul>
       <p class="meta"><b>Requisitos:</b> Forsaken Pack (DLC) · moneda del kiosko (ver Acquisition)<br><b>Fuente:</b> Monument to Lost Lights (kiosko de la Torre) <span class="badge b-man">MANIFEST+GUIA</span></p>
-      <div class="state" data-item="monarque" aria-label="Estado de Le Monarque">
-        <button data-v="pending" aria-pressed="true">Pendiente</button>
-        <button data-v="progress" aria-pressed="false">En progreso</button>
-        <button data-v="done" aria-pressed="false">Conseguido</button>
-      </div>
+      <div class="checkrow"><button type="button" class="status" data-item="monarque" data-state="pending">Pendiente ▾</button></div>
       <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-monarque" type="button">Guía paso a paso ↓</button>
     </div>
 
@@ -488,65 +484,45 @@ footer .evi{display:block;margin-top:.4rem}
       <h3>Gyrfalcon's Hauberk <span class="badge b-core">Imprescindible</span></h3>
       <div class="kind">Armadura exótica · Pecho · Hunter</div>
       <p><b style="color:var(--toxic)">Función:</b> el pivote del ciclo. Al <b>salir de invisibilidad</b> otorga <b>Volatile Rounds</b> a tus armas Void (9 s PvE / 3 s PvP — cifras COMMUNITY). Finisher invisible → +35% daño 6 s + overshield de reserva.</p>
-      <p class="meta"><b>Requisitos:</b> Witch Queen (reporte comunitario — verificar) · engrama exóticos + foco en Rahool<br><b>Fuente:</b> engramas exóticos (Solo Lost Sectors, Nightfalls, Vex Strike Force) → Rahool <span class="badge b-comm">COMMUNITY</span></p>
-      <div class="state" data-item="gyrfalcon" aria-label="Estado de Gyrfalcon's Hauberk">
-        <button data-v="pending" aria-pressed="true">Pendiente</button>
-        <button data-v="progress" aria-pressed="false">En progreso</button>
-        <button data-v="done" aria-pressed="false">Conseguido</button>
-      </div>
+      <p class="meta"><b>Adquisición:</b> Torre → Rahool → Focused Decoding → Novel Decryption. Rahool ya no tiene Reputation Track; comprueba licencia/coste en la UI <span class="badge b-man">BUNGIE 9.0.0.1</span></p>
+      <div class="checkrow"><button type="button" class="status" data-item="gyrfalcon" data-state="pending">Pendiente ▾</button></div>
       <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-gyrfalcon" type="button">Guía paso a paso ↓</button>
     </div>
 
-    <div class="card" data-item="a499" data-name="refurbished a499 sniper cinetico pesado disruption barrier renegades">
+    <div class="card" data-item="a499" data-name="refurbished a499 sniper power heavy disruption barrier renegades">
       <h3>Refurbished A499 <span class="badge b-rec">Recomendable</span></h3>
       <div class="kind">Sniper legendario · Power / ranura Pesada · Disruption</div><div class="errbox"><b>Loadout:</b> A499 ocupa la misma ranura pesada que Commemoration. Son alternativas, no se pueden equipar juntas.</div>
       <p><b style="color:var(--toxic)">Función:</b> cobertura <b>Anti-Barrier</b> por swap + daño burst contra élites/jefes. Intrínseco oficial "Disruption [Shield-Piercing] — Strong against Barrier Champions" <span class="badge b-man">MANIFEST (VALIDATION-001)</span>.</p>
-      <p class="meta"><b>Requisitos:</b> Renegades (DLC) · créditos de Lawless Frontier / facción Pikers<br><b>Fuente:</b> Lawless Frontier (Portal → Renegades) + compra en Pikers <span class="badge b-comm">COMMUNITY ×4</span></p>
-      <div class="state" data-item="a499" aria-label="Estado de Refurbished A499">
-        <button data-v="pending" aria-pressed="true">Pendiente</button>
-        <button data-v="progress" aria-pressed="false">En progreso</button>
-        <button data-v="done" aria-pressed="false">Conseguido</button>
-      </div>
+      <p class="meta"><b>Requisitos:</b> Renegades · Lawless Frontier · Pikers Rank 2<br><b>Fuente:</b> Pikers Gear Shop en Tharsis Outpost; compra por Credits <span class="badge b-comm">API / COMMUNITY</span></p>
+      <div class="checkrow"><button type="button" class="status" data-item="a499" data-state="pending">Pendiente ▾</button></div>
       <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-a499" type="button">Guía paso a paso ↓</button>
     </div>
 
     <div class="card" data-item="commemoration" data-name="commemoration mg void pesada machine gun deep stone crypt craftable">
-      <h3>Commemoration <span class="badge b-rec">Recomendable</span></h3>
+      <h3>Commemoration <span class="badge b-rec">Recomendable</span></h3><div class="errbox">Comparte ranura Power/Pesada con A499. Elige una: Commemoration para add-clear o A499 para Barrier.</div>
       <div class="kind">MG legendaria · Void · Adaptive 450 RPM · Pesada</div>
-      <p><b style="color:var(--toxic)">Función:</b> limpieza pesada que <b>también recibe Volatile Rounds</b> (arma Void). God roll PvE histórico: Reconstruction + Killing Tally.</p>
+      <p><b style="color:var(--toxic)">Función:</b> opción de arma pesada Void para add-clear. Recibe Volatile Rounds por ser arma Void. Solo puede equiparse si no llevas Refurbished A499.</p>
       <p class="errbox" style="margin:.5rem 0">⚠ Corrección v3: procede de <b>Deep Stone Crypt (Beyond Light)</b>, NO de Vow of the Disciple como decían versiones anteriores de B003.</p>
-      <p class="meta"><b>Requisitos:</b> Beyond Light (DLC) · Spoils of Conquest o 5 Deepsight<br><b>Fuente:</b> Taniks (encuentro final DSC) / cache por 60 Spoils / craftable <span class="badge b-comm">COMMUNITY ×3 (2026)</span></p>
-      <div class="state" data-item="commemoration" aria-label="Estado de Commemoration">
-        <button data-v="pending" aria-pressed="true">Pendiente</button>
-        <button data-v="progress" aria-pressed="false">En progreso</button>
-        <button data-v="done" aria-pressed="false">Conseguido</button>
-      </div>
+      <p class="meta"><b>Requisitos:</b> Beyond Light · Deep Stone Crypt<br><b>Fuente:</b> Taniks (final DSC), 60 Spoils en cache, patrón 5 Deepsight <span class="badge b-comm">COMMUNITY</span></p>
+      <div class="checkrow"><button type="button" class="status" data-item="commemoration" data-state="pending">Pendiente ▾</button></div>
       <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-commemoration" type="button">Guía paso a paso ↓</button>
     </div>
 
     <div class="card" data-item="bushido_arms" data-name="bushido brazos guantes arms set bonus iaido zavala">
       <h3>Bushido — Brazos <span class="badge b-rec">Recomendable</span> <span class="badge b-opt">½ del 2p</span></h3>
-      <div class="kind">Armadura legendaria · Brazos · set Bushido</div>
+      <div class="kind">Armadura legendaria · Brazos · set Bushido · Hunter</div>
       <p><b style="color:var(--toxic)">Función:</b> primera pieza del <b>2p Iaido</b>: "Final blows with freshly drawn or reloaded weapons heal you" (~35 HP, cooldown corto). Los arcos cuentan como recargados tras cada disparo → cura constante con Monarque.</p>
-      <p class="meta"><b>Requisitos:</b> ninguno (contenido base) · 1 Vanguard Engram + 3 Vanguard Ciphers + 15k Glimmer por pieza<br><b>Fuente:</b> Zavala Focused Decoding (desde 9.7.0) o drops de Pinnacle Ops <span class="badge b-comm">COMMUNITY ×4</span></p>
-      <div class="state" data-item="bushido_arms" aria-label="Estado de Bushido brazos">
-        <button data-v="pending" aria-pressed="true">Pendiente</button>
-        <button data-v="progress" aria-pressed="false">En progreso</button>
-        <button data-v="done" aria-pressed="false">Conseguido</button>
-      </div>
+      <p class="meta"><b>Adquisición:</b> Zavala → Focused Decoding → Armor → piezas Hunter Bushido. Coste comunitario: 1 Vanguard Engram + 3 Vanguard Ciphers + 15.000 Glimmer por pieza; confirma el precio del vendor <span class="badge b-comm">COMMUNITY</span></p>
+      <div class="checkrow"><button type="button" class="status" data-item="bushido_arms" data-state="pending">Pendiente ▾</button></div>
       <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-bushido" type="button">Guía paso a paso ↓</button>
     </div>
 
     <div class="card" data-item="bushido_legs" data-name="bushido piernas botas legs set bonus iaido zavala">
       <h3>Bushido — Piernas <span class="badge b-rec">Recomendable</span> <span class="badge b-opt">½ del 2p</span></h3>
-      <div class="kind">Armadura legendaria · Piernas · set Bushido</div>
+      <div class="kind">Armadura legendaria · Piernas · set Bushido · Hunter</div>
       <p><b style="color:var(--toxic)">Función:</b> segunda pieza del <b>2p Iaido</b>. Nota: el 4p (Unfaltering Focus, DR con arco/escopeta/espada) es <b>imposible con pecho exótico</b> — restricción documentada en B003 §2, no la persigas.</p>
       <p class="meta"><b>Requisitos:</b> ninguno (contenido base) · mismo coste de foco en Zavala<br><b>Fuente:</b> Zavala Focused Decoding o drops de Pinnacle Ops <span class="badge b-comm">COMMUNITY ×4</span></p>
-      <div class="state" data-item="bushido_legs" aria-label="Estado de Bushido piernas">
-        <button data-v="pending" aria-pressed="true">Pendiente</button>
-        <button data-v="progress" aria-pressed="false">En progreso</button>
-        <button data-v="done" aria-pressed="false">Conseguido</button>
-      </div>
+      <div class="checkrow"><button type="button" class="status" data-item="bushido_legs" data-state="pending">Pendiente ▾</button></div>
       <button class="btn ghost" style="margin-top:.6rem;font-size:.78rem" data-goto="acc-bushido" type="button">Guía paso a paso ↓</button>
     </div>
   </div>
@@ -608,7 +584,7 @@ footer .evi{display:block;margin-top:.4rem}
 </ol>
 <p class="evi">Evidencia: Forsaken Ciphers = OFICIAL; drop de catalizador/700 objetivos = COMMUNITY_REPORTED/API.</p>
 <p><a href="https://help.bungie.net/hc/en-us/articles/360049202531-Destiny-2-Forsaken-Pack-Guide" target="_blank" rel="noopener">Bungie · Forsaken Pack ↗</a> · <a href="https://www.light.gg/db/items/466834938/le-monarque-catalyst/" target="_blank" rel="noopener">Le Monarque Catalyst ↗</a></p>
-<div class="state" data-item="monarque"><button data-v="pending">Pendiente</button><button data-v="progress">En progreso</button><button data-v="done">Conseguido</button></div>
+<div class="checkrow"><button type="button" class="status" data-item="monarque" data-state="pending">Pendiente ▾</button></div>
 </div></details>
 
   <!-- GYRFALCON -->
@@ -627,7 +603,7 @@ footer .evi{display:block;margin-top:.4rem}
 </ol>
 <div class="notice">No confundas el antiguo sistema de reputación de Rahool con Novel Decryption actual. La pantalla del vendedor es la autoridad final para coste y entitlement.</div>
 <p><a href="https://www.bungie.net/7/en/News/Article/destiny_update_9_0_0_1" target="_blank" rel="noopener">Bungie · Update 9.0.0.1 ↗</a> · <a href="https://www.bungie.net/en/Forums/Post/264902896" target="_blank" rel="noopener">Bungie Help Forum · Novel Decryption ↗</a></p>
-<div class="state" data-item="gyrfalcon"><button data-v="pending">Pendiente</button><button data-v="progress">En progreso</button><button data-v="done">Conseguido</button></div>
+<div class="checkrow"><button type="button" class="status" data-item="gyrfalcon" data-state="pending">Pendiente ▾</button></div>
 </div></details>
 
   <!-- A499 -->
@@ -647,7 +623,7 @@ footer .evi{display:block;margin-top:.4rem}
 </ol>
 <p class="evi">Clasificación Power/Heavy y perk: API/Manifest-backed database. Ruta de Jobs y sindicato: guía oficial Bungie + catálogo de vendor.</p>
 <p><a href="https://www.bungie.net/7/en/News/article/lawless_frontier_guide" target="_blank" rel="noopener">Bungie · Lawless Frontier Guide ↗</a> · <a href="https://www.light.gg/db/vendors/1649420209/mechanic-deoriks/" target="_blank" rel="noopener">Pikers vendor ↗</a> · <a href="https://www.light.gg/db/items/3661051060/refurbished-a499/" target="_blank" rel="noopener">Refurbished A499 ↗</a></p>
-<div class="state" data-item="a499"><button data-v="pending">Pendiente</button><button data-v="progress">En progreso</button><button data-v="done">Conseguido</button></div>
+<div class="checkrow"><button type="button" class="status" data-item="a499" data-state="pending">Pendiente ▾</button></div>
 </div></details>
 
   <!-- COMMEMORATION -->
@@ -664,7 +640,7 @@ footer .evi{display:block;margin-top:.4rem}
 <li>Comprueba en el Director si la raid está destacada/rotando antes de planificar sesiones de farmeo repetido. No prometemos intentos semanales o farmeo ilimitado sin verificar la rotación actual.</li>
 </ol>
 <p><a href="https://www.destiny.wiki/wiki/Commemoration_(triumph)" target="_blank" rel="noopener">Commemoration · Taniks / patrón Deepsight ↗</a></p>
-<div class="state" data-item="commemoration"><button data-v="pending">Pendiente</button><button data-v="progress">En progreso</button><button data-v="done">Conseguido</button></div>
+<div class="checkrow"><button type="button" class="status" data-item="commemoration" data-state="pending">Pendiente ▾</button></div>
 </div></details>
 
   <!-- BUSHIDO -->
@@ -682,8 +658,8 @@ footer .evi{display:block;margin-top:.4rem}
 </ol>
 <div class="notice">No persigas el 4p: el pecho debe seguir siendo Gyrfalcon. La combinación correcta para B003 es Gyrfalcon + Bushido Brazos + Bushido Piernas.</div>
 <p><a href="https://www.bungie.net/7/en/News/Article/destiny_update_9_7_0" target="_blank" rel="noopener">Bungie · Update 9.7.0 / Focused Decoding ↗</a> · <a href="https://www.destiny.wiki/wiki/Bushido_Greaves" target="_blank" rel="noopener">Bushido · Iaido / coste community ↗</a></p>
-<div class="state" data-item="bushido_arms"><button data-v="pending">Brazos pendientes</button><button data-v="progress">En progreso</button><button data-v="done">Brazos conseguidos</button></div>
-<div class="state" data-item="bushido_legs"><button data-v="pending">Piernas pendientes</button><button data-v="progress">En progreso</button><button data-v="done">Piernas conseguidas</button></div>
+<div class="checkrow"><button type="button" class="status" data-item="bushido_arms" data-state="pending">Pendiente ▾</button></div>
+<div class="checkrow"><button type="button" class="status" data-item="bushido_legs" data-state="pending">Pendiente ▾</button></div>
 </div></details>
 </section>
 
@@ -717,11 +693,7 @@ footer .evi{display:block;margin-top:.4rem}
         <li>Inserta los 4 fragmentos (los costes de stat se aplican automáticamente).</li>
         <li>Verificación final: dodgear te vuelve <b>inmediatamente invisible</b> (Vanishing Step) — si no, revisa el aspecto equipado.</li>
       </ol>
-      <div class="state" data-item="sub_config" aria-label="Estado de la configuración de subclase">
-        <button data-v="pending" aria-pressed="true">Pendiente</button>
-        <button data-v="progress" aria-pressed="false">En progreso</button>
-        <button data-v="done" aria-pressed="false">Configurado</button>
-      </div>
+      <div class="checkrow"><button type="button" class="status" data-item="sub_config" data-state="pending">Pendiente ▾</button></div>
     </div>
     <div class="card">
       <h3>Qué NO elegir <span class="badge b-warn">avoid</span></h3>
@@ -804,11 +776,7 @@ footer .evi{display:block;margin-top:.4rem}
         <li><b>Verificación:</b> los perks activos aparecen en la rejilla del artefacto; Semi-Auto Striker genera el icono de Armor Charge al criticar con el arco.</li>
         <li><b>Restablecer:</b> la selección de perks se guarda en tus loadouts; tras el reset global de 9.7.0.2 todos los perks se deseleccionaron una vez — re-selecciona si cargas un loadout antiguo <span class="badge b-man">OFICIAL (Known Issues)</span>.</li>
       </ol>
-      <div class="state" data-item="artifact_config" aria-label="Estado del artefacto">
-        <button data-v="pending" aria-pressed="true">Pendiente</button>
-        <button data-v="progress" aria-pressed="false">En progreso</button>
-        <button data-v="done" aria-pressed="false">Configurado</button>
-      </div>
+      <div class="checkrow"><button type="button" class="status" data-item="artifact_config" data-state="pending">Pendiente ▾</button></div>
     </div>
     <div class="card">
       <h3>Evidencia honesta <span class="badge b-comm">COMMUNITY</span> <span class="badge b-un">UNKNOWN</span></h3>
