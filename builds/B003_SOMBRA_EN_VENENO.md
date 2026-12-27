@@ -226,6 +226,7 @@ Tuning T5 (+5 al stat aleatorio o balanced). Estimaciones: rendimiento decrecien
 
 ## 15. Historial de revisiones
 
+- **v4 (GUIDE-004, 2026-12-27):** corrección de ranura: Refurbished A499 es arma Power/Pesada, no Kinetic; comparte ranura con Commemoration, por lo que son alternativas mutuamente excluyentes. Loadout legal = Le Monarque (Energy) + Kinetic flexible + una Power (A499 Anti-Barrier o Commemoration add-clear). Se actualizó la ruta de adquisición con S67–S75. No cambia el núcleo; B003 sigue sin pruebas de cliente y H-023/H-032 pendientes.
 - **v3 (GUIDE-003, 2026-12-26):** corrección de fuente de Commemoration (Deep Stone Crypt, no Vow of the Disciple) + refinamientos de adquisición de Monarque/Gyrfalcon/Bushido para la guía interactiva `guides/B003_SOMBRA_EN_VENENO_GUIDE.html`.
 - **v2 (VALIDATION-003, 2026-12-26):** corrección de la cobertura de campeones — VR no aturde ni atraviesa Barrier desde 9.7.0 (S01/S55/S56 — oficial); Barrier = swap obligatoria a A499; +10% de VR vs Campeones documentado. H-030 → OUTDATED; H-031 → VERIFIED_FROM_OFFICIAL_DATA; H-032 refinada (verbatim S58 + bug oficial S57). Protocolo A/B/C de Gyrfalcon documentado sin ejecutar (sin acceso al cliente). B002 intacta.
 - **v1 (BUILD-003, 2026-12-26):** configuración inicial completa (aspectos Stylish+Vanishing; 4 Echoes core; granada Vortex; melee Snare Bomb; super Moebius Quiver; mods legales por pieza ≤10 energía; Bushido 2p Iaido; artefacto Implement of Curiosity). Estrategia de mitigación para H-022/H-023. Pendiente: pruebas en juego del usuario.
