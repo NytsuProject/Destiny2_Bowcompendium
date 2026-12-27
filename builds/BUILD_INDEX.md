@@ -3,7 +3,7 @@
 | ID | Build | Modalidad | Clase/Subclase | Arco principal | Validación | Estado |
 | --- | --- | --- | --- | --- | --- | --- |
 | B001 | Trinity Ghoul — Arc Hunter add-clear | PvE (strikes/ops/dungeons suaves) | Hunter Arc | Trinity Ghoul | THEORETICALLY_VALIDATED (parcial) | 🟢 v2 (AUDIT-001) |
-| B002 | "Flama Causal" — versátil principal | PvE versátil (+PvP aplicable) | Warlock Solar | Ticuu's Divination | THEORETICALLY_VALIDATED (estructura; H-015 con evidencia en contra; sin pruebas en juego) | 🟢 v2 (VALIDATION-001) |
+| B002 | "Flama Causal" — versátil principal | PvE versátil (+PvP aplicable) | Warlock Solar | Ticuu's Divination | THEORETICALLY_VALIDATED (estructura; H-015 con evidencia en contra; sin pruebas en juego) | 🟢 v3 (VALIDATION-002) |
 
 ## Roadmap de especializaciones (cola de investigación)
 
